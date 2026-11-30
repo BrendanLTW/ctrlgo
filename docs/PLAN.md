@@ -95,7 +95,7 @@ test/ · integration_test/ · test_fixtures/ (recorded API responses)
 
 - [x] **2.1 Guidance engine (pure Dart)**: snap the position to the route, distance to the next manoeuvre, remaining distance and ETA, arrival detection.
   Done when: unit tests replay the recorded drive and assert the banner states at 10 checkpoints.
-- [ ] **2.2 Navigation screen** (FR-04): `TurnBanner`, "Then" strip, `NavPanel` with ETA, End, speed and limit.
+- [x] **2.2 Navigation screen** (FR-04): `TurnBanner`, "Then" strip, `NavPanel` with ETA, End, speed and limit.
   Done when: golden tests for light and dark; End returns to Explore.
 - [ ] **2.3 Voice guidance** (FR-15): TTS at 500 m, 200 m and at the turn; mute toggle that persists.
   Done when: a unit test with a fake TTS asserts the phrases and timing.

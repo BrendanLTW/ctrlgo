@@ -25,6 +25,7 @@ enum CtIcon {
   layers('layers'),
   location('location'),
   locationOff('location_off'),
+  map('map'),
   mic('mic'),
   minus('minus'),
   more('more'),
@@ -41,6 +42,15 @@ enum CtIcon {
   swap('swap'),
   train('train'),
   tree('tree'),
+  turnLeft('turn_left'),
+  turnRight('turn_right'),
+  turnRoundabout('turn_roundabout'),
+  turnSharpLeft('turn_sharp_left'),
+  turnSharpRight('turn_sharp_right'),
+  turnSlightLeft('turn_slight_left'),
+  turnSlightRight('turn_slight_right'),
+  turnStraight('turn_straight'),
+  turnU('turn_u'),
   walk('walk'),
   work('work');
 

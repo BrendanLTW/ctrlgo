@@ -13,6 +13,8 @@ import 'package:ctrlgo/core/widgets/ct_icon.dart';
 import 'package:ctrlgo/core/widgets/skeleton.dart';
 import 'package:ctrlgo/features/map/presentation/ct_map.dart';
 import 'package:ctrlgo/features/map/presentation/current_position.dart';
+import 'package:ctrlgo/features/navigation/presentation/navigate_screen.dart';
+import 'package:ctrlgo/features/navigation/presentation/navigation_session.dart';
 import 'package:ctrlgo/features/routes/domain/route_option.dart';
 import 'package:ctrlgo/features/routes/presentation/route_destination.dart';
 import 'package:ctrlgo/features/routes/presentation/route_markers.dart';
@@ -57,6 +59,18 @@ class _RoutesScreenState extends ConsumerState<RoutesScreen> {
   };
 
   void _select(int i) => setState(() => _selected = i);
+
+  void _start(RouteOption route) {
+    ref
+        .read(navigationSessionProvider.notifier)
+        .start(
+          route,
+          destination: _swapped
+              ? context.l10n.yourLocation
+              : widget.destination.name,
+        );
+    unawaited(context.push(navigatePath));
+  }
 
   void _onRoutes(List<RouteOption> routes) {
     setState(() => _selected = 0);
@@ -185,6 +199,7 @@ class _RoutesScreenState extends ConsumerState<RoutesScreen> {
                   routes: r,
                   selected: _selected.clamp(0, r.length - 1),
                   onSelect: _select,
+                  onStart: _start,
                 ),
                 _ => _Loading(message: l10n.findingRoutes),
               },
@@ -476,11 +491,13 @@ class _Options extends ConsumerWidget {
     required this.routes,
     required this.selected,
     required this.onSelect,
+    required this.onStart,
   });
 
   final List<RouteOption> routes;
   final int selected;
   final ValueChanged<int> onSelect;
+  final ValueChanged<RouteOption> onStart;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -516,9 +533,7 @@ class _Options extends ConsumerWidget {
                   label: l10n.startIn(
                     formatDuration(routes[selected].duration),
                   ),
-                  // shortcut: Navigation is Phase 2 (2.2); Start does nothing
-                  // until then.
-                  onPressed: () {},
+                  onPressed: () => onStart(routes[selected]),
                 ),
               ),
               Semantics(

@@ -17,6 +17,9 @@ abstract class GuidanceState with _$GuidanceState {
     /// How far along the route that is, in metres.
     required double alongM,
 
+    /// The polyline segment you're on: points up to it are travelled.
+    required int segment,
+
     /// How far your fix is from the route line (rerouting, 2.5).
     required double offRouteM,
 
@@ -93,6 +96,7 @@ class GuidanceEngine {
     return GuidanceState(
       snapped: hit.point,
       alongM: along,
+      segment: hit.segment,
       offRouteM: hit.distance,
       next: next,
       toNextM: max(0, _cum[next.startIndex] - along).toDouble(),

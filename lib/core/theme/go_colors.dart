@@ -12,6 +12,15 @@ class GoColors extends ThemeExtension<GoColors> {
     required this.altRoute,
     required this.routeCasing,
     required this.puckRing,
+    required this.onHero,
+    required this.heroMuted,
+    required this.heroTile,
+    required this.thenStrip,
+    required this.onThenStrip,
+    required this.endFill,
+    required this.limitRing,
+    required this.limitFill,
+    required this.limitText,
   });
 
   static const light = GoColors(
@@ -22,6 +31,15 @@ class GoColors extends ThemeExtension<GoColors> {
     altRoute: Color(0xFFA3ADBF),
     routeCasing: Color(0xFFFFFFFF),
     puckRing: Color(0xFFFFFFFF),
+    onHero: Color(0xFFFFFFFF),
+    heroMuted: Color(0xFFD0D5DD),
+    heroTile: Color(0x1FFFFFFF),
+    thenStrip: Color(0xFF1D2939),
+    onThenStrip: Color(0xFFEAECF0),
+    endFill: Color(0xFFD92D20),
+    limitRing: Color(0xFFD92D20),
+    limitFill: Color(0xFFFFFFFF),
+    limitText: Color(0xFF101828),
   );
 
   static const dark = GoColors(
@@ -32,6 +50,15 @@ class GoColors extends ThemeExtension<GoColors> {
     altRoute: Color(0xFF4A566B),
     routeCasing: Color(0xFF0B1018),
     puckRing: Color(0xFFFFFFFF),
+    onHero: Color(0xFFFFFFFF),
+    heroMuted: Color(0xFFD0D5DD),
+    heroTile: Color(0x1FFFFFFF),
+    thenStrip: Color(0xFF232C3A),
+    onThenStrip: Color(0xFFEAECF0),
+    endFill: Color(0xFFF04438),
+    limitRing: Color(0xFFD92D20),
+    limitFill: Color(0xFFFFFFFF),
+    limitText: Color(0xFF101828),
   );
 
   /// Your puck, your route, selected ETA bubble, sharing icon.
@@ -55,6 +82,33 @@ class GoColors extends ThemeExtension<GoColors> {
   /// Ring round the live puck: white in both themes (canvas `.puck`).
   final Color puckRing;
 
+  /// Text and icons on the hero turn banner (white in both themes).
+  final Color onHero;
+
+  /// Secondary text on the turn banner (the "m" after 450).
+  final Color heroMuted;
+
+  /// The manoeuvre tile on the banner: white at 12%.
+  final Color heroTile;
+
+  /// The "Then" strip tucked under the banner.
+  final Color thenStrip;
+
+  /// Text on the "Then" strip.
+  final Color onThenStrip;
+
+  /// The End navigation button.
+  final Color endFill;
+
+  /// Speed limit sign: the regulatory red ring, same in both themes.
+  final Color limitRing;
+
+  /// Speed limit sign face.
+  final Color limitFill;
+
+  /// Speed limit sign number.
+  final Color limitText;
+
   @visibleForTesting
   Map<String, Color> get tokens => {
     'go': go,
@@ -64,6 +118,15 @@ class GoColors extends ThemeExtension<GoColors> {
     'altRoute': altRoute,
     'routeCasing': routeCasing,
     'puckRing': puckRing,
+    'onHero': onHero,
+    'heroMuted': heroMuted,
+    'heroTile': heroTile,
+    'thenStrip': thenStrip,
+    'onThenStrip': onThenStrip,
+    'endFill': endFill,
+    'limitRing': limitRing,
+    'limitFill': limitFill,
+    'limitText': limitText,
   };
 
   // Tokens are fixed per theme; nothing overrides them.
@@ -81,6 +144,15 @@ class GoColors extends ThemeExtension<GoColors> {
       altRoute: Color.lerp(altRoute, other.altRoute, t)!,
       routeCasing: Color.lerp(routeCasing, other.routeCasing, t)!,
       puckRing: Color.lerp(puckRing, other.puckRing, t)!,
+      onHero: Color.lerp(onHero, other.onHero, t)!,
+      heroMuted: Color.lerp(heroMuted, other.heroMuted, t)!,
+      heroTile: Color.lerp(heroTile, other.heroTile, t)!,
+      thenStrip: Color.lerp(thenStrip, other.thenStrip, t)!,
+      onThenStrip: Color.lerp(onThenStrip, other.onThenStrip, t)!,
+      endFill: Color.lerp(endFill, other.endFill, t)!,
+      limitRing: Color.lerp(limitRing, other.limitRing, t)!,
+      limitFill: Color.lerp(limitFill, other.limitFill, t)!,
+      limitText: Color.lerp(limitText, other.limitText, t)!,
     );
   }
 }

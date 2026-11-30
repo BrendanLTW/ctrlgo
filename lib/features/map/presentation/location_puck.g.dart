@@ -52,4 +52,4 @@ final class PuckIconsProvider
   }
 }
 
-String _$puckIconsHash() => r'1af0bd2100b4e8e3d09fd0a27ee2f7169822f072';
+String _$puckIconsHash() => r'f19e852ec63c9ffffde05125242d4cdd95fa72a5';

@@ -89,6 +89,13 @@ abstract final class CtSize {
   static const double altCasing = 7;
   static const double stateIconSm = 80;
 
+  // Navigation, from the canvas `Navigate` artboard.
+  static const double turnTile = 64;
+  static const double turnGlyph = 40;
+  static const double speedBadge = 64;
+  static const double limitSign = 46;
+  static const double endButton = 52;
+
   /// Bottom of the map buttons, leaving room for the commute card and mode
   /// selector above the nav.
   static const double mapButtonsBottom = 268;

@@ -344,4 +344,68 @@ class AppLocalizationsEn extends AppLocalizations {
   String routeMap(String name) {
     return 'Map with route options to $name';
   }
+
+  @override
+  String get arrival => 'arrival';
+
+  @override
+  String get thenLabel => 'Then';
+
+  @override
+  String get endNavigation => 'End';
+
+  @override
+  String get routeOverview => 'Route overview';
+
+  @override
+  String get kmh => 'km/h';
+
+  @override
+  String speedNow(int speed) {
+    return '$speed kilometres an hour';
+  }
+
+  @override
+  String speedLimit(int limit) {
+    return 'Speed limit $limit';
+  }
+
+  @override
+  String arriveAt(String name) {
+    return 'Arrive at $name';
+  }
+
+  @override
+  String get maneuverStraight => 'Continue straight';
+
+  @override
+  String get maneuverLeft => 'Turn left';
+
+  @override
+  String get maneuverRight => 'Turn right';
+
+  @override
+  String get maneuverKeepLeft => 'Keep left';
+
+  @override
+  String get maneuverKeepRight => 'Keep right';
+
+  @override
+  String get maneuverUTurn => 'Make a U-turn';
+
+  @override
+  String get maneuverRoundabout => 'Take the roundabout';
+
+  @override
+  String get waitingForGps => 'Waiting for GPS…';
+
+  @override
+  String turnIn(String distance, String instruction) {
+    return 'In $distance, $instruction';
+  }
+
+  @override
+  String navigatingTo(String name) {
+    return 'Navigating to $name';
+  }
 }

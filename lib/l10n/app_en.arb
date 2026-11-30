@@ -200,5 +200,61 @@
         "type": "String"
       }
     }
+  },
+  "arrival": "arrival",
+  "thenLabel": "Then",
+  "endNavigation": "End",
+  "routeOverview": "Route overview",
+  "kmh": "km/h",
+  "speedNow": "{speed} kilometres an hour",
+  "@speedNow": {
+    "placeholders": {
+      "speed": {
+        "type": "int"
+      }
+    }
+  },
+  "speedLimit": "Speed limit {limit}",
+  "@speedLimit": {
+    "placeholders": {
+      "limit": {
+        "type": "int"
+      }
+    }
+  },
+  "arriveAt": "Arrive at {name}",
+  "@arriveAt": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "maneuverStraight": "Continue straight",
+  "maneuverLeft": "Turn left",
+  "maneuverRight": "Turn right",
+  "maneuverKeepLeft": "Keep left",
+  "maneuverKeepRight": "Keep right",
+  "maneuverUTurn": "Make a U-turn",
+  "maneuverRoundabout": "Take the roundabout",
+  "waitingForGps": "Waiting for GPS…",
+  "turnIn": "In {distance}, {instruction}",
+  "@turnIn": {
+    "placeholders": {
+      "distance": {
+        "type": "String"
+      },
+      "instruction": {
+        "type": "String"
+      }
+    }
+  },
+  "navigatingTo": "Navigating to {name}",
+  "@navigatingTo": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
   }
 }

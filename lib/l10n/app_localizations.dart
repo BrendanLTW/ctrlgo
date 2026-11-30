@@ -699,6 +699,114 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Map with route options to {name}'**
   String routeMap(String name);
+
+  /// No description provided for @arrival.
+  ///
+  /// In en, this message translates to:
+  /// **'arrival'**
+  String get arrival;
+
+  /// No description provided for @thenLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Then'**
+  String get thenLabel;
+
+  /// No description provided for @endNavigation.
+  ///
+  /// In en, this message translates to:
+  /// **'End'**
+  String get endNavigation;
+
+  /// No description provided for @routeOverview.
+  ///
+  /// In en, this message translates to:
+  /// **'Route overview'**
+  String get routeOverview;
+
+  /// No description provided for @kmh.
+  ///
+  /// In en, this message translates to:
+  /// **'km/h'**
+  String get kmh;
+
+  /// No description provided for @speedNow.
+  ///
+  /// In en, this message translates to:
+  /// **'{speed} kilometres an hour'**
+  String speedNow(int speed);
+
+  /// No description provided for @speedLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'Speed limit {limit}'**
+  String speedLimit(int limit);
+
+  /// No description provided for @arriveAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Arrive at {name}'**
+  String arriveAt(String name);
+
+  /// No description provided for @maneuverStraight.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue straight'**
+  String get maneuverStraight;
+
+  /// No description provided for @maneuverLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn left'**
+  String get maneuverLeft;
+
+  /// No description provided for @maneuverRight.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn right'**
+  String get maneuverRight;
+
+  /// No description provided for @maneuverKeepLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep left'**
+  String get maneuverKeepLeft;
+
+  /// No description provided for @maneuverKeepRight.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep right'**
+  String get maneuverKeepRight;
+
+  /// No description provided for @maneuverUTurn.
+  ///
+  /// In en, this message translates to:
+  /// **'Make a U-turn'**
+  String get maneuverUTurn;
+
+  /// No description provided for @maneuverRoundabout.
+  ///
+  /// In en, this message translates to:
+  /// **'Take the roundabout'**
+  String get maneuverRoundabout;
+
+  /// No description provided for @waitingForGps.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for GPS…'**
+  String get waitingForGps;
+
+  /// No description provided for @turnIn.
+  ///
+  /// In en, this message translates to:
+  /// **'In {distance}, {instruction}'**
+  String turnIn(String distance, String instruction);
+
+  /// No description provided for @navigatingTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Navigating to {name}'**
+  String navigatingTo(String name);
 }
 
 class _AppLocalizationsDelegate

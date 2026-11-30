@@ -88,7 +88,7 @@ test/ · integration_test/ · test_fixtures/ (recorded API responses)
   Done when: unit tests parse fixtures into `RouteOption` entities with traffic segments.
 - [x] **1.7 Route selection screen**: header with from/to and swap; ETA bubbles; selected route on top; `RouteOptionCard` list; mode selector; Start and Share ETA.
   Done when: tapping a bubble or card selects the route (widget test), and the `RoutesLoading` and `NoRoute` states render from a fake repository.
-- [ ] **1.8 Integration test**: search "klcc" → pick Suria KLCC → routes shown → select the second route.
+- [x] **1.8 Integration test**: search "klcc" → pick Suria KLCC → routes shown → select the second route.
   Done when: it passes on an Android emulator with fixtures.
 
 ## Phase 2 — Navigation (weeks 4–5)

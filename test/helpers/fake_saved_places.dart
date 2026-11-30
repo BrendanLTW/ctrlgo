@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:ctrlgo/core/location/geo_position.dart';
+import 'package:ctrlgo/features/routes/domain/route_option.dart';
 import 'package:ctrlgo/features/routes/domain/travel_time_repository.dart';
 import 'package:ctrlgo/features/saved/domain/saved_place.dart';
 
@@ -72,7 +73,7 @@ class FakeTravelTimes implements TravelTimeRepository {
   @override
   Future<Duration?> drivingTime({
     required GeoPosition from,
-    required ({double lat, double lng}) to,
+    required LatLngPoint to,
   }) async {
     asked++;
     return time;

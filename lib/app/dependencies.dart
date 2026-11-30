@@ -6,6 +6,9 @@ import 'package:ctrlgo/core/location/location_access.dart';
 import 'package:ctrlgo/core/location/position_source.dart';
 import 'package:ctrlgo/core/network/connectivity.dart';
 import 'package:ctrlgo/core/time/clock.dart';
+import 'package:ctrlgo/features/routes/data/google_routes_repository.dart';
+import 'package:ctrlgo/features/routes/domain/cached_routes_repository.dart';
+import 'package:ctrlgo/features/routes/domain/route_option.dart';
 import 'package:ctrlgo/features/routes/domain/travel_time_repository.dart';
 import 'package:ctrlgo/features/saved/data/drift_saved_place_repository.dart';
 import 'package:ctrlgo/features/saved/domain/saved_place.dart';
@@ -75,5 +78,17 @@ RecentSearchRepository recentSearchRepository(Ref ref) =>
 SavedPlaceRepository savedPlaceRepository(Ref ref) =>
     DriftSavedPlaceRepository(ref.watch(appDatabaseProvider));
 
+/// Cached for 60 s per trip (PRD §9).
 @Riverpod(keepAlive: true)
-TravelTimeRepository travelTimeRepository(Ref ref) => const NoTravelTimes();
+RoutesRepository routesRepository(Ref ref) => CachedRoutesRepository(
+  GoogleRoutesRepository(
+    ref.watch(dioProvider),
+    apiKey: Env.mapsApiKey,
+    appHeaders: Env.mapsAppHeaders,
+  ),
+  ref.watch(clockProvider),
+);
+
+@Riverpod(keepAlive: true)
+TravelTimeRepository travelTimeRepository(Ref ref) =>
+    RoutesTravelTime(ref.watch(routesRepositoryProvider));

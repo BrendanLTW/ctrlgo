@@ -457,6 +457,57 @@ final class SavedPlaceRepositoryProvider
 String _$savedPlaceRepositoryHash() =>
     r'8d4a5481a4d414791f54d88ec8ef14ea515a139d';
 
+/// Cached for 60 s per trip (PRD §9).
+
+@ProviderFor(routesRepository)
+final routesRepositoryProvider = RoutesRepositoryProvider._();
+
+/// Cached for 60 s per trip (PRD §9).
+
+final class RoutesRepositoryProvider
+    extends
+        $FunctionalProvider<
+          RoutesRepository,
+          RoutesRepository,
+          RoutesRepository
+        >
+    with $Provider<RoutesRepository> {
+  /// Cached for 60 s per trip (PRD §9).
+  RoutesRepositoryProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'routesRepositoryProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$routesRepositoryHash();
+
+  @$internal
+  @override
+  $ProviderElement<RoutesRepository> $createElement($ProviderPointer pointer) =>
+      $ProviderElement(pointer);
+
+  @override
+  RoutesRepository create(Ref ref) {
+    return routesRepository(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(RoutesRepository value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<RoutesRepository>(value),
+    );
+  }
+}
+
+String _$routesRepositoryHash() => r'0fc9a0bd870cb6d25c122ce4598fae48fa949f1e';
+
 @ProviderFor(travelTimeRepository)
 final travelTimeRepositoryProvider = TravelTimeRepositoryProvider._();
 
@@ -503,4 +554,4 @@ final class TravelTimeRepositoryProvider
 }
 
 String _$travelTimeRepositoryHash() =>
-    r'76907ca0b59c3b9ed654d6dffc0ad9762a00a9d4';
+    r'8d6d11c470a717a81b172e81f1498a9e6e84e400';

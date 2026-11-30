@@ -1,0 +1,15 @@
+{
+  "routes": [
+    {
+      "distanceMeters": 5640,
+      "duration": "4320s",
+      "polyline": {
+        "encodedPolyline": "so~QosokRc[_Xod@gw@_q@gw@gw@_q@_q@wj@wj@g^g^{T"
+      },
+      "description": "Jalan Bangsar",
+      "routeLabels": [
+        "DEFAULT_ROUTE"
+      ]
+    }
+  ]
+}

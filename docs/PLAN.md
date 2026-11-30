@@ -84,7 +84,7 @@ test/ · integration_test/ · test_fixtures/ (recorded API responses)
   Done when: a repository test proves the cap and the order.
 - [x] **1.5 Saved places** (FR-05): Drift tables; Home and Work cards with live travel time; favourites list; Edit mode with delete and Undo; `PlaceEdit` with name, kind, colour and map preview.
   Done when: tests cover the single-Home rule, delete with Undo restoring the same id, and travel time refreshing on resume.
-- [ ] **1.6 Routes repository** (FR-03): Routes API for car and walk, up to 3 alternatives, polyline decode, traffic intervals, 60 s cache.
+- [x] **1.6 Routes repository** (FR-03): Routes API for car and walk, up to 3 alternatives, polyline decode, traffic intervals, 60 s cache.
   Done when: unit tests parse fixtures into `RouteOption` entities with traffic segments.
 - [ ] **1.7 Route selection screen**: header with from/to and swap; ETA bubbles; selected route on top; `RouteOptionCard` list; mode selector; Start and Share ETA.
   Done when: tapping a bubble or card selects the route (widget test), and the `RoutesLoading` and `NoRoute` states render from a fake repository.

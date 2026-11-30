@@ -1,0 +1,84 @@
+{
+  "routes": [
+    {
+      "distanceMeters": 7020,
+      "duration": "1080s",
+      "staticDuration": "840s",
+      "polyline": {
+        "encodedPolyline": "so~QosokR{TbB_SkHoPg^{Tg^{T_X{T{TwQsNwQoK{T_X_X{T{TsNwQwQsNwQoKsNkHoKkHoK"
+      },
+      "description": "Jalan Syed Putra",
+      "routeLabels": [
+        "DEFAULT_ROUTE"
+      ],
+      "travelAdvisory": {
+        "speedReadingIntervals": [
+          {
+            "endPolylinePointIndex": 6,
+            "speed": "NORMAL"
+          },
+          {
+            "startPolylinePointIndex": 6,
+            "endPolylinePointIndex": 10,
+            "speed": "SLOW"
+          },
+          {
+            "startPolylinePointIndex": 10,
+            "endPolylinePointIndex": 16,
+            "speed": "NORMAL"
+          }
+        ]
+      }
+    },
+    {
+      "distanceMeters": 8140,
+      "duration": "1320s",
+      "staticDuration": "900s",
+      "polyline": {
+        "encodedPolyline": "so~QosokRc[_Xod@gw@_q@gw@gw@_q@_q@wj@wj@g^g^{T"
+      },
+      "description": "Federal Hwy",
+      "routeLabels": [
+        "DEFAULT_ROUTE_ALTERNATE"
+      ],
+      "travelAdvisory": {
+        "speedReadingIntervals": [
+          {
+            "endPolylinePointIndex": 2,
+            "speed": "NORMAL"
+          },
+          {
+            "startPolylinePointIndex": 2,
+            "endPolylinePointIndex": 5,
+            "speed": "TRAFFIC_JAM"
+          },
+          {
+            "startPolylinePointIndex": 5,
+            "endPolylinePointIndex": 7,
+            "speed": "SLOW"
+          }
+        ]
+      }
+    },
+    {
+      "distanceMeters": 9310,
+      "duration": "1500s",
+      "staticDuration": "1380s",
+      "polyline": {
+        "encodedPolyline": "so~QosokRkHo}@_q@_jA_jAwcAgpAwj@gpAka@"
+      },
+      "description": "Jalan Tun Razak",
+      "routeLabels": [
+        "DEFAULT_ROUTE_ALTERNATE"
+      ],
+      "travelAdvisory": {
+        "speedReadingIntervals": [
+          {
+            "endPolylinePointIndex": 5,
+            "speed": "NORMAL"
+          }
+        ]
+      }
+    }
+  ]
+}

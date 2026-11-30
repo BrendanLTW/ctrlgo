@@ -1,6 +1,8 @@
 import 'package:ctrlgo/app/app_shell.dart';
 import 'package:ctrlgo/core/theme/ct_text.dart';
 import 'package:ctrlgo/features/map/presentation/explore_screen.dart';
+import 'package:ctrlgo/features/routes/presentation/route_destination.dart';
+import 'package:ctrlgo/features/routes/presentation/routes_screen.dart';
 import 'package:ctrlgo/features/saved/domain/saved_place.dart';
 import 'package:ctrlgo/features/saved/presentation/place_edit_screen.dart';
 import 'package:ctrlgo/features/saved/presentation/saved_screen.dart';
@@ -35,6 +37,17 @@ GoRouter buildRouter({Widget Function(AppTab tab) tabRoot = _tabRoot}) {
       ),
       // Above the shell: Search covers the tabs and nav, as on the canvas.
       GoRoute(path: searchRoute, builder: (_, _) => const SearchScreen()),
+      GoRoute(
+        path: routesPath,
+        // A link without a destination has nothing to route to.
+        redirect: (_, state) =>
+            RouteDestination.fromQuery(state.uri.queryParameters) == null
+            ? AppTab.explore.path
+            : null,
+        builder: (_, state) => RoutesScreen(
+          destination: RouteDestination.fromQuery(state.uri.queryParameters)!,
+        ),
+      ),
       GoRoute(
         path: placeNewPath,
         builder: (_, state) => PlaceEditScreen(

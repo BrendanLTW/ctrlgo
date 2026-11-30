@@ -33,6 +33,8 @@ class CtMap extends ConsumerWidget {
     this.initialCamera = defaultCamera,
     this.interactive = true,
     this.onCameraMove,
+    this.polylines = const {},
+    this.padding = EdgeInsets.zero,
     super.key,
   });
 
@@ -44,6 +46,10 @@ class CtMap extends ConsumerWidget {
   /// False for a still preview (PlaceEdit until "Adjust pin").
   final bool interactive;
   final CameraPositionCallback? onCameraMove;
+  final Set<Polyline> polylines;
+
+  /// Space other UI covers, so the camera frames what's still visible.
+  final EdgeInsets padding;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -54,6 +60,8 @@ class CtMap extends ConsumerWidget {
       initialCameraPosition: initialCamera,
       style: styles[Theme.of(context).brightness],
       markers: markers,
+      polylines: polylines,
+      padding: padding,
       trafficEnabled: trafficEnabled,
       onMapCreated: onMapCreated,
       onCameraMove: onCameraMove,

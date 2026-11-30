@@ -8,6 +8,8 @@ import 'package:ctrlgo/core/theme/ct_text.dart';
 import 'package:ctrlgo/core/theme/ct_tones.dart';
 import 'package:ctrlgo/core/widgets/ct_icon.dart';
 import 'package:ctrlgo/core/widgets/ct_toast.dart';
+import 'package:ctrlgo/features/routes/domain/route_option.dart';
+import 'package:ctrlgo/features/routes/presentation/route_destination.dart';
 import 'package:ctrlgo/features/saved/domain/saved_place.dart';
 import 'package:ctrlgo/features/saved/presentation/place_edit_screen.dart';
 import 'package:ctrlgo/features/saved/presentation/saved_places_controller.dart';
@@ -226,8 +228,14 @@ class _FavouriteRow extends ConsumerWidget {
     final c = context.ctColors;
     final l10n = context.l10n;
     return InkWell(
-      // shortcut: a favourite opens Routes once 1.7 exists.
-      onTap: editing ? null : () {},
+      onTap: editing
+          ? null
+          : () => context.push(
+              RouteDestination(
+                place.name,
+                Waypoint.at(place.lat, place.lng),
+              ).location,
+            ),
       child: ConstrainedBox(
         constraints: const BoxConstraints(minHeight: CtSize.row),
         child: Padding(

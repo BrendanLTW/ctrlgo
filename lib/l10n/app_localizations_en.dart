@@ -262,4 +262,86 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get mapPinPreview => 'Map preview of the saved spot';
+
+  @override
+  String get back => 'Back';
+
+  @override
+  String get swapEnds => 'Swap start and destination';
+
+  @override
+  String get travelMode => 'Travel mode';
+
+  @override
+  String get modeCar => 'Car';
+
+  @override
+  String get modeWalk => 'Walk';
+
+  @override
+  String get fastest => 'Fastest';
+
+  @override
+  String slowerBy(int minutes) {
+    return '+$minutes min';
+  }
+
+  @override
+  String get trafficClear => 'light traffic';
+
+  @override
+  String get trafficModerate => 'moderate traffic';
+
+  @override
+  String get trafficHeavy => 'heavy traffic';
+
+  @override
+  String routeLabel(int n, String time, String distance, String traffic) {
+    return 'Route $n, $time, $distance, $traffic';
+  }
+
+  @override
+  String viaRoad(String road) {
+    return 'via $road';
+  }
+
+  @override
+  String startIn(String time) {
+    return 'Start · $time';
+  }
+
+  @override
+  String get start => 'Start';
+
+  @override
+  String get shareEta => 'Share ETA with friends';
+
+  @override
+  String get findingRoutes => 'Finding the best routes…';
+
+  @override
+  String get findingYou => 'Finding your location…';
+
+  @override
+  String noRouteTitle(String name) {
+    return 'Can’t load routes to $name';
+  }
+
+  @override
+  String get noRouteBody =>
+      'Check your connection and try again. Your saved places and recent searches still work offline.';
+
+  @override
+  String noRoutesFound(String name) {
+    return 'No routes to $name';
+  }
+
+  @override
+  String get noRoutesFoundBody =>
+      'Try another way of getting there, or a nearby place.';
+
+  @override
+  String routeMap(String name) {
+    return 'Map with route options to $name';
+  }
 }

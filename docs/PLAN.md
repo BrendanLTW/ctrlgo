@@ -86,7 +86,7 @@ test/ · integration_test/ · test_fixtures/ (recorded API responses)
   Done when: tests cover the single-Home rule, delete with Undo restoring the same id, and travel time refreshing on resume.
 - [x] **1.6 Routes repository** (FR-03): Routes API for car and walk, up to 3 alternatives, polyline decode, traffic intervals, 60 s cache.
   Done when: unit tests parse fixtures into `RouteOption` entities with traffic segments.
-- [ ] **1.7 Route selection screen**: header with from/to and swap; ETA bubbles; selected route on top; `RouteOptionCard` list; mode selector; Start and Share ETA.
+- [x] **1.7 Route selection screen**: header with from/to and swap; ETA bubbles; selected route on top; `RouteOptionCard` list; mode selector; Start and Share ETA.
   Done when: tapping a bubble or card selects the route (widget test), and the `RoutesLoading` and `NoRoute` states render from a fake repository.
 - [ ] **1.8 Integration test**: search "klcc" → pick Suria KLCC → routes shown → select the second route.
   Done when: it passes on an Android emulator with fixtures.

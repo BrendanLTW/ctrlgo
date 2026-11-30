@@ -120,5 +120,85 @@
   "tonePink": "Pink",
   "tonePurple": "Purple",
   "deletePlace": "Delete place",
-  "mapPinPreview": "Map preview of the saved spot"
+  "mapPinPreview": "Map preview of the saved spot",
+  "back": "Back",
+  "swapEnds": "Swap start and destination",
+  "travelMode": "Travel mode",
+  "modeCar": "Car",
+  "modeWalk": "Walk",
+  "fastest": "Fastest",
+  "slowerBy": "+{minutes} min",
+  "@slowerBy": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "trafficClear": "light traffic",
+  "trafficModerate": "moderate traffic",
+  "trafficHeavy": "heavy traffic",
+  "routeLabel": "Route {n}, {time}, {distance}, {traffic}",
+  "@routeLabel": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "time": {
+        "type": "String"
+      },
+      "distance": {
+        "type": "String"
+      },
+      "traffic": {
+        "type": "String"
+      }
+    }
+  },
+  "viaRoad": "via {road}",
+  "@viaRoad": {
+    "placeholders": {
+      "road": {
+        "type": "String"
+      }
+    }
+  },
+  "startIn": "Start · {time}",
+  "@startIn": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "start": "Start",
+  "shareEta": "Share ETA with friends",
+  "findingRoutes": "Finding the best routes…",
+  "findingYou": "Finding your location…",
+  "noRouteTitle": "Can’t load routes to {name}",
+  "@noRouteTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "noRouteBody": "Check your connection and try again. Your saved places and recent searches still work offline.",
+  "noRoutesFound": "No routes to {name}",
+  "@noRoutesFound": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "noRoutesFoundBody": "Try another way of getting there, or a nearby place.",
+  "routeMap": "Map with route options to {name}",
+  "@routeMap": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  }
 }

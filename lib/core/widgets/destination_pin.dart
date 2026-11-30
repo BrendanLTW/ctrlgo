@@ -26,18 +26,21 @@ class _PinPainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    // The canvas path: M20 47s-16-14-16-27a16 16 0 0 1 32 0c0 13-16 27-16 27z
-    final path = Path()
-      ..moveTo(20, 47)
-      ..cubicTo(20, 47, 4, 33, 4, 20)
-      ..arcToPoint(const Offset(36, 20), radius: const Radius.circular(16))
-      ..cubicTo(36, 33, 20, 47, 20, 47)
-      ..close();
     canvas
-      ..drawPath(path, Paint()..color = body)
+      ..drawPath(destinationPinPath(), Paint()..color = body)
       ..drawCircle(const Offset(20, 20), 6, Paint()..color = dot);
   }
 
   @override
   bool shouldRepaint(_PinPainter old) => old.body != body || old.dot != dot;
 }
+
+/// The pin's body in a 40×48 box, from the canvas path
+/// `M20 47s-16-14-16-27a16 16 0 0 1 32 0c0 13-16 27-16 27z`; the dot is a
+/// radius-6 circle at (20, 20).
+Path destinationPinPath() => Path()
+  ..moveTo(20, 47)
+  ..cubicTo(20, 47, 4, 33, 4, 20)
+  ..arcToPoint(const Offset(36, 20), radius: const Radius.circular(16))
+  ..cubicTo(36, 33, 20, 47, 20, 47)
+  ..close();

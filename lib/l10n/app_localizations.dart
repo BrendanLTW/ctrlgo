@@ -567,6 +567,138 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Map preview of the saved spot'**
   String get mapPinPreview;
+
+  /// No description provided for @back.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get back;
+
+  /// No description provided for @swapEnds.
+  ///
+  /// In en, this message translates to:
+  /// **'Swap start and destination'**
+  String get swapEnds;
+
+  /// No description provided for @travelMode.
+  ///
+  /// In en, this message translates to:
+  /// **'Travel mode'**
+  String get travelMode;
+
+  /// No description provided for @modeCar.
+  ///
+  /// In en, this message translates to:
+  /// **'Car'**
+  String get modeCar;
+
+  /// No description provided for @modeWalk.
+  ///
+  /// In en, this message translates to:
+  /// **'Walk'**
+  String get modeWalk;
+
+  /// No description provided for @fastest.
+  ///
+  /// In en, this message translates to:
+  /// **'Fastest'**
+  String get fastest;
+
+  /// No description provided for @slowerBy.
+  ///
+  /// In en, this message translates to:
+  /// **'+{minutes} min'**
+  String slowerBy(int minutes);
+
+  /// No description provided for @trafficClear.
+  ///
+  /// In en, this message translates to:
+  /// **'light traffic'**
+  String get trafficClear;
+
+  /// No description provided for @trafficModerate.
+  ///
+  /// In en, this message translates to:
+  /// **'moderate traffic'**
+  String get trafficModerate;
+
+  /// No description provided for @trafficHeavy.
+  ///
+  /// In en, this message translates to:
+  /// **'heavy traffic'**
+  String get trafficHeavy;
+
+  /// No description provided for @routeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Route {n}, {time}, {distance}, {traffic}'**
+  String routeLabel(int n, String time, String distance, String traffic);
+
+  /// No description provided for @viaRoad.
+  ///
+  /// In en, this message translates to:
+  /// **'via {road}'**
+  String viaRoad(String road);
+
+  /// No description provided for @startIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Start · {time}'**
+  String startIn(String time);
+
+  /// No description provided for @start.
+  ///
+  /// In en, this message translates to:
+  /// **'Start'**
+  String get start;
+
+  /// No description provided for @shareEta.
+  ///
+  /// In en, this message translates to:
+  /// **'Share ETA with friends'**
+  String get shareEta;
+
+  /// No description provided for @findingRoutes.
+  ///
+  /// In en, this message translates to:
+  /// **'Finding the best routes…'**
+  String get findingRoutes;
+
+  /// No description provided for @findingYou.
+  ///
+  /// In en, this message translates to:
+  /// **'Finding your location…'**
+  String get findingYou;
+
+  /// No description provided for @noRouteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Can’t load routes to {name}'**
+  String noRouteTitle(String name);
+
+  /// No description provided for @noRouteBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your connection and try again. Your saved places and recent searches still work offline.'**
+  String get noRouteBody;
+
+  /// No description provided for @noRoutesFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No routes to {name}'**
+  String noRoutesFound(String name);
+
+  /// No description provided for @noRoutesFoundBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Try another way of getting there, or a nearby place.'**
+  String get noRoutesFoundBody;
+
+  /// No description provided for @routeMap.
+  ///
+  /// In en, this message translates to:
+  /// **'Map with route options to {name}'**
+  String routeMap(String name);
 }
 
 class _AppLocalizationsDelegate

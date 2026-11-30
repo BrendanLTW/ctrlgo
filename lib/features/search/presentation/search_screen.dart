@@ -12,6 +12,8 @@ import 'package:ctrlgo/core/theme/go_colors.dart';
 import 'package:ctrlgo/core/widgets/ct_button.dart';
 import 'package:ctrlgo/core/widgets/ct_chip.dart';
 import 'package:ctrlgo/core/widgets/ct_icon.dart';
+import 'package:ctrlgo/features/routes/domain/route_option.dart';
+import 'package:ctrlgo/features/routes/presentation/route_destination.dart';
 import 'package:ctrlgo/features/saved/presentation/place_edit_screen.dart';
 import 'package:ctrlgo/features/search/domain/autocomplete_search.dart';
 import 'package:ctrlgo/features/search/domain/place_suggestion.dart';
@@ -74,9 +76,13 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
         ),
       ),
     );
-    // shortcut: opens nothing until Routes (1.7); it ends the session as
-    // picking a place will.
+    // Picking ends the billing session; the route request uses the id.
     ref.read(placeSearchControllerProvider.notifier).endSession();
+    unawaited(
+      context.push(
+        RouteDestination(s.mainText, Waypoint.place(s.placeId)).location,
+      ),
+    );
   }
 
   @override
@@ -320,8 +326,9 @@ class _Recents extends ConsumerWidget {
               },
               onTap: switch (r) {
                 RecentQuery(:final query) => () => onSearch(query),
-                // shortcut: a recent place opens Routes once 1.7 exists.
-                RecentPlace() => () {},
+                RecentPlace(:final placeId, :final label) => () => context.push(
+                  RouteDestination(label, Waypoint.place(placeId)).location,
+                ),
               },
             ),
         ]),

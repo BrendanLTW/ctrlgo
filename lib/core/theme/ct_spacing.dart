@@ -79,6 +79,16 @@ abstract final class CtSize {
   static const double swatch = 44;
   static const double mapPreview = 132;
 
+  // Routes screen, from the canvas `Routes` artboard.
+  static const double modeButton = 48;
+  static const double routeSheetTop = 436;
+  static const double routeHeaderTop = 50;
+  static const double routeLine = 7;
+  static const double routeCasing = 10;
+  static const double altLine = 5;
+  static const double altCasing = 7;
+  static const double stateIconSm = 80;
+
   /// Bottom of the map buttons, leaving room for the commute card and mode
   /// selector above the nav.
   static const double mapButtonsBottom = 268;

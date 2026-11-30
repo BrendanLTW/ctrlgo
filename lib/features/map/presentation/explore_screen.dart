@@ -16,6 +16,8 @@ import 'package:ctrlgo/features/map/presentation/location_access_controller.dart
 import 'package:ctrlgo/features/map/presentation/location_puck.dart';
 import 'package:ctrlgo/features/map/presentation/location_sheet.dart';
 import 'package:ctrlgo/features/map/presentation/map_button.dart';
+import 'package:ctrlgo/features/routes/domain/route_option.dart';
+import 'package:ctrlgo/features/routes/presentation/route_destination.dart';
 import 'package:ctrlgo/features/saved/domain/saved_place.dart';
 import 'package:ctrlgo/features/saved/presentation/place_edit_screen.dart';
 import 'package:ctrlgo/features/saved/presentation/saved_places_controller.dart';
@@ -130,22 +132,24 @@ class _ExploreScreenState extends ConsumerState<ExploreScreen> {
                             icon: icon,
                             label: label,
                             floating: true,
-                            onPressed: () {
-                              // shortcut: a set Home or Work opens Routes
-                              // once 1.7 exists; an unset one is added now.
-                              if (places.any((p) => p.kind == kind)) return;
-                              unawaited(
-                                context.push(placeNewRoute(kind: kind)),
-                              );
-                            },
+                            // A set Home or Work goes there; an unset one is
+                            // added first.
+                            onPressed: () => unawaited(
+                              context.push(switch (places
+                                  .where((p) => p.kind == kind)
+                                  .firstOrNull) {
+                                final p? => _routeTo(p),
+                                null => placeNewRoute(kind: kind),
+                              }),
+                            ),
                           ),
                         for (final p in places.where((p) => !p.kind.isUnique))
                           CtChip(
                             icon: CtIcon.star,
                             label: p.name,
                             floating: true,
-                            // shortcut: opens Routes once 1.7 exists.
-                            onPressed: () {},
+                            onPressed: () =>
+                                unawaited(context.push(_routeTo(p))),
                           ),
                         CtChip(
                           icon: CtIcon.saved,
@@ -187,6 +191,9 @@ class _ExploreScreenState extends ConsumerState<ExploreScreen> {
       ),
     );
   }
+
+  static String _routeTo(SavedPlace p) =>
+      RouteDestination(p.name, Waypoint.at(p.lat, p.lng)).location;
 
   Marker _puck(GeoPosition p, PuckIcons icons, String label) => Marker(
     markerId: const MarkerId('me'),

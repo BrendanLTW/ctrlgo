@@ -5,6 +5,7 @@ import 'package:ctrlgo/core/location/position_source.dart';
 import 'package:ctrlgo/core/location/simulated_position_source.dart';
 import 'package:ctrlgo/core/time/clock.dart';
 import 'package:ctrlgo/features/map/presentation/location_puck.dart';
+import 'package:ctrlgo/features/routes/presentation/route_markers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -13,6 +14,7 @@ import 'package:google_maps_flutter_platform_interface/google_maps_flutter_platf
 import 'fake_location_permission_repository.dart';
 import 'fake_maps_platform.dart';
 import 'fake_recent_search_repository.dart';
+import 'fake_routes.dart';
 import 'fake_saved_places.dart';
 import 'fixtures.dart';
 
@@ -31,6 +33,7 @@ Future<FakeLocationPermissionRepository> pumpApp(
   FakeRecentSearchRepository? recents,
   FakeSavedPlaceRepository? saved,
   FakeTravelTimes? travel,
+  FixtureRoutesRepository? routes,
   Clock? clock,
 }) async {
   tester.view
@@ -56,6 +59,12 @@ Future<FakeLocationPermissionRepository> pumpApp(
         if (clock != null) clockProvider.overrideWithValue(clock),
         savedPlaceRepositoryProvider.overrideWithValue(
           saved ?? FakeSavedPlaceRepository(),
+        ),
+        routesRepositoryProvider.overrideWithValue(
+          routes ?? FixtureRoutesRepository(),
+        ),
+        routeMarkerPainterProvider.overrideWithValue(
+          const FakeRouteMarkerPainter(),
         ),
         travelTimeRepositoryProvider.overrideWithValue(
           travel ?? FakeTravelTimes(),

@@ -8,7 +8,9 @@ import 'package:flutter_svg/flutter_svg.dart';
 /// [CtIconView] sets the stroke each place needs.
 enum CtIcon {
   add('add'),
+  back('back'),
   bag('bag'),
+  car('car'),
   check('check'),
   chevronRight('chevron_right'),
   clock('clock'),
@@ -29,13 +31,17 @@ enum CtIcon {
   pinAdd('pin_add'),
   profile('profile'),
   recentre('recentre'),
+  retry('retry'),
   saved('saved'),
   search('search'),
   searchOff('search_off'),
   share('share'),
+  signpost('signpost'),
   star('star'),
+  swap('swap'),
   train('train'),
   tree('tree'),
+  walk('walk'),
   work('work');
 
   new(this.file);

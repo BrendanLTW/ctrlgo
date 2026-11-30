@@ -4,12 +4,19 @@ import 'package:ctrlgo/core/theme/ct_spacing.dart';
 import 'package:ctrlgo/core/theme/ct_text.dart';
 import 'package:flutter/material.dart';
 
-/// Full-width ink button (canvas `.btn`).
+/// Full-width ink button (canvas `.btn`), optionally with a leading icon.
+/// A null [onPressed] shows it disabled.
 class CtButton extends StatelessWidget {
-  const new({required this.label, required this.onPressed, super.key});
+  const new({
+    required this.label,
+    required this.onPressed,
+    this.icon,
+    super.key,
+  });
 
   final String label;
-  final VoidCallback onPressed;
+  final VoidCallback? onPressed;
+  final Widget? icon;
 
   @override
   Widget build(BuildContext context) {
@@ -24,8 +31,14 @@ class CtButton extends StatelessWidget {
           borderRadius: BorderRadius.circular(CtRadius.r22),
         ),
         textStyle: CtText.button,
+        disabledBackgroundColor: c.ink.withValues(alpha: 0.4),
+        disabledForegroundColor: c.onInk,
       ),
-      child: Text(label),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        spacing: 8,
+        children: [?icon, Text(label)],
+      ),
     );
   }
 }

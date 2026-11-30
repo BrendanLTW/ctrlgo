@@ -51,6 +51,8 @@ enum CtIcon {
   turnSlightRight('turn_slight_right'),
   turnStraight('turn_straight'),
   turnU('turn_u'),
+  voiceOff('voice_off'),
+  voiceOn('voice_on'),
   walk('walk'),
   work('work');
 

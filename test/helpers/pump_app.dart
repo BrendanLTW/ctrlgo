@@ -5,11 +5,14 @@ import 'package:ctrlgo/core/location/position_source.dart';
 import 'package:ctrlgo/core/location/simulated_position_source.dart';
 import 'package:ctrlgo/core/time/clock.dart';
 import 'package:ctrlgo/features/map/presentation/location_puck.dart';
+import 'package:ctrlgo/features/navigation/domain/voice_prompter.dart';
+import 'package:ctrlgo/features/navigation/presentation/voice_guidance.dart';
 import 'package:ctrlgo/features/routes/presentation/route_markers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:google_maps_flutter_platform_interface/google_maps_flutter_platform_interface.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import 'fake_location_permission_repository.dart';
 import 'fake_maps_platform.dart';
@@ -43,11 +46,15 @@ Future<FakeLocationPermissionRepository> pumpApp(
   addTearDown(tester.view.reset);
   addTearDown(tester.platformDispatcher.clearPlatformBrightnessTestValue);
   fakeMaps.cameraUpdates.clear();
+  // A fresh, empty store per test (mute and the like).
+  SharedPreferences.setMockInitialValues({});
+  final prefs = await SharedPreferences.getInstance();
 
   final permissions = FakeLocationPermissionRepository(access);
   await tester.pumpWidget(
     ProviderScope(
       overrides: [
+        sharedPreferencesProvider.overrideWithValue(prefs),
         locationPermissionRepositoryProvider.overrideWithValue(permissions),
         positionSourceProvider.overrideWithValue(
           positions ??
@@ -63,6 +70,7 @@ Future<FakeLocationPermissionRepository> pumpApp(
         routesRepositoryProvider.overrideWithValue(
           routes ?? FixtureRoutesRepository(),
         ),
+        textToSpeechProvider.overrideWithValue(_SilentTts()),
         routeMarkerPainterProvider.overrideWithValue(
           const FakeRouteMarkerPainter(),
         ),
@@ -82,4 +90,13 @@ Future<FakeLocationPermissionRepository> pumpApp(
   );
   await tester.pumpAndSettle();
   return permissions;
+}
+
+/// No speech in widget tests; voice guidance has its own test.
+class _SilentTts implements TextToSpeech {
+  @override
+  Future<void> speak(String text) async {}
+
+  @override
+  Future<void> stop() async {}
 }

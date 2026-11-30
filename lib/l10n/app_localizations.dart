@@ -807,6 +807,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Navigating to {name}'**
   String navigatingTo(String name);
+
+  /// No description provided for @voiceIn.
+  ///
+  /// In en, this message translates to:
+  /// **'In {distance}, {instruction}'**
+  String voiceIn(String distance, String instruction);
+
+  /// No description provided for @voiceMetres.
+  ///
+  /// In en, this message translates to:
+  /// **'{metres} metres'**
+  String voiceMetres(int metres);
+
+  /// No description provided for @voiceArrived.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'ve arrived at {name}'**
+  String voiceArrived(String name);
+
+  /// No description provided for @voiceOnMute.
+  ///
+  /// In en, this message translates to:
+  /// **'Voice guidance on, mute'**
+  String get voiceOnMute;
+
+  /// No description provided for @voiceOffUnmute.
+  ///
+  /// In en, this message translates to:
+  /// **'Voice guidance off, turn on'**
+  String get voiceOffUnmute;
 }
 
 class _AppLocalizationsDelegate

@@ -9,6 +9,7 @@ import 'package:ctrlgo/features/map/presentation/location_puck.dart';
 import 'package:ctrlgo/features/map/presentation/map_button.dart';
 import 'package:ctrlgo/features/navigation/presentation/guidance_widgets.dart';
 import 'package:ctrlgo/features/navigation/presentation/navigation_session.dart';
+import 'package:ctrlgo/features/navigation/presentation/voice_guidance.dart';
 import 'package:ctrlgo/features/routes/domain/route_option.dart';
 import 'package:ctrlgo/l10n/l10n.dart';
 import 'package:flutter/material.dart';
@@ -56,7 +57,11 @@ class _NavigateScreenState extends ConsumerState<NavigateScreen> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    ref.listen(navigationSessionProvider, (_, next) => _follow(next));
+    ref
+      ..listen(navigationSessionProvider, (_, next) => _follow(next))
+      // Speaks while you drive; kept alive through the route overview.
+      ..watch(voiceGuidanceProvider);
+    final muted = ref.watch(voiceMutedProvider);
     final session = ref.watch(navigationSessionProvider);
     if (session == null) {
       // Opened without a drive (e.g. after End elsewhere): nothing to show.
@@ -112,10 +117,22 @@ class _NavigateScreenState extends ConsumerState<NavigateScreen> {
           Positioned(
             right: CtSpacing.screenX,
             top: top + 240,
-            child: MapButton(
-              icon: CtIcon.map,
-              label: l10n.routeOverview,
-              onPressed: () => context.pop(),
+            child: Column(
+              spacing: 10,
+              children: [
+                MapButton(
+                  icon: muted ? CtIcon.voiceOff : CtIcon.voiceOn,
+                  label: muted ? l10n.voiceOffUnmute : l10n.voiceOnMute,
+                  active: !muted,
+                  onPressed: () =>
+                      unawaited(ref.read(voiceMutedProvider.notifier).toggle()),
+                ),
+                MapButton(
+                  icon: CtIcon.map,
+                  label: l10n.routeOverview,
+                  onPressed: () => context.pop(),
+                ),
+              ],
             ),
           ),
           Positioned(

@@ -97,7 +97,7 @@ test/ · integration_test/ · test_fixtures/ (recorded API responses)
   Done when: unit tests replay the recorded drive and assert the banner states at 10 checkpoints.
 - [x] **2.2 Navigation screen** (FR-04): `TurnBanner`, "Then" strip, `NavPanel` with ETA, End, speed and limit.
   Done when: golden tests for light and dark; End returns to Explore.
-- [ ] **2.3 Voice guidance** (FR-15): TTS at 500 m, 200 m and at the turn; mute toggle that persists.
+- [x] **2.3 Voice guidance** (FR-15): TTS at 500 m, 200 m and at the turn; mute toggle that persists.
   Done when: a unit test with a fake TTS asserts the phrases and timing.
 - [ ] **2.4 Lanes and speed** (FR-15): lane hints from route data; limit sign; speeding state when the limit is exceeded by more than 5 km/h for 3 s.
   Done when: unit tests cover hysteresis (no flicker around the limit).

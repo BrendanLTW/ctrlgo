@@ -408,4 +408,25 @@ class AppLocalizationsEn extends AppLocalizations {
   String navigatingTo(String name) {
     return 'Navigating to $name';
   }
+
+  @override
+  String voiceIn(String distance, String instruction) {
+    return 'In $distance, $instruction';
+  }
+
+  @override
+  String voiceMetres(int metres) {
+    return '$metres metres';
+  }
+
+  @override
+  String voiceArrived(String name) {
+    return 'You\'ve arrived at $name';
+  }
+
+  @override
+  String get voiceOnMute => 'Voice guidance on, mute';
+
+  @override
+  String get voiceOffUnmute => 'Voice guidance off, turn on';
 }

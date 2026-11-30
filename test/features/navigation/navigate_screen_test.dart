@@ -163,6 +163,18 @@ void main() {
     expect(ids, containsAll(['done', 'ahead', 'ahead-casing']));
   });
 
+  testWidgets('one tap mutes voice guidance', (tester) async {
+    await navigateFixture(tester);
+
+    await tester.tap(find.bySemanticsLabel('Voice guidance on, mute'));
+    await tester.pumpAndSettle();
+
+    expect(
+      find.bySemanticsLabel('Voice guidance off, turn on'),
+      findsOneWidget,
+    );
+  });
+
   test('roadOf takes the road out of an instruction', () {
     expect(roadOf('Turn left onto Jalan Ampang'), 'Jalan Ampang');
     expect(roadOf('Continue on Federal Hwy'), 'Federal Hwy');

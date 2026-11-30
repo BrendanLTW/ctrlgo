@@ -256,5 +256,34 @@
         "type": "String"
       }
     }
-  }
+  },
+  "voiceIn": "In {distance}, {instruction}",
+  "@voiceIn": {
+    "placeholders": {
+      "distance": {
+        "type": "String"
+      },
+      "instruction": {
+        "type": "String"
+      }
+    }
+  },
+  "voiceMetres": "{metres} metres",
+  "@voiceMetres": {
+    "placeholders": {
+      "metres": {
+        "type": "int"
+      }
+    }
+  },
+  "voiceArrived": "You've arrived at {name}",
+  "@voiceArrived": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "voiceOnMute": "Voice guidance on, mute",
+  "voiceOffUnmute": "Voice guidance off, turn on"
 }

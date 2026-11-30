@@ -14,7 +14,10 @@ class GoogleRoutesRepository implements RoutesRepository {
   static const fieldMask =
       'routes.duration,routes.staticDuration,routes.distanceMeters,'
       'routes.polyline.encodedPolyline,routes.description,routes.routeLabels,'
-      'routes.travelAdvisory.speedReadingIntervals';
+      'routes.travelAdvisory.speedReadingIntervals,'
+      'routes.legs.steps.navigationInstruction,'
+      'routes.legs.steps.distanceMeters,'
+      'routes.legs.steps.startLocation';
 
   final Dio _dio;
   final String _apiKey;
@@ -78,13 +81,15 @@ RouteOption _route(Map<String, dynamic> r) {
   final advisory = r['travelAdvisory'] as Map<String, dynamic>? ?? const {};
   final labels = [...?(r['routeLabels'] as List?)?.cast<String>()];
   final duration = _seconds(r['duration']);
+  final points = decodePolyline(polyline['encodedPolyline'] as String? ?? '');
   return RouteOption(
     duration: duration,
     typicalDuration: r['staticDuration'] == null
         ? duration
         : _seconds(r['staticDuration']),
     distanceM: r['distanceMeters'] as int? ?? 0,
-    points: decodePolyline(polyline['encodedPolyline'] as String? ?? ''),
+    points: points,
+    steps: _steps(r, points),
     via: r['description'] as String? ?? '',
     recommended: labels.contains('DEFAULT_ROUTE'),
     traffic: [
@@ -110,3 +115,72 @@ Duration _seconds(Object? value) {
   final text = value as String? ?? '0s';
   return Duration(seconds: int.parse(text.substring(0, text.length - 1)));
 }
+
+/// Steps from every leg, each pinned to the route polyline point nearest
+/// its start. Searching only forward from the last step keeps a route that
+/// passes the same spot twice in order.
+List<RouteStep> _steps(Map<String, dynamic> r, List<LatLngPoint> points) {
+  final steps = <RouteStep>[];
+  var from = 0;
+  for (final leg in [...?r['legs'] as List?].cast<Map<String, dynamic>>()) {
+    for (final s in [...?leg['steps'] as List?].cast<Map<String, dynamic>>()) {
+      final nav = s['navigationInstruction'] as Map<String, dynamic>? ?? {};
+      final start =
+          (s['startLocation'] as Map<String, dynamic>?)?['latLng']
+              as Map<String, dynamic>?;
+      if (start != null && points.isNotEmpty) {
+        from = _nearestFrom(
+          points,
+          from,
+          (start['latitude'] as num).toDouble(),
+          (start['longitude'] as num).toDouble(),
+        );
+      }
+      steps.add(
+        RouteStep(
+          maneuver: _maneuver(nav['maneuver'] as String?),
+          instruction: nav['instructions'] as String? ?? '',
+          distanceM: s['distanceMeters'] as int? ?? 0,
+          startIndex: from,
+        ),
+      );
+    }
+  }
+  return steps;
+}
+
+int _nearestFrom(List<LatLngPoint> points, int from, double lat, double lng) {
+  var best = from;
+  var bestD = double.infinity;
+  for (var i = from; i < points.length; i++) {
+    final dLat = points[i].lat - lat;
+    final dLng = points[i].lng - lng;
+    // Squared degrees are enough to compare neighbours.
+    final d = dLat * dLat + dLng * dLng;
+    if (d < bestD) (best, bestD) = (i, d);
+  }
+  return best;
+}
+
+Maneuver _maneuver(String? m) => switch (m) {
+  'DEPART' => Maneuver.depart,
+  'STRAIGHT' => Maneuver.straight,
+  'TURN_LEFT' => Maneuver.turnLeft,
+  'TURN_RIGHT' => Maneuver.turnRight,
+  'TURN_SLIGHT_LEFT' => Maneuver.slightLeft,
+  'TURN_SLIGHT_RIGHT' => Maneuver.slightRight,
+  'TURN_SHARP_LEFT' => Maneuver.sharpLeft,
+  'TURN_SHARP_RIGHT' => Maneuver.sharpRight,
+  'UTURN_LEFT' => Maneuver.uTurnLeft,
+  'UTURN_RIGHT' => Maneuver.uTurnRight,
+  'RAMP_LEFT' => Maneuver.rampLeft,
+  'RAMP_RIGHT' => Maneuver.rampRight,
+  'FORK_LEFT' => Maneuver.forkLeft,
+  'FORK_RIGHT' => Maneuver.forkRight,
+  'MERGE' => Maneuver.merge,
+  'ROUNDABOUT_LEFT' => Maneuver.roundaboutLeft,
+  'ROUNDABOUT_RIGHT' => Maneuver.roundaboutRight,
+  'FERRY' || 'FERRY_TRAIN' => Maneuver.ferry,
+  'NAME_CHANGE' => Maneuver.nameChange,
+  _ => Maneuver.unknown,
+};

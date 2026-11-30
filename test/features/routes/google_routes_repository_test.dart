@@ -59,7 +59,24 @@ void main() {
       expect(r.duration, const Duration(minutes: 18));
       expect(r.typicalDuration, const Duration(minutes: 14));
       expect(r.delay, const Duration(minutes: 4));
-      expect(r.distanceM, 7020);
+      expect(r.distanceM, 7551);
+    });
+
+    test('steps, each pinned to where it starts on the polyline', () {
+      final steps = routes.first.steps;
+      expect(steps.map((s) => s.maneuver), [
+        Maneuver.depart,
+        Maneuver.turnRight,
+        Maneuver.slightLeft,
+        Maneuver.turnRight,
+        Maneuver.turnLeft,
+        Maneuver.turnRight,
+        Maneuver.turnLeft,
+      ]);
+      expect(steps.map((s) => s.startIndex), [0, 2, 5, 7, 10, 13, 15]);
+      expect(steps[1].instruction, 'Turn right onto Jalan Bangsar');
+      expect(steps[1].distanceM, 1905);
+      expect(routes[1].steps, isEmpty, reason: 'alternatives have none here');
     });
 
     test('decodes the polyline into points', () {

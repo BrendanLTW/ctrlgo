@@ -21,6 +21,46 @@ enum TrafficLevel { clear, moderate, heavy }
 /// Traffic along points [start, end) of a route's polyline.
 typedef TrafficSegment = ({int start, int end, TrafficLevel level});
 
+/// What to do at a step (the Routes API's maneuvers, plus [arrive] for the
+/// end of the route).
+enum Maneuver {
+  depart,
+  straight,
+  turnLeft,
+  turnRight,
+  slightLeft,
+  slightRight,
+  sharpLeft,
+  sharpRight,
+  uTurnLeft,
+  uTurnRight,
+  rampLeft,
+  rampRight,
+  forkLeft,
+  forkRight,
+  merge,
+  roundaboutLeft,
+  roundaboutRight,
+  ferry,
+  nameChange,
+  arrive,
+  unknown,
+}
+
+/// One turn-by-turn instruction. [startIndex] is the route polyline point
+/// where it begins, so guidance can measure along the route to it.
+@freezed
+abstract class RouteStep with _$RouteStep {
+  const factory({
+    required Maneuver maneuver,
+    required int startIndex,
+
+    /// As the provider words it, e.g. "Turn right onto Jalan Bangsar".
+    @Default('') String instruction,
+    @Default(0) int distanceM,
+  }) = _RouteStep;
+}
+
 /// One way to get there (US-2): what the route card and the map show.
 @freezed
 abstract class RouteOption with _$RouteOption {
@@ -39,6 +79,9 @@ abstract class RouteOption with _$RouteOption {
 
     /// The provider's recommended route.
     @Default(false) bool recommended,
+
+    /// Turn by turn, in order; the first is the departure.
+    @Default([]) List<RouteStep> steps,
   }) = _RouteOption;
   const new _();
 

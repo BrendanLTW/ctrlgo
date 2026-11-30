@@ -93,7 +93,7 @@ test/ · integration_test/ · test_fixtures/ (recorded API responses)
 
 ## Phase 2 — Navigation (weeks 4–5)
 
-- [ ] **2.1 Guidance engine (pure Dart)**: snap the position to the route, distance to the next manoeuvre, remaining distance and ETA, arrival detection.
+- [x] **2.1 Guidance engine (pure Dart)**: snap the position to the route, distance to the next manoeuvre, remaining distance and ETA, arrival detection.
   Done when: unit tests replay the recorded drive and assert the banner states at 10 checkpoints.
 - [ ] **2.2 Navigation screen** (FR-04): `TurnBanner`, "Then" strip, `NavPanel` with ETA, End, speed and limit.
   Done when: golden tests for light and dark; End returns to Explore.

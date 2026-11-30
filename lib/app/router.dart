@@ -1,6 +1,9 @@
 import 'package:ctrlgo/app/app_shell.dart';
 import 'package:ctrlgo/core/theme/ct_text.dart';
 import 'package:ctrlgo/features/map/presentation/explore_screen.dart';
+import 'package:ctrlgo/features/saved/domain/saved_place.dart';
+import 'package:ctrlgo/features/saved/presentation/place_edit_screen.dart';
+import 'package:ctrlgo/features/saved/presentation/saved_screen.dart';
 import 'package:ctrlgo/features/search/presentation/search_screen.dart';
 import 'package:ctrlgo/l10n/l10n.dart';
 import 'package:flutter/material.dart';
@@ -32,17 +35,31 @@ GoRouter buildRouter({Widget Function(AppTab tab) tabRoot = _tabRoot}) {
       ),
       // Above the shell: Search covers the tabs and nav, as on the canvas.
       GoRoute(path: searchRoute, builder: (_, _) => const SearchScreen()),
+      GoRoute(
+        path: placeNewPath,
+        builder: (_, state) => PlaceEditScreen(
+          kind:
+              PlaceKind.values.asNameMap()[state.uri.queryParameters['kind']] ??
+              PlaceKind.favourite,
+        ),
+      ),
+      GoRoute(
+        path: placeEditPath,
+        builder: (_, state) =>
+            PlaceEditScreen(id: int.parse(state.pathParameters['id']!)),
+      ),
     ],
   );
 }
 
 Widget _tabRoot(AppTab tab) => switch (tab) {
   AppTab.explore => const ExploreScreen(),
+  AppTab.saved => const SavedScreen(),
   _ => _placeholder(tab),
 };
 
-// shortcut: placeholder until each tab's real screen lands (Saved 1.5,
-// Friends 3.3, Profile later).
+// shortcut: placeholder until each tab's real screen lands (Friends 3.3,
+// Profile later).
 Widget _placeholder(AppTab tab) => Builder(
   builder: (context) => Scaffold(
     body: Center(child: Text(tab.label(context.l10n), style: CtText.pageTitle)),

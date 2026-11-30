@@ -381,6 +381,192 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'yesterday'**
   String get yesterday;
+
+  /// No description provided for @edit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get edit;
+
+  /// No description provided for @done.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get done;
+
+  /// No description provided for @save.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get save;
+
+  /// No description provided for @favouritesCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Favourites · {count}'**
+  String favouritesCount(int count);
+
+  /// No description provided for @addHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your home'**
+  String get addHome;
+
+  /// No description provided for @addWork.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your work'**
+  String get addWork;
+
+  /// No description provided for @noFavourites.
+  ///
+  /// In en, this message translates to:
+  /// **'Places you save show up here.'**
+  String get noFavourites;
+
+  /// No description provided for @removedPlace.
+  ///
+  /// In en, this message translates to:
+  /// **'Removed “{name}”'**
+  String removedPlace(String name);
+
+  /// No description provided for @undo.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get undo;
+
+  /// No description provided for @removePlace.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove {name}'**
+  String removePlace(String name);
+
+  /// No description provided for @placeOptions.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit {name}'**
+  String placeOptions(String name);
+
+  /// No description provided for @travelTime.
+  ///
+  /// In en, this message translates to:
+  /// **'{time} away'**
+  String travelTime(String time);
+
+  /// No description provided for @editPlace.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit place'**
+  String get editPlace;
+
+  /// No description provided for @newPlace.
+  ///
+  /// In en, this message translates to:
+  /// **'New place'**
+  String get newPlace;
+
+  /// No description provided for @adjustPin.
+  ///
+  /// In en, this message translates to:
+  /// **'Adjust pin'**
+  String get adjustPin;
+
+  /// No description provided for @nameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get nameLabel;
+
+  /// No description provided for @saveAs.
+  ///
+  /// In en, this message translates to:
+  /// **'Save as'**
+  String get saveAs;
+
+  /// No description provided for @kindHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Home'**
+  String get kindHome;
+
+  /// No description provided for @kindWork.
+  ///
+  /// In en, this message translates to:
+  /// **'Work'**
+  String get kindWork;
+
+  /// No description provided for @kindFavourite.
+  ///
+  /// In en, this message translates to:
+  /// **'Favourite'**
+  String get kindFavourite;
+
+  /// No description provided for @kindCustom.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom'**
+  String get kindCustom;
+
+  /// No description provided for @replacesUnique.
+  ///
+  /// In en, this message translates to:
+  /// **'Replaces “{name}”, which moves to your favourites.'**
+  String replacesUnique(String name);
+
+  /// No description provided for @iconColour.
+  ///
+  /// In en, this message translates to:
+  /// **'Icon colour'**
+  String get iconColour;
+
+  /// No description provided for @toneOrange.
+  ///
+  /// In en, this message translates to:
+  /// **'Orange'**
+  String get toneOrange;
+
+  /// No description provided for @toneYellow.
+  ///
+  /// In en, this message translates to:
+  /// **'Yellow'**
+  String get toneYellow;
+
+  /// No description provided for @toneGreen.
+  ///
+  /// In en, this message translates to:
+  /// **'Green'**
+  String get toneGreen;
+
+  /// No description provided for @toneBlue.
+  ///
+  /// In en, this message translates to:
+  /// **'Blue'**
+  String get toneBlue;
+
+  /// No description provided for @tonePink.
+  ///
+  /// In en, this message translates to:
+  /// **'Pink'**
+  String get tonePink;
+
+  /// No description provided for @tonePurple.
+  ///
+  /// In en, this message translates to:
+  /// **'Purple'**
+  String get tonePurple;
+
+  /// No description provided for @deletePlace.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete place'**
+  String get deletePlace;
+
+  /// No description provided for @mapPinPreview.
+  ///
+  /// In en, this message translates to:
+  /// **'Map preview of the saved spot'**
+  String get mapPinPreview;
 }
 
 class _AppLocalizationsDelegate

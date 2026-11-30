@@ -16,6 +16,9 @@ import 'package:ctrlgo/features/map/presentation/location_access_controller.dart
 import 'package:ctrlgo/features/map/presentation/location_puck.dart';
 import 'package:ctrlgo/features/map/presentation/location_sheet.dart';
 import 'package:ctrlgo/features/map/presentation/map_button.dart';
+import 'package:ctrlgo/features/saved/domain/saved_place.dart';
+import 'package:ctrlgo/features/saved/presentation/place_edit_screen.dart';
+import 'package:ctrlgo/features/saved/presentation/saved_places_controller.dart';
 import 'package:ctrlgo/features/search/presentation/search_screen.dart';
 import 'package:ctrlgo/l10n/l10n.dart';
 import 'package:flutter/foundation.dart';
@@ -64,6 +67,7 @@ class _ExploreScreenState extends ConsumerState<ExploreScreen> {
       }
     });
     final position = ref.watch(currentPositionProvider).value;
+    final places = ref.watch(savedPlacesProvider).value ?? const [];
     final puckIcons = ref.watch(puckIconsProvider).value;
 
     return Scaffold(
@@ -118,20 +122,31 @@ class _ExploreScreenState extends ConsumerState<ExploreScreen> {
                     child: Row(
                       spacing: 8,
                       children: [
-                        // shortcut: Home and Work need saved places (1.5)
-                        // and routes (1.7); favourites join the row in 1.5.
-                        CtChip(
-                          icon: CtIcon.home,
-                          label: l10n.chipHome,
-                          floating: true,
-                          onPressed: () {},
-                        ),
-                        CtChip(
-                          icon: CtIcon.work,
-                          label: l10n.chipWork,
-                          floating: true,
-                          onPressed: () {},
-                        ),
+                        for (final (kind, icon, label) in [
+                          (PlaceKind.home, CtIcon.home, l10n.chipHome),
+                          (PlaceKind.work, CtIcon.work, l10n.chipWork),
+                        ])
+                          CtChip(
+                            icon: icon,
+                            label: label,
+                            floating: true,
+                            onPressed: () {
+                              // shortcut: a set Home or Work opens Routes
+                              // once 1.7 exists; an unset one is added now.
+                              if (places.any((p) => p.kind == kind)) return;
+                              unawaited(
+                                context.push(placeNewRoute(kind: kind)),
+                              );
+                            },
+                          ),
+                        for (final p in places.where((p) => !p.kind.isUnique))
+                          CtChip(
+                            icon: CtIcon.star,
+                            label: p.name,
+                            floating: true,
+                            // shortcut: opens Routes once 1.7 exists.
+                            onPressed: () {},
+                          ),
                         CtChip(
                           icon: CtIcon.saved,
                           label: l10n.tabSaved,

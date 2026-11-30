@@ -9,6 +9,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 enum CtIcon {
   add('add'),
   bag('bag'),
+  check('check'),
   chevronRight('chevron_right'),
   clock('clock'),
   close('close'),
@@ -23,6 +24,8 @@ enum CtIcon {
   location('location'),
   locationOff('location_off'),
   mic('mic'),
+  minus('minus'),
+  more('more'),
   pinAdd('pin_add'),
   profile('profile'),
   recentre('recentre'),
@@ -30,6 +33,7 @@ enum CtIcon {
   search('search'),
   searchOff('search_off'),
   share('share'),
+  star('star'),
   train('train'),
   tree('tree'),
   work('work');

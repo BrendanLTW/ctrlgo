@@ -13,6 +13,7 @@ import 'package:google_maps_flutter_platform_interface/google_maps_flutter_platf
 import 'fake_location_permission_repository.dart';
 import 'fake_maps_platform.dart';
 import 'fake_recent_search_repository.dart';
+import 'fake_saved_places.dart';
 import 'fixtures.dart';
 
 /// The fake installed by `flutter_test_config.dart`.
@@ -28,6 +29,8 @@ Future<FakeLocationPermissionRepository> pumpApp(
   PositionSource? positions,
   FixturePlaceSearchRepository? places,
   FakeRecentSearchRepository? recents,
+  FakeSavedPlaceRepository? saved,
+  FakeTravelTimes? travel,
   Clock? clock,
 }) async {
   tester.view
@@ -51,6 +54,12 @@ Future<FakeLocationPermissionRepository> pumpApp(
           recents ?? FakeRecentSearchRepository(),
         ),
         if (clock != null) clockProvider.overrideWithValue(clock),
+        savedPlaceRepositoryProvider.overrideWithValue(
+          saved ?? FakeSavedPlaceRepository(),
+        ),
+        travelTimeRepositoryProvider.overrideWithValue(
+          travel ?? FakeTravelTimes(),
+        ),
         placeSearchRepositoryProvider.overrideWithValue(
           places ?? FixturePlaceSearchRepository(),
         ),

@@ -157,4 +157,109 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get yesterday => 'yesterday';
+
+  @override
+  String get edit => 'Edit';
+
+  @override
+  String get done => 'Done';
+
+  @override
+  String get save => 'Save';
+
+  @override
+  String favouritesCount(int count) {
+    return 'Favourites · $count';
+  }
+
+  @override
+  String get addHome => 'Add your home';
+
+  @override
+  String get addWork => 'Add your work';
+
+  @override
+  String get noFavourites => 'Places you save show up here.';
+
+  @override
+  String removedPlace(String name) {
+    return 'Removed “$name”';
+  }
+
+  @override
+  String get undo => 'Undo';
+
+  @override
+  String removePlace(String name) {
+    return 'Remove $name';
+  }
+
+  @override
+  String placeOptions(String name) {
+    return 'Edit $name';
+  }
+
+  @override
+  String travelTime(String time) {
+    return '$time away';
+  }
+
+  @override
+  String get editPlace => 'Edit place';
+
+  @override
+  String get newPlace => 'New place';
+
+  @override
+  String get adjustPin => 'Adjust pin';
+
+  @override
+  String get nameLabel => 'Name';
+
+  @override
+  String get saveAs => 'Save as';
+
+  @override
+  String get kindHome => 'Home';
+
+  @override
+  String get kindWork => 'Work';
+
+  @override
+  String get kindFavourite => 'Favourite';
+
+  @override
+  String get kindCustom => 'Custom';
+
+  @override
+  String replacesUnique(String name) {
+    return 'Replaces “$name”, which moves to your favourites.';
+  }
+
+  @override
+  String get iconColour => 'Icon colour';
+
+  @override
+  String get toneOrange => 'Orange';
+
+  @override
+  String get toneYellow => 'Yellow';
+
+  @override
+  String get toneGreen => 'Green';
+
+  @override
+  String get toneBlue => 'Blue';
+
+  @override
+  String get tonePink => 'Pink';
+
+  @override
+  String get tonePurple => 'Purple';
+
+  @override
+  String get deletePlace => 'Delete place';
+
+  @override
+  String get mapPinPreview => 'Map preview of the saved spot';
 }

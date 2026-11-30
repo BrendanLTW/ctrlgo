@@ -408,3 +408,99 @@ final class RecentSearchRepositoryProvider
 
 String _$recentSearchRepositoryHash() =>
     r'992b5a12e733cc3877efaac0d7be7e85f88c2350';
+
+@ProviderFor(savedPlaceRepository)
+final savedPlaceRepositoryProvider = SavedPlaceRepositoryProvider._();
+
+final class SavedPlaceRepositoryProvider
+    extends
+        $FunctionalProvider<
+          SavedPlaceRepository,
+          SavedPlaceRepository,
+          SavedPlaceRepository
+        >
+    with $Provider<SavedPlaceRepository> {
+  SavedPlaceRepositoryProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'savedPlaceRepositoryProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$savedPlaceRepositoryHash();
+
+  @$internal
+  @override
+  $ProviderElement<SavedPlaceRepository> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
+
+  @override
+  SavedPlaceRepository create(Ref ref) {
+    return savedPlaceRepository(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(SavedPlaceRepository value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<SavedPlaceRepository>(value),
+    );
+  }
+}
+
+String _$savedPlaceRepositoryHash() =>
+    r'8d4a5481a4d414791f54d88ec8ef14ea515a139d';
+
+@ProviderFor(travelTimeRepository)
+final travelTimeRepositoryProvider = TravelTimeRepositoryProvider._();
+
+final class TravelTimeRepositoryProvider
+    extends
+        $FunctionalProvider<
+          TravelTimeRepository,
+          TravelTimeRepository,
+          TravelTimeRepository
+        >
+    with $Provider<TravelTimeRepository> {
+  TravelTimeRepositoryProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'travelTimeRepositoryProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$travelTimeRepositoryHash();
+
+  @$internal
+  @override
+  $ProviderElement<TravelTimeRepository> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
+
+  @override
+  TravelTimeRepository create(Ref ref) {
+    return travelTimeRepository(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(TravelTimeRepository value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<TravelTimeRepository>(value),
+    );
+  }
+}
+
+String _$travelTimeRepositoryHash() =>
+    r'76907ca0b59c3b9ed654d6dffc0ad9762a00a9d4';

@@ -6,6 +6,9 @@ import 'package:ctrlgo/core/location/location_access.dart';
 import 'package:ctrlgo/core/location/position_source.dart';
 import 'package:ctrlgo/core/network/connectivity.dart';
 import 'package:ctrlgo/core/time/clock.dart';
+import 'package:ctrlgo/features/routes/domain/travel_time_repository.dart';
+import 'package:ctrlgo/features/saved/data/drift_saved_place_repository.dart';
+import 'package:ctrlgo/features/saved/domain/saved_place.dart';
 import 'package:ctrlgo/features/search/data/drift_recent_search_repository.dart';
 import 'package:ctrlgo/features/search/data/google_places_repository.dart';
 import 'package:ctrlgo/features/search/domain/place_search_repository.dart';
@@ -67,3 +70,10 @@ RecentSearchRepository recentSearchRepository(Ref ref) =>
       ref.watch(appDatabaseProvider),
       ref.watch(clockProvider),
     );
+
+@Riverpod(keepAlive: true)
+SavedPlaceRepository savedPlaceRepository(Ref ref) =>
+    DriftSavedPlaceRepository(ref.watch(appDatabaseProvider));
+
+@Riverpod(keepAlive: true)
+TravelTimeRepository travelTimeRepository(Ref ref) => const NoTravelTimes();

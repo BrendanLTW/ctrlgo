@@ -18,7 +18,7 @@ Future<Map<Brightness, String>> mapStyles(Ref ref) async => {
 };
 
 /// Bangsar South, the start of the demo drive.
-const _initialCamera = CameraPosition(
+const defaultCamera = CameraPosition(
   target: LatLng(3.1110, 101.6655),
   zoom: 14,
 );
@@ -30,12 +30,20 @@ class CtMap extends ConsumerWidget {
     this.markers = const {},
     this.trafficEnabled = false,
     this.onMapCreated,
+    this.initialCamera = defaultCamera,
+    this.interactive = true,
+    this.onCameraMove,
     super.key,
   });
 
   final Set<Marker> markers;
   final bool trafficEnabled;
   final MapCreatedCallback? onMapCreated;
+  final CameraPosition initialCamera;
+
+  /// False for a still preview (PlaceEdit until "Adjust pin").
+  final bool interactive;
+  final CameraPositionCallback? onCameraMove;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -43,11 +51,16 @@ class CtMap extends ConsumerWidget {
     if (styles == null) return ColoredBox(color: context.ctColors.ground);
 
     return GoogleMap(
-      initialCameraPosition: _initialCamera,
+      initialCameraPosition: initialCamera,
       style: styles[Theme.of(context).brightness],
       markers: markers,
       trafficEnabled: trafficEnabled,
       onMapCreated: onMapCreated,
+      onCameraMove: onCameraMove,
+      scrollGesturesEnabled: interactive,
+      zoomGesturesEnabled: interactive,
+      rotateGesturesEnabled: interactive,
+      tiltGesturesEnabled: interactive,
       myLocationButtonEnabled: false,
       zoomControlsEnabled: false,
       mapToolbarEnabled: false,

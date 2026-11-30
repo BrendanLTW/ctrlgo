@@ -12,6 +12,7 @@ import 'package:ctrlgo/core/theme/go_colors.dart';
 import 'package:ctrlgo/core/widgets/ct_button.dart';
 import 'package:ctrlgo/core/widgets/ct_chip.dart';
 import 'package:ctrlgo/core/widgets/ct_icon.dart';
+import 'package:ctrlgo/features/saved/presentation/place_edit_screen.dart';
 import 'package:ctrlgo/features/search/domain/autocomplete_search.dart';
 import 'package:ctrlgo/features/search/domain/place_suggestion.dart';
 import 'package:ctrlgo/features/search/domain/recent_search.dart';
@@ -462,8 +463,7 @@ class _SearchEmpty extends StatelessWidget {
         const SizedBox(height: 20),
         _Group([
           InkWell(
-            // shortcut: PlaceEdit with a map pin arrives in 1.5.
-            onTap: () {},
+            onTap: () => context.push(placeNewRoute()),
             child: ConstrainedBox(
               constraints: const BoxConstraints(minHeight: CtSize.row),
               child: Padding(

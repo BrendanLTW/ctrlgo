@@ -55,6 +55,7 @@ abstract final class CtSize {
   // Explore map overlays, from the canvas `Main` artboard.
   static const double floatingSearch = 56;
   static const double chip = 40;
+  static const double chipSm = 36;
   static const double chipIcon = 18;
   static const double iconButtonSm = 44;
 
@@ -66,6 +67,17 @@ abstract final class CtSize {
 
   /// Recent search rows (`.gi` at 56).
   static const double rowRecent = 56;
+
+  /// Undo toast (canvas `.toast`), and how far above the bottom it sits.
+  static const double toast = 56;
+  static const double toastBottom = 106;
+
+  // Forms, from the canvas `.hdr`, `.inp` and `.pill.sm`.
+  static const double header = 60;
+  static const double input = 56;
+  static const double pillSm = 40;
+  static const double swatch = 44;
+  static const double mapPreview = 132;
 
   /// Bottom of the map buttons, leaving room for the commute card and mode
   /// selector above the nav.

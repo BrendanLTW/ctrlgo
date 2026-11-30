@@ -2,6 +2,8 @@ import 'package:ctrlgo/core/theme/ct_spacing.dart';
 import 'package:ctrlgo/core/widgets/ct_fab.dart';
 import 'package:ctrlgo/core/widgets/ct_icon.dart';
 import 'package:ctrlgo/core/widgets/ct_nav_bar.dart';
+import 'package:ctrlgo/features/saved/presentation/place_edit_screen.dart';
+import 'package:ctrlgo/features/search/presentation/search_screen.dart';
 import 'package:ctrlgo/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
@@ -63,7 +65,7 @@ class AppShell extends StatelessWidget {
                       CtNavItem(icon: _navIcons[t]!, label: t.label(l10n)),
                   ],
                 ),
-                _fabFor(tab, l10n),
+                _fabFor(context, tab, l10n),
               ],
             ),
           ),
@@ -72,25 +74,25 @@ class AppShell extends StatelessWidget {
     );
   }
 
-  // shortcut: actions are no-ops until Search (1.3), PlaceEdit (1.5) and
-  // ShareSheet (3.4) exist; wire each when its screen lands.
-  CtFab _fabFor(AppTab tab, AppLocalizations l10n) => switch (tab) {
-    AppTab.explore || AppTab.profile => CtFab(
-      icon: CtIcon.go,
-      label: l10n.getDirections,
-      onPressed: () {},
-    ),
-    AppTab.friends => CtFab(
-      icon: CtIcon.share,
-      label: l10n.shareMyLocation,
-      onPressed: () {},
-    ),
-    AppTab.saved => CtFab(
-      icon: CtIcon.add,
-      label: l10n.addSavedPlace,
-      onPressed: () {},
-    ),
-  };
+  CtFab _fabFor(BuildContext context, AppTab tab, AppLocalizations l10n) =>
+      switch (tab) {
+        AppTab.explore || AppTab.profile => CtFab(
+          icon: CtIcon.go,
+          label: l10n.getDirections,
+          onPressed: () => context.push(searchRoute),
+        ),
+        AppTab.friends => CtFab(
+          icon: CtIcon.share,
+          label: l10n.shareMyLocation,
+          // shortcut: no-op until ShareSheet (3.4).
+          onPressed: () {},
+        ),
+        AppTab.saved => CtFab(
+          icon: CtIcon.add,
+          label: l10n.addSavedPlace,
+          onPressed: () => context.push(placeNewRoute()),
+        ),
+      };
 }
 
 const Map<AppTab, CtIcon> _navIcons = {

@@ -47,5 +47,78 @@
   "dropPin": "Drop a pin instead",
   "dropPinSub": "Pick the spot on the map and save it",
   "today": "today",
-  "yesterday": "yesterday"
+  "yesterday": "yesterday",
+  "edit": "Edit",
+  "done": "Done",
+  "save": "Save",
+  "favouritesCount": "Favourites · {count}",
+  "@favouritesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "addHome": "Add your home",
+  "addWork": "Add your work",
+  "noFavourites": "Places you save show up here.",
+  "removedPlace": "Removed “{name}”",
+  "@removedPlace": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "undo": "Undo",
+  "removePlace": "Remove {name}",
+  "@removePlace": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "placeOptions": "Edit {name}",
+  "@placeOptions": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "travelTime": "{time} away",
+  "@travelTime": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "editPlace": "Edit place",
+  "newPlace": "New place",
+  "adjustPin": "Adjust pin",
+  "nameLabel": "Name",
+  "saveAs": "Save as",
+  "kindHome": "Home",
+  "kindWork": "Work",
+  "kindFavourite": "Favourite",
+  "kindCustom": "Custom",
+  "replacesUnique": "Replaces “{name}”, which moves to your favourites.",
+  "@replacesUnique": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "iconColour": "Icon colour",
+  "toneOrange": "Orange",
+  "toneYellow": "Yellow",
+  "toneGreen": "Green",
+  "toneBlue": "Blue",
+  "tonePink": "Pink",
+  "tonePurple": "Purple",
+  "deletePlace": "Delete place",
+  "mapPinPreview": "Map preview of the saved spot"
 }

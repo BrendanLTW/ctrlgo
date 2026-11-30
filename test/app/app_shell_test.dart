@@ -125,4 +125,19 @@ void main() {
     expect(tester.takeException(), isNull);
     expect(find.byType(CtFab), findsOneWidget);
   });
+
+  testWidgets('fits a 360 dp phone: the selected label drops, nothing '
+      'overflows', (tester) async {
+    final semantics = tester.ensureSemantics();
+    await _pumpShell(tester);
+    tester.view.physicalSize = const Size(360, 780);
+    await tester.pumpAndSettle();
+
+    expect(tester.takeException(), isNull);
+    expect(find.text('Explore'), findsNothing, reason: 'no visible label');
+    expect(find.bySemanticsLabel('Explore'), findsOneWidget);
+    await _tapTab(tester, 'Saved');
+    expect(_fabLabel(tester), 'Add a saved place');
+    semantics.dispose();
+  });
 }

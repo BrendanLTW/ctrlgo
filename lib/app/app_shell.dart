@@ -51,19 +51,23 @@ class AppShell extends StatelessWidget {
             bottom: bottom,
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              spacing: CtSpacing.cardGap,
               children: [
-                CtNavBar(
-                  semanticLabel: l10n.mainNavigation,
-                  selectedIndex: shell.currentIndex,
-                  onSelected: (i) => shell.goBranch(
-                    i,
-                    // Tapping the current tab returns it to its root.
-                    initialLocation: i == shell.currentIndex,
+                // Shrinks on phones narrower than the canvas.
+                Flexible(
+                  child: CtNavBar(
+                    semanticLabel: l10n.mainNavigation,
+                    selectedIndex: shell.currentIndex,
+                    onSelected: (i) => shell.goBranch(
+                      i,
+                      // Tapping the current tab returns it to its root.
+                      initialLocation: i == shell.currentIndex,
+                    ),
+                    items: [
+                      for (final t in AppTab.values)
+                        CtNavItem(icon: _navIcons[t]!, label: t.label(l10n)),
+                    ],
                   ),
-                  items: [
-                    for (final t in AppTab.values)
-                      CtNavItem(icon: _navIcons[t]!, label: t.label(l10n)),
-                  ],
                 ),
                 _fabFor(context, tab, l10n),
               ],

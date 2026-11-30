@@ -14,7 +14,9 @@ class CtNavItem {
 }
 
 /// Floating pill nav (DESIGN §3). Unselected items show only their icon;
-/// the selected one adds its label on a `fill` pill.
+/// the selected one adds its label on a `fill` pill. Narrower than the
+/// canvas's 278 px (phones under 390 dp wide), the label drops so all four
+/// tabs still fit; screen readers still hear it.
 class CtNavBar extends StatelessWidget {
   const new({
     required this.items,
@@ -34,36 +36,48 @@ class CtNavBar extends StatelessWidget {
     return Semantics(
       container: true,
       label: semanticLabel,
-      child: Container(
-        width: CtSize.navWidth,
-        height: CtSize.navHeight,
-        padding: const EdgeInsets.symmetric(horizontal: CtSize.navPadX),
-        decoration: ShapeDecoration(
-          color: context.ctColors.surface,
-          shape: const StadiumBorder(),
-          shadows: context.shadows.floating,
-        ),
-        child: Row(
-          spacing: CtSize.navGap,
-          children: [
-            for (final (i, item) in items.indexed)
-              _NavButton(
-                item: item,
-                selected: i == selectedIndex,
-                onTap: () => onSelected(i),
-              ),
-          ],
-        ),
+      child: LayoutBuilder(
+        builder: (context, constraints) {
+          final compact = constraints.maxWidth < CtSize.navWidth;
+          return Container(
+            width: compact ? constraints.maxWidth : CtSize.navWidth,
+            height: CtSize.navHeight,
+            padding: const EdgeInsets.symmetric(horizontal: CtSize.navPadX),
+            decoration: ShapeDecoration(
+              color: context.ctColors.surface,
+              shape: const StadiumBorder(),
+              shadows: context.shadows.floating,
+            ),
+            child: Row(
+              spacing: CtSize.navGap,
+              children: [
+                for (final (i, item) in items.indexed)
+                  _NavButton(
+                    item: item,
+                    selected: i == selectedIndex,
+                    showLabel: i == selectedIndex && !compact,
+                    onTap: () => onSelected(i),
+                  ),
+              ],
+            ),
+          );
+        },
       ),
     );
   }
 }
 
 class _NavButton extends StatelessWidget {
-  const new({required this.item, required this.selected, required this.onTap});
+  const new({
+    required this.item,
+    required this.selected,
+    required this.showLabel,
+    required this.onTap,
+  });
 
   final CtNavItem item;
   final bool selected;
+  final bool showLabel;
   final VoidCallback onTap;
 
   @override
@@ -84,7 +98,7 @@ class _NavButton extends StatelessWidget {
             height: CtSize.navItemHeight,
             child: Padding(
               padding: EdgeInsets.symmetric(
-                horizontal: selected ? CtSize.navItemPadX : 0,
+                horizontal: showLabel ? CtSize.navItemPadX : 0,
               ),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.center,
@@ -97,7 +111,7 @@ class _NavButton extends StatelessWidget {
                     color: c.ink,
                     stroke: CtIconStroke.nav,
                   ),
-                  if (selected)
+                  if (showLabel)
                     // shortcut: the 278 px pill only fits the label at 1x;
                     // revisit in the 5.5 accessibility pass.
                     MediaQuery.withNoTextScaling(
@@ -113,6 +127,6 @@ class _NavButton extends StatelessWidget {
         ),
       ),
     );
-    return selected ? button : Expanded(child: button);
+    return showLabel ? button : Expanded(child: button);
   }
 }

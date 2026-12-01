@@ -16,6 +16,12 @@ abstract final class Env {
 
   static const packageName = 'app.ctrlgo';
 
+  /// Where the Firebase emulators run, e.g. `10.0.2.2` from the Android
+  /// emulator or `localhost` from the iOS simulator. Empty: no emulators.
+  static const firebaseEmulatorHost = String.fromEnvironment(
+    'FIREBASE_EMULATOR_HOST',
+  );
+
   static bool get _ios => defaultTargetPlatform == TargetPlatform.iOS;
 
   /// Google Maps Platform key for the platform we're running on. Empty when

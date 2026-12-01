@@ -386,5 +386,43 @@
       }
     }
   },
-  "savePlace": "Save place"
+  "savePlace": "Save place",
+  "signInTitle": "Sign in to share with friends",
+  "signInBody": "An account lets friends find you, and see where you are only when you choose to share.",
+  "continueWithGoogle": "Continue with Google",
+  "continueWithApple": "Continue with Apple",
+  "testSignIn": "Test sign-in (emulator)",
+  "testName": "Test name",
+  "accountsUnavailable": "Accounts aren't set up in this build yet. Maps, search and navigation still work.",
+  "signInFailed": "Couldn't sign in. Check your connection and try again.",
+  "chooseUsername": "Choose a username",
+  "usernameBody": "Friends add you by this name.",
+  "usernameRules": "3–20 characters: letters, numbers, dots and underscores",
+  "usernameTooShort": "At least 3 characters",
+  "usernameTooLong": "At most 20 characters",
+  "usernameBadCharacters": "Only letters, numbers, dots and underscores",
+  "usernameTaken": "That one's taken",
+  "usernameChecking": "Checking…",
+  "usernameAvailable": "@{name} is available",
+  "@usernameAvailable": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "continueLabel": "Continue",
+  "signIn": "Sign in",
+  "signInCardBody": "Find friends and share your location",
+  "finishAccount": "Choose your username",
+  "finishAccountBody": "One step left to finish your account",
+  "signOut": "Sign out",
+  "atUsername": "@{name}",
+  "@atUsername": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  }
 }

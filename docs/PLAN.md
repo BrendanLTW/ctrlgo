@@ -113,8 +113,9 @@ test/ · integration_test/ · test_fixtures/ (recorded API responses)
 - [x] **3.1 Firebase setup**: Auth (Google, Apple), Firestore, Functions (TypeScript), FCM, App Check; emulator config; the rules test harness in `functions/test`.
   Done when: `emulators:exec` runs an empty rules suite in CI.
   Note: backend side done against the offline `demo-ctrlgo` project (emulators, deny-all rules, functions workspace, rules CI job). Connecting the app (`firebase_options.dart`, `google-services.json`, Auth providers, FCM, App Check) needs a real Firebase project only the owner can create; it's picked up in 3.2.
-- [ ] **3.2 Sign-in and username** (FR-06): unique lowercase username reserved in a transaction.
+- [x] **3.2 Sign-in and username** (FR-06): unique lowercase username reserved in a transaction.
   Done when: rules tests show a username can't be taken twice and a profile can't be edited by another user.
+  Note: Google and Apple sign-in (phone dropped, PRD open question closed). Built and tested against the emulators (`FIREBASE_EMULATOR_HOST`, debug-only test sign-in). **Blocker for real sign-in:** a Firebase project (owner to create), then `flutterfire configure`, enable Google and Apple providers, add the SHA-1 for Google on Android and the Sign in with Apple capability on iOS. Until then release builds show "Accounts aren't set up".
 - [ ] **3.3 Friend requests** (FR-07): send by username, QR code or invite link; accept or decline; remove; block.
   Done when: rules tests cover each allow and deny case, including blocked users being unable to send requests; widget tests cover `Friends`, `AddFriend` and `FriendsEmpty`.
 - [ ] **3.4 Shares** (FR-08): `ShareSheet` with duration, mode and audience; writes a `Share`; Cloud Function deletes expired shares every minute and on arrival.

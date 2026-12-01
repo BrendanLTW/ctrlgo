@@ -527,4 +527,85 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get savePlace => 'Save place';
+
+  @override
+  String get signInTitle => 'Sign in to share with friends';
+
+  @override
+  String get signInBody =>
+      'An account lets friends find you, and see where you are only when you choose to share.';
+
+  @override
+  String get continueWithGoogle => 'Continue with Google';
+
+  @override
+  String get continueWithApple => 'Continue with Apple';
+
+  @override
+  String get testSignIn => 'Test sign-in (emulator)';
+
+  @override
+  String get testName => 'Test name';
+
+  @override
+  String get accountsUnavailable =>
+      'Accounts aren\'t set up in this build yet. Maps, search and navigation still work.';
+
+  @override
+  String get signInFailed =>
+      'Couldn\'t sign in. Check your connection and try again.';
+
+  @override
+  String get chooseUsername => 'Choose a username';
+
+  @override
+  String get usernameBody => 'Friends add you by this name.';
+
+  @override
+  String get usernameRules =>
+      '3–20 characters: letters, numbers, dots and underscores';
+
+  @override
+  String get usernameTooShort => 'At least 3 characters';
+
+  @override
+  String get usernameTooLong => 'At most 20 characters';
+
+  @override
+  String get usernameBadCharacters =>
+      'Only letters, numbers, dots and underscores';
+
+  @override
+  String get usernameTaken => 'That one\'s taken';
+
+  @override
+  String get usernameChecking => 'Checking…';
+
+  @override
+  String usernameAvailable(String name) {
+    return '@$name is available';
+  }
+
+  @override
+  String get continueLabel => 'Continue';
+
+  @override
+  String get signIn => 'Sign in';
+
+  @override
+  String get signInCardBody => 'Find friends and share your location';
+
+  @override
+  String get finishAccount => 'Choose your username';
+
+  @override
+  String get finishAccountBody => 'One step left to finish your account';
+
+  @override
+  String get signOut => 'Sign out';
+
+  @override
+  String atUsername(String name) {
+    return '@$name';
+  }
 }

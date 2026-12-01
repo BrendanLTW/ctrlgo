@@ -174,7 +174,7 @@ P0 is the minimum shippable app, P1 completes the public launch, P2 holds stretc
 | FR-03 | Route options for car and walking with traffic-aware ETA | US-2 | P0 |
 | FR-04 | Turn-by-turn navigation: banner, next turn, ETA panel, end trip | US-3 | P0 |
 | FR-05 | Saved places: Home, Work, favourites; add, edit, delete with Undo | US-15 | P0 |
-| FR-06 | Account (Google or phone sign-in), profile and username | US-9 | P0 |
+| FR-06 | Account (Google or Apple sign-in), profile and username | US-9 | P0 |
 | FR-07 | Friends: request, accept, remove, block | US-9 | P0 |
 | FR-08 | Temporary live sharing with duration, audience and one-tap stop | US-10 | P0 |
 | FR-09 | Friends on the map with distance, ETA and last-update age | US-11 | P0 |
@@ -335,6 +335,6 @@ The biggest risks are API cost and the complexity of background location, not th
 - [ ] Which source gives line-level disruption alerts for Rapid KL and KTM? (Live positions exist in data.gov.my GTFS-realtime; alerts may not.)
 - [ ] Parking prices: no public API. Curate a small dataset for KLCC and Bangsar, or drop prices and show only locations?
 - [ ] Keep Google Maps for display and accept no offline areas, or move to Mapbox or MapLibre?
-- [ ] Is phone sign-in worth the SMS cost, or is Google and Apple sign-in enough?
+- [x] Is phone sign-in worth the SMS cost, or is Google and Apple sign-in enough? **Google and Apple** (decided 2026-12-01): no SMS cost, and Apple is required on iOS once Google is offered.
 - [ ] Which two Phase 6 features will you build?
 - [ ] Play Store release, or APK only?

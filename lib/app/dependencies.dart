@@ -1,3 +1,4 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:ctrlgo/app/env.dart';
 import 'package:ctrlgo/core/db/app_database.dart';
 import 'package:ctrlgo/core/location/geolocator_permission_repository.dart';
@@ -6,6 +7,8 @@ import 'package:ctrlgo/core/location/location_access.dart';
 import 'package:ctrlgo/core/location/position_source.dart';
 import 'package:ctrlgo/core/network/connectivity.dart';
 import 'package:ctrlgo/core/time/clock.dart';
+import 'package:ctrlgo/features/auth/data/firebase_auth_repository.dart';
+import 'package:ctrlgo/features/auth/domain/account.dart';
 import 'package:ctrlgo/features/navigation/data/google_roads_speed_limits.dart';
 import 'package:ctrlgo/features/navigation/domain/speed.dart';
 import 'package:ctrlgo/features/places/data/google_nearby_parking.dart';
@@ -22,6 +25,7 @@ import 'package:ctrlgo/features/search/domain/place_search_repository.dart';
 import 'package:ctrlgo/features/search/domain/recent_search.dart';
 import 'package:dio/dio.dart';
 import 'package:drift_flutter/drift_flutter.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -110,3 +114,21 @@ NearbyParkingRepository nearbyParkingRepository(Ref ref) => GoogleNearbyParking(
   apiKey: Env.mapsApiKey,
   appHeaders: Env.mapsAppHeaders,
 );
+
+/// Whether Firebase started in this build (see `initFirebase`).
+@Riverpod(keepAlive: true)
+bool firebaseReady(Ref ref) => false;
+
+@Riverpod(keepAlive: true)
+AuthRepository authRepository(Ref ref) => ref.watch(firebaseReadyProvider)
+    ? FirebaseAuthRepository(
+        FirebaseAuth.instance,
+        // Only the emulators accept made-up accounts.
+        canSignInForTesting: Env.firebaseEmulatorHost.isNotEmpty,
+      )
+    : const UnavailableAuth();
+
+@Riverpod(keepAlive: true)
+ProfileRepository profileRepository(Ref ref) => ref.watch(firebaseReadyProvider)
+    ? FirestoreProfileRepository(FirebaseFirestore.instance)
+    : const UnavailableProfiles();

@@ -1,11 +1,64 @@
 rules_version = '2';
 
-// Deny by default. Each collection opens deliberately in its own task,
-// with allow and deny tests in functions/test (PLAN Phase 3 gate).
+// Deny by default. Each collection opens deliberately, with allow and deny
+// tests in functions/test (PLAN Phase 3 gate). No rule is ever `if true`.
 service cloud.firestore {
   match /databases/{database}/documents {
-    match /{document=**} {
-      allow read, write: if false;
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isSelf(uid) {
+      return signedIn() && request.auth.uid == uid;
+    }
+
+    // PRD §7: lowercase letters, digits, dot and underscore, 3–20 long.
+    function validUsername(name) {
+      return name is string && name.matches('^[a-z0-9._]{3,20}$');
+    }
+
+    // User profiles (PRD §7 User). Readable by signed-in users, so friends
+    // can find each other (blocking narrows this in 3.3). Only you write
+    // yours, and its username must be reserved to you in the same write.
+    match /users/{uid} {
+      allow read: if signedIn();
+
+      allow create, update: if isSelf(uid)
+        && request.resource.data.keys().hasOnly(
+             ['displayName', 'username', 'photoUrl', 'createdAt'])
+        && request.resource.data.displayName is string
+        && request.resource.data.displayName.size() <= 60
+        && validUsername(request.resource.data.username)
+        && getAfter(/databases/$(database)/documents/usernames/$(request.resource.data.username)).data.uid == uid
+        && (request.method == 'create'
+            ? request.resource.data.createdAt == request.time
+            : request.resource.data.createdAt == resource.data.createdAt);
+
+      // Account deletion goes through a Cloud Function (it must also free
+      // the username and end shares).
+      allow delete: if false;
+    }
+
+    // One document per taken username: the document's existence is the
+    // lock. Creating it fails if it exists, so a name can't be taken twice,
+    // even by two people at once.
+    match /usernames/{name} {
+      allow read: if signedIn();
+
+      // Only for yourself, only a valid name, and only alongside a profile
+      // that points at it.
+      allow create: if validUsername(name)
+        && isSelf(request.resource.data.uid)
+        && request.resource.data.keys().hasOnly(['uid'])
+        && getAfter(/databases/$(database)/documents/users/$(request.auth.uid)).data.username == name;
+
+      // A taken name never changes hands by update.
+      allow update: if false;
+
+      // Free your old name when you change it, in the same write.
+      allow delete: if isSelf(resource.data.uid)
+        && getAfter(/databases/$(database)/documents/users/$(request.auth.uid)).data.username != name;
     }
   }
 }

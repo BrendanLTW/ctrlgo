@@ -969,6 +969,150 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Save place'**
   String get savePlace;
+
+  /// No description provided for @signInTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to share with friends'**
+  String get signInTitle;
+
+  /// No description provided for @signInBody.
+  ///
+  /// In en, this message translates to:
+  /// **'An account lets friends find you, and see where you are only when you choose to share.'**
+  String get signInBody;
+
+  /// No description provided for @continueWithGoogle.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue with Google'**
+  String get continueWithGoogle;
+
+  /// No description provided for @continueWithApple.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue with Apple'**
+  String get continueWithApple;
+
+  /// No description provided for @testSignIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Test sign-in (emulator)'**
+  String get testSignIn;
+
+  /// No description provided for @testName.
+  ///
+  /// In en, this message translates to:
+  /// **'Test name'**
+  String get testName;
+
+  /// No description provided for @accountsUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Accounts aren\'t set up in this build yet. Maps, search and navigation still work.'**
+  String get accountsUnavailable;
+
+  /// No description provided for @signInFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t sign in. Check your connection and try again.'**
+  String get signInFailed;
+
+  /// No description provided for @chooseUsername.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a username'**
+  String get chooseUsername;
+
+  /// No description provided for @usernameBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Friends add you by this name.'**
+  String get usernameBody;
+
+  /// No description provided for @usernameRules.
+  ///
+  /// In en, this message translates to:
+  /// **'3–20 characters: letters, numbers, dots and underscores'**
+  String get usernameRules;
+
+  /// No description provided for @usernameTooShort.
+  ///
+  /// In en, this message translates to:
+  /// **'At least 3 characters'**
+  String get usernameTooShort;
+
+  /// No description provided for @usernameTooLong.
+  ///
+  /// In en, this message translates to:
+  /// **'At most 20 characters'**
+  String get usernameTooLong;
+
+  /// No description provided for @usernameBadCharacters.
+  ///
+  /// In en, this message translates to:
+  /// **'Only letters, numbers, dots and underscores'**
+  String get usernameBadCharacters;
+
+  /// No description provided for @usernameTaken.
+  ///
+  /// In en, this message translates to:
+  /// **'That one\'s taken'**
+  String get usernameTaken;
+
+  /// No description provided for @usernameChecking.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking…'**
+  String get usernameChecking;
+
+  /// No description provided for @usernameAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'@{name} is available'**
+  String usernameAvailable(String name);
+
+  /// No description provided for @continueLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get continueLabel;
+
+  /// No description provided for @signIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in'**
+  String get signIn;
+
+  /// No description provided for @signInCardBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Find friends and share your location'**
+  String get signInCardBody;
+
+  /// No description provided for @finishAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose your username'**
+  String get finishAccount;
+
+  /// No description provided for @finishAccountBody.
+  ///
+  /// In en, this message translates to:
+  /// **'One step left to finish your account'**
+  String get finishAccountBody;
+
+  /// No description provided for @signOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out'**
+  String get signOut;
+
+  /// No description provided for @atUsername.
+  ///
+  /// In en, this message translates to:
+  /// **'@{name}'**
+  String atUsername(String name);
 }
 
 class _AppLocalizationsDelegate

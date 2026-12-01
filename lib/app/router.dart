@@ -1,5 +1,8 @@
 import 'package:ctrlgo/app/app_shell.dart';
 import 'package:ctrlgo/core/theme/ct_text.dart';
+import 'package:ctrlgo/features/auth/presentation/profile_screen.dart';
+import 'package:ctrlgo/features/auth/presentation/sign_in_screen.dart';
+import 'package:ctrlgo/features/auth/presentation/username_screen.dart';
 import 'package:ctrlgo/features/map/presentation/explore_screen.dart';
 import 'package:ctrlgo/features/navigation/presentation/arrived_screen.dart';
 import 'package:ctrlgo/features/navigation/presentation/navigate_screen.dart';
@@ -41,6 +44,8 @@ GoRouter buildRouter({Widget Function(AppTab tab) tabRoot = _tabRoot}) {
       GoRoute(path: searchRoute, builder: (_, _) => const SearchScreen()),
       GoRoute(path: navigatePath, builder: (_, _) => const NavigateScreen()),
       GoRoute(path: arrivedPath, builder: (_, _) => const ArrivedScreen()),
+      GoRoute(path: signInPath, builder: (_, _) => const SignInScreen()),
+      GoRoute(path: usernamePath, builder: (_, _) => const UsernameScreen()),
       GoRoute(
         path: routesPath,
         // A link without a destination has nothing to route to.
@@ -73,11 +78,11 @@ GoRouter buildRouter({Widget Function(AppTab tab) tabRoot = _tabRoot}) {
 Widget _tabRoot(AppTab tab) => switch (tab) {
   AppTab.explore => const ExploreScreen(),
   AppTab.saved => const SavedScreen(),
+  AppTab.profile => const ProfileScreen(),
   _ => _placeholder(tab),
 };
 
-// shortcut: placeholder until each tab's real screen lands (Friends 3.3,
-// Profile later).
+// shortcut: placeholder until the Friends tab lands (3.3).
 Widget _placeholder(AppTab tab) => Builder(
   builder: (context) => Scaffold(
     body: Center(child: Text(tab.label(context.l10n), style: CtText.pageTitle)),

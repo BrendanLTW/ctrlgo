@@ -603,3 +603,51 @@ final class SpeedLimitRepositoryProvider
 
 String _$speedLimitRepositoryHash() =>
     r'e8a80e5a76c3c8c6bb06343a600be6f96ce9cc4e';
+
+@ProviderFor(nearbyParkingRepository)
+final nearbyParkingRepositoryProvider = NearbyParkingRepositoryProvider._();
+
+final class NearbyParkingRepositoryProvider
+    extends
+        $FunctionalProvider<
+          NearbyParkingRepository,
+          NearbyParkingRepository,
+          NearbyParkingRepository
+        >
+    with $Provider<NearbyParkingRepository> {
+  NearbyParkingRepositoryProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'nearbyParkingRepositoryProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$nearbyParkingRepositoryHash();
+
+  @$internal
+  @override
+  $ProviderElement<NearbyParkingRepository> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
+
+  @override
+  NearbyParkingRepository create(Ref ref) {
+    return nearbyParkingRepository(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(NearbyParkingRepository value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<NearbyParkingRepository>(value),
+    );
+  }
+}
+
+String _$nearbyParkingRepositoryHash() =>
+    r'dc47afaee0ed17e702aeae00bfcd58382c8b0d7a';

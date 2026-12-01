@@ -72,6 +72,7 @@ Future<FakeLocationPermissionRepository> pumpApp(
         ),
         textToSpeechProvider.overrideWithValue(_SilentTts()),
         speedLimitRepositoryProvider.overrideWithValue(FixtureSpeedLimits()),
+        nearbyParkingRepositoryProvider.overrideWithValue(FixtureParking()),
         routeMarkerPainterProvider.overrideWithValue(
           const FakeRouteMarkerPainter(),
         ),

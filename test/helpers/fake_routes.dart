@@ -2,6 +2,8 @@ import 'dart:async';
 
 import 'package:ctrlgo/features/navigation/data/google_roads_speed_limits.dart';
 import 'package:ctrlgo/features/navigation/domain/speed.dart';
+import 'package:ctrlgo/features/places/data/google_nearby_parking.dart';
+import 'package:ctrlgo/features/places/domain/parking.dart';
 import 'package:ctrlgo/features/routes/data/google_routes_repository.dart';
 import 'package:ctrlgo/features/routes/domain/route_option.dart';
 import 'package:ctrlgo/features/routes/presentation/route_markers.dart';
@@ -66,4 +68,23 @@ class FixtureSpeedLimits implements SpeedLimitRepository {
         fixtureJson('roads/speed_limits_bangsar_south_klcc.json'),
         sampleAlong(route, spacingM: 150),
       );
+}
+
+/// The recorded car park near Suria KLCC, wherever you ask.
+class FixtureParking implements NearbyParkingRepository {
+  int asks = 0;
+
+  @override
+  Future<ParkingSpot?> nearest(
+    double lat,
+    double lng, {
+    double radiusM = 500,
+  }) async {
+    asks++;
+    return parseNearestParking(
+      fixtureJson('places/nearby_parking_klcc.json'),
+      lat,
+      lng,
+    );
+  }
 }

@@ -29,6 +29,7 @@ enum CtIcon {
   mic('mic'),
   minus('minus'),
   more('more'),
+  parking('parking'),
   pinAdd('pin_add'),
   profile('profile'),
   recentre('recentre'),

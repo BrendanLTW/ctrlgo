@@ -8,6 +8,8 @@ import 'package:ctrlgo/core/network/connectivity.dart';
 import 'package:ctrlgo/core/time/clock.dart';
 import 'package:ctrlgo/features/navigation/data/google_roads_speed_limits.dart';
 import 'package:ctrlgo/features/navigation/domain/speed.dart';
+import 'package:ctrlgo/features/places/data/google_nearby_parking.dart';
+import 'package:ctrlgo/features/places/domain/parking.dart';
 import 'package:ctrlgo/features/routes/data/google_routes_repository.dart';
 import 'package:ctrlgo/features/routes/domain/cached_routes_repository.dart';
 import 'package:ctrlgo/features/routes/domain/route_option.dart';
@@ -97,6 +99,13 @@ TravelTimeRepository travelTimeRepository(Ref ref) =>
 
 @Riverpod(keepAlive: true)
 SpeedLimitRepository speedLimitRepository(Ref ref) => GoogleRoadsSpeedLimits(
+  ref.watch(dioProvider),
+  apiKey: Env.mapsApiKey,
+  appHeaders: Env.mapsAppHeaders,
+);
+
+@Riverpod(keepAlive: true)
+NearbyParkingRepository nearbyParkingRepository(Ref ref) => GoogleNearbyParking(
   ref.watch(dioProvider),
   apiKey: Env.mapsApiKey,
   appHeaders: Env.mapsAppHeaders,

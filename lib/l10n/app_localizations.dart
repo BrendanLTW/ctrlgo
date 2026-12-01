@@ -927,6 +927,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'New route. About the same time.'**
   String get voiceNewRouteSame;
+
+  /// No description provided for @youveArrived.
+  ///
+  /// In en, this message translates to:
+  /// **'You’ve arrived'**
+  String get youveArrived;
+
+  /// No description provided for @statTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Time'**
+  String get statTime;
+
+  /// No description provided for @statDistance.
+  ///
+  /// In en, this message translates to:
+  /// **'Distance'**
+  String get statDistance;
+
+  /// No description provided for @statArrived.
+  ///
+  /// In en, this message translates to:
+  /// **'Arrived'**
+  String get statArrived;
+
+  /// No description provided for @parkingNearby.
+  ///
+  /// In en, this message translates to:
+  /// **'Parking nearby'**
+  String get parkingNearby;
+
+  /// No description provided for @parkingDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} · {minutes} min walk'**
+  String parkingDetail(String name, int minutes);
+
+  /// No description provided for @savePlace.
+  ///
+  /// In en, this message translates to:
+  /// **'Save place'**
+  String get savePlace;
 }
 
 class _AppLocalizationsDelegate

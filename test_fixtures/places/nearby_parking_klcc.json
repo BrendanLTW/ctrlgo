@@ -1,0 +1,15 @@
+{
+  "places": [
+    {
+      "id": "fixture-suria-p1",
+      "displayName": {
+        "text": "Suria KLCC P1",
+        "languageCode": "en"
+      },
+      "location": {
+        "latitude": 3.1572,
+        "longitude": 101.7124
+      }
+    }
+  ]
+}

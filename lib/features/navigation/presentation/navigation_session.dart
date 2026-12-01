@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:ctrlgo/app/dependencies.dart';
+import 'package:ctrlgo/core/location/geo_math.dart';
 import 'package:ctrlgo/core/location/geo_position.dart';
 import 'package:ctrlgo/features/map/presentation/current_position.dart';
 import 'package:ctrlgo/features/navigation/domain/guidance_engine.dart';
@@ -25,6 +26,9 @@ class NavSession {
     required this.destination,
     required this.to,
     required this.mode,
+    required this.startedAt,
+    this.arrivedAt,
+    this.drivenM = 0,
     this.guidance,
     this.position,
     this.limits,
@@ -40,6 +44,12 @@ class NavSession {
   /// Where the route ends, kept to ask for a new route from where you are.
   final Waypoint to;
   final TravelMode mode;
+
+  /// For the Arrived summary: when you set off and got there, and how far
+  /// you actually went (summed fix to fix, so detours count).
+  final DateTime startedAt;
+  final DateTime? arrivedAt;
+  final double drivenM;
 
   /// Null until the first fix after Start.
   final GuidanceState? guidance;
@@ -66,6 +76,8 @@ class NavSession {
 
   NavSession copyWith({
     RouteOption? route,
+    DateTime? arrivedAt,
+    double? drivenM,
     GuidanceState? guidance,
     GeoPosition? position,
     SpeedLimitProfile? limits,
@@ -79,6 +91,9 @@ class NavSession {
     destination: destination,
     to: to,
     mode: mode,
+    startedAt: startedAt,
+    arrivedAt: arrivedAt ?? this.arrivedAt,
+    drivenM: drivenM ?? this.drivenM,
     guidance: guidance ?? this.guidance,
     position: position ?? this.position,
     // A new route's limits are fetched afresh.
@@ -125,6 +140,7 @@ class NavigationSession extends _$NavigationSession {
       destination: destination,
       to: to,
       mode: mode,
+      startedAt: ref.read(clockProvider).now(),
     );
     unawaited(_loadLimits(route));
     _fixes = ref.listen(currentPositionProvider, (_, next) {
@@ -165,7 +181,17 @@ class NavigationSession extends _$NavigationSession {
     if (engine == null || session == null) return;
     final now = ref.read(clockProvider).now();
     final guidance = engine.update(fix, now: now);
-    final next = session.copyWith(guidance: guidance, position: fix);
+    final last = session.position;
+    final step = last == null
+        ? 0.0
+        : distanceMeters(last.lat, last.lng, fix.lat, fix.lng);
+    final next = session.copyWith(
+      guidance: guidance,
+      position: fix,
+      // A jump of over 200 m between fixes is a GPS glitch, not driving.
+      drivenM: session.drivenM + (step < 200 ? step : 0),
+      arrivedAt: guidance.arrived ? (session.arrivedAt ?? now) : null,
+    );
     state = next.copyWith(
       speeding: _speeding.update(
         speedKmh: fix.speedKmh,
@@ -197,6 +223,9 @@ class NavigationSession extends _$NavigationSession {
       destination: before.destination,
       to: before.to,
       mode: before.mode,
+      startedAt: before.startedAt,
+      arrivedAt: before.arrivedAt,
+      drivenM: before.drivenM,
       guidance: before.guidance,
       position: before.position,
       limits: before.limits,

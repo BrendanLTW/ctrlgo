@@ -504,4 +504,27 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get voiceNewRouteSame => 'New route. About the same time.';
+
+  @override
+  String get youveArrived => 'You’ve arrived';
+
+  @override
+  String get statTime => 'Time';
+
+  @override
+  String get statDistance => 'Distance';
+
+  @override
+  String get statArrived => 'Arrived';
+
+  @override
+  String get parkingNearby => 'Parking nearby';
+
+  @override
+  String parkingDetail(String name, int minutes) {
+    return '$name · $minutes min walk';
+  }
+
+  @override
+  String get savePlace => 'Save place';
 }

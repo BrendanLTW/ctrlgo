@@ -1,6 +1,7 @@
 import 'package:ctrlgo/app/router.dart';
 import 'package:ctrlgo/core/theme/ct_theme.dart';
 import 'package:ctrlgo/core/theme/theme_mode_controller.dart';
+import 'package:ctrlgo/features/navigation/presentation/voice_guidance.dart';
 import 'package:ctrlgo/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -10,6 +11,11 @@ class CtrlGoApp extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    // A drive keeps being guided (and spoken) on any screen, e.g. the route
+    // overview: Riverpod 3 pauses providers nobody listens to. Voice
+    // guidance listens to the session. A listen, so speaking doesn't
+    // rebuild the app.
+    ref.listen(voiceGuidanceProvider, (_, _) {});
     return MaterialApp.router(
       onGenerateTitle: (context) => 'ctrlGo',
       theme: buildLightTheme(),

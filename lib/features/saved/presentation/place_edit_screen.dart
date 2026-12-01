@@ -23,17 +23,56 @@ import 'package:google_maps_flutter/google_maps_flutter.dart';
 /// Full-screen routes above the tabs.
 const placeNewPath = '/places/new';
 const placeEditPath = '/places/:id';
-String placeNewRoute({PlaceKind kind = PlaceKind.favourite}) =>
-    '$placeNewPath?kind=${kind.name}';
+
+/// A new place; [prefill] fills in what's known (e.g. from Arrived).
+String placeNewRoute({
+  PlaceKind kind = PlaceKind.favourite,
+  SavedPlace? prefill,
+}) => Uri(
+  path: placeNewPath,
+  queryParameters: {
+    'kind': kind.name,
+    if (prefill != null) ...{
+      'name': prefill.name,
+      'lat': '${prefill.lat}',
+      'lng': '${prefill.lng}',
+      'placeId': ?prefill.placeId,
+      if (prefill.address.isNotEmpty) 'address': prefill.address,
+    },
+  },
+).toString();
+
+/// The prefill [placeNewRoute] put in the URL, if any.
+SavedPlace? prefillFromQuery(Map<String, String> q) {
+  final lat = double.tryParse(q['lat'] ?? '');
+  final lng = double.tryParse(q['lng'] ?? '');
+  if (lat == null || lng == null) return null;
+  return SavedPlace(
+    name: q['name'] ?? '',
+    lat: lat,
+    lng: lng,
+    placeId: q['placeId'],
+    address: q['address'] ?? '',
+  );
+}
+
 String placeEditRoute(int id) => '/places/$id';
 
 /// `PlaceEdit` artboard: name, kind, colour and where the pin sits. With no
 /// [id] it creates a place at your position (or drops a pin there).
 class PlaceEditScreen extends ConsumerStatefulWidget {
-  const new({this.id, this.kind = PlaceKind.favourite, super.key});
+  const new({
+    this.id,
+    this.kind = PlaceKind.favourite,
+    this.prefill,
+    super.key,
+  });
 
   final int? id;
   final PlaceKind kind;
+
+  /// Starting values for a new place.
+  final SavedPlace? prefill;
 
   @override
   ConsumerState<PlaceEditScreen> createState() => _PlaceEditScreenState();
@@ -49,7 +88,11 @@ class _PlaceEditScreenState extends ConsumerState<PlaceEditScreen> {
   void initState() {
     super.initState();
     final id = widget.id;
-    if (id == null) {
+    if (widget.prefill case final p? when id == null) {
+      _place = p.copyWith(kind: widget.kind);
+      _name.text = p.name;
+      _loaded = true;
+    } else if (id == null) {
       final here = ref.read(currentPositionProvider).value;
       final at = here == null
           ? defaultCamera.target

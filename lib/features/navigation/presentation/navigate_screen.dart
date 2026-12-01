@@ -7,6 +7,7 @@ import 'package:ctrlgo/core/widgets/ct_icon.dart';
 import 'package:ctrlgo/features/map/presentation/ct_map.dart';
 import 'package:ctrlgo/features/map/presentation/location_puck.dart';
 import 'package:ctrlgo/features/map/presentation/map_button.dart';
+import 'package:ctrlgo/features/navigation/presentation/arrived_screen.dart';
 import 'package:ctrlgo/features/navigation/presentation/guidance_widgets.dart';
 import 'package:ctrlgo/features/navigation/presentation/navigation_session.dart';
 import 'package:ctrlgo/features/navigation/presentation/voice_guidance.dart';
@@ -57,10 +58,13 @@ class _NavigateScreenState extends ConsumerState<NavigateScreen> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    ref
-      ..listen(navigationSessionProvider, (_, next) => _follow(next))
-      // Speaks while you drive; kept alive through the route overview.
-      ..watch(voiceGuidanceProvider);
+    ref.listen(navigationSessionProvider, (prev, next) {
+      _follow(next);
+      // Arrived: hand over to the summary (US-3, `Arrived`).
+      if (prev?.arrivedAt == null && next?.arrivedAt != null) {
+        context.pushReplacement(arrivedPath);
+      }
+    });
     final muted = ref.watch(voiceMutedProvider);
     final session = ref.watch(navigationSessionProvider);
     if (session == null) {

@@ -369,5 +369,22 @@
       }
     }
   },
-  "voiceNewRouteSame": "New route. About the same time."
+  "voiceNewRouteSame": "New route. About the same time.",
+  "youveArrived": "You’ve arrived",
+  "statTime": "Time",
+  "statDistance": "Distance",
+  "statArrived": "Arrived",
+  "parkingNearby": "Parking nearby",
+  "parkingDetail": "{name} · {minutes} min walk",
+  "@parkingDetail": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "savePlace": "Save place"
 }

@@ -103,7 +103,7 @@ test/ · integration_test/ · test_fixtures/ (recorded API responses)
   Done when: unit tests cover hysteresis (no flicker around the limit).
 - [x] **2.5 Rerouting** (FR-16): off-route after 50 m for 5 s → fetch → "New route · +n min" card; the `NavReroute` screen.
   Done when: a replay with a missed turn triggers exactly one reroute.
-- [ ] **2.6 Arrival** (`Arrived` screen): summary stats, parking nearby, Save place, Done.
+- [x] **2.6 Arrival** (`Arrived` screen): summary stats, parking nearby, Save place, Done.
   Done when: arrival is detected within 30 m of the destination in the replay.
 - [ ] **Gate — MVP:** a passenger-run drive test (Bangsar South → KLCC) completes with no crash, at most one wrong instruction, and an ETA error under 3 minutes. Record the result in `docs/TESTING.md`.
 

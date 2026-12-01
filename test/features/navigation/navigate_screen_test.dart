@@ -145,7 +145,9 @@ void main() {
 
     fixes.add(_fix(lat: 3.1579825, lng: 101.7113567)); // checkpoint 10
     await tester.pumpAndSettle();
-    expect(find.text('Arrive at Suria KLCC'), findsOneWidget);
+    // Within 30 m: Navigate hands over to the Arrived summary.
+    expect(find.byType(NavigateScreen), findsNothing);
+    expect(find.text('You’ve arrived'), findsOneWidget);
   });
 
   testWidgets('the camera follows you, heading up', (tester) async {
@@ -267,6 +269,23 @@ void main() {
     await tester.tap(find.text('OK'));
     await tester.pump();
     expect(find.textContaining('New route'), findsNothing);
+  });
+
+  testWidgets('guidance keeps going on the route overview', (tester) async {
+    final fixes = StreamController<GeoPosition>.broadcast();
+    addTearDown(fixes.close);
+    await navigateFixture(tester, positions: _Stream(fixes.stream));
+
+    await tester.tap(find.bySemanticsLabel('Route overview'));
+    await tester.pumpAndSettle();
+    expect(find.byType(NavigateScreen), findsNothing);
+
+    fixes.add(_fix(lat: 3.1122398, lng: 101.6656787));
+    await tester.pumpAndSettle();
+    final session = ProviderScope.containerOf(
+      tester.element(find.byType(CtrlGoApp)),
+    ).read(navigationSessionProvider)!;
+    expect(session.guidance?.next.instruction, 'Turn right onto Jalan Bangsar');
   });
 
   testWidgets('one tap mutes voice guidance', (tester) async {

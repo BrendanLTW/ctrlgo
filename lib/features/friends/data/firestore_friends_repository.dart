@@ -144,10 +144,11 @@ class FirestoreFriendsRepository implements FriendsRepository {
   Future<void> block(String me, String other) async {
     // Only what exists and we may delete: the rules refuse deleting a
     // missing document, and a batch fails whole.
-    final (friendship, mine, theirs) = await (
+    final (friendship, mine, theirs, share) = await (
       _db.doc('friendships/${pairId(me, other)}').get(),
       _requests.doc('${me}_$other').get(),
       _requests.doc('${other}_$me').get(),
+      _db.doc('shares/$me').get(),
     ).wait;
     final batch = _db.batch()
       ..set(_db.doc('blocks/${me}_$other'), {
@@ -158,6 +159,20 @@ class FirestoreFriendsRepository implements FriendsRepository {
     if (friendship.exists) batch.delete(friendship.reference);
     if (mine.data()?['status'] == 'pending') batch.delete(mine.reference);
     if (theirs.exists) batch.delete(theirs.reference);
+    // Out of your share too; a share needs someone, so it ends if they
+    // were the only one.
+    final audience = (share.data()?['audienceIds'] as List?)?.cast<String>();
+    if (audience != null && audience.contains(other)) {
+      if (audience.length == 1) {
+        batch
+          ..delete(share.reference)
+          ..delete(_db.doc('positions/$me'));
+      } else {
+        batch.update(share.reference, {
+          'audienceIds': FieldValue.arrayRemove([other]),
+        });
+      }
+    }
     await batch.commit();
   }
 }

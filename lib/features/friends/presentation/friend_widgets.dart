@@ -18,10 +18,14 @@ ToneSet friendTone(BuildContext context, String uid) {
 
 /// Canvas `.fav`: a friend's initial on their tone.
 class FriendAvatar extends StatelessWidget {
-  const new(this.profile, {this.size = 40, super.key});
+  const new(this.profile, {this.size = 40, this.live, super.key});
 
   final Profile profile;
   final double size;
+
+  /// Null: not sharing. True: a green dot. False: stale, so faded with a
+  /// grey dot (the row also says how old; colour is never the only sign).
+  final bool? live;
 
   @override
   Widget build(BuildContext context) {
@@ -29,21 +33,45 @@ class FriendAvatar extends StatelessWidget {
     final name = profile.displayName.isEmpty
         ? profile.username
         : profile.displayName;
-    return ExcludeSemantics(
-      child: Container(
-        width: size,
-        height: size,
-        alignment: Alignment.center,
-        decoration: BoxDecoration(color: tone.tile, shape: BoxShape.circle),
-        child: Text(
-          name.isEmpty ? '?' : name.characters.first.toUpperCase(),
-          style: CtText.rowTitle.copyWith(
-            color: tone.fg,
-            fontSize: size * 0.38,
-            fontWeight: FontWeight.w700,
-          ),
+    final c = context.ctColors;
+    final avatar = Container(
+      width: size,
+      height: size,
+      alignment: Alignment.center,
+      decoration: BoxDecoration(color: tone.tile, shape: BoxShape.circle),
+      child: Text(
+        name.isEmpty ? '?' : name.characters.first.toUpperCase(),
+        style: CtText.rowTitle.copyWith(
+          color: tone.fg,
+          fontSize: size * 0.38,
+          fontWeight: FontWeight.w700,
         ),
       ),
+    );
+    return ExcludeSemantics(
+      child: live == null
+          ? avatar
+          : Stack(
+              clipBehavior: Clip.none,
+              children: [
+                Opacity(opacity: live! ? 1 : 0.45, child: avatar),
+                // Canvas `.fav .live`: 14 px dot in a surface ring.
+                Positioned(
+                  right: -1,
+                  bottom: -1,
+                  child: Container(
+                    key: ValueKey(live! ? 'live-dot' : 'stale-dot'),
+                    width: size * 0.35,
+                    height: size * 0.35,
+                    decoration: BoxDecoration(
+                      color: live! ? context.tones.green.chart : c.border,
+                      shape: BoxShape.circle,
+                      border: Border.all(color: c.surface, width: 2.5),
+                    ),
+                  ),
+                ),
+              ],
+            ),
     );
   }
 }
@@ -104,11 +132,15 @@ class PersonRow extends StatelessWidget {
     required this.subtitle,
     this.trailing = const [],
     this.onTap,
+    this.live,
     super.key,
   });
 
   final Profile profile;
   final String subtitle;
+
+  /// Passed to [FriendAvatar.live].
+  final bool? live;
   final List<Widget> trailing;
   final VoidCallback? onTap;
 
@@ -124,7 +156,7 @@ class PersonRow extends StatelessWidget {
           child: Row(
             spacing: 12,
             children: [
-              FriendAvatar(profile),
+              FriendAvatar(profile, live: live),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,

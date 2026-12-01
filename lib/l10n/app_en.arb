@@ -631,5 +631,49 @@
         "type": "String"
       }
     }
+  },
+  "sharingNotificationTitle": "Sharing your location",
+  "sharingNotificationText": "ctrlGo is sharing your location until you stop. Open to stop.",
+  "sharingWithYouSection": "Sharing with you · {count}",
+  "@sharingWithYouSection": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "notSharingSection": "Not sharing",
+  "updatedNow": "Updated now",
+  "updatedAgo": "Updated {age} ago",
+  "@updatedAgo": {
+    "placeholders": {
+      "age": {
+        "type": "String"
+      }
+    }
+  },
+  "sharingEtaOnly": "Sharing ETA only",
+  "waitingForLocation": "Waiting for location",
+  "friendLiveLabel": "{name}, sharing live, {status}",
+  "@friendLiveLabel": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "friendStaleLabel": "{name}, last seen, {status}",
+  "@friendStaleLabel": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "status": {
+        "type": "String"
+      }
+    }
   }
 }

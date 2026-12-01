@@ -14,17 +14,7 @@ class FirestoreShareRepository implements ShareRepository {
   @override
   Stream<Share?> watchMine(String uid) => _doc(uid).snapshots().map((s) {
     final d = s.data();
-    // startsAt is null in the local echo before the server stamps it.
-    final starts = d?['startsAt'] as Timestamp?;
-    if (d == null) return null;
-    return Share(
-      ownerId: uid,
-      audienceIds: (d['audienceIds'] as List).cast<String>(),
-      mode: ShareMode.values.byName(d['mode'] as String),
-      startsAt: starts?.toDate() ?? DateTime.now(),
-      expiresAt: (d['expiresAt'] as Timestamp).toDate(),
-      untilStopped: d['untilStopped'] as bool? ?? false,
-    );
+    return d == null ? null : shareFromFirestore(uid, d);
   });
 
   @override
@@ -37,8 +27,14 @@ class FirestoreShareRepository implements ShareRepository {
     'untilStopped': share.untilStopped,
   });
 
+  /// The position goes in the same write, so nobody sees a last spot
+  /// after you stop.
   @override
-  Future<void> stop(String uid) => _doc(uid).delete();
+  Future<void> stop(String uid) =>
+      (_db.batch()
+            ..delete(_doc(uid))
+            ..delete(_db.doc('positions/$uid')))
+          .commit();
 
   @override
   Future<void> extend(String uid, DateTime expiresAt) =>
@@ -60,4 +56,17 @@ class UnavailableShares implements ShareRepository {
 
   @override
   Future<void> extend(String uid, DateTime expiresAt) async {}
+}
+
+Share shareFromFirestore(String ownerId, Map<String, dynamic> d) {
+  // startsAt is null in the local echo before the server stamps it.
+  final starts = d['startsAt'] as Timestamp?;
+  return Share(
+    ownerId: ownerId,
+    audienceIds: (d['audienceIds'] as List).cast<String>(),
+    mode: ShareMode.values.byName(d['mode'] as String),
+    startsAt: starts?.toDate() ?? (d['expiresAt'] as Timestamp).toDate(),
+    expiresAt: (d['expiresAt'] as Timestamp).toDate(),
+    untilStopped: d['untilStopped'] as bool? ?? false,
+  );
 }

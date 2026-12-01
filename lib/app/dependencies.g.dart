@@ -90,6 +90,56 @@ final class PositionSourceProvider
 
 String _$positionSourceHash() => r'b8e0c780aa07dcbc8e592cb05742a176cb9dc076';
 
+/// Fixes for sharing, which carry on in the background behind a visible
+/// notification.
+
+@ProviderFor(sharingPositionSource)
+final sharingPositionSourceProvider = SharingPositionSourceProvider._();
+
+/// Fixes for sharing, which carry on in the background behind a visible
+/// notification.
+
+final class SharingPositionSourceProvider
+    extends $FunctionalProvider<PositionSource, PositionSource, PositionSource>
+    with $Provider<PositionSource> {
+  /// Fixes for sharing, which carry on in the background behind a visible
+  /// notification.
+  SharingPositionSourceProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'sharingPositionSourceProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$sharingPositionSourceHash();
+
+  @$internal
+  @override
+  $ProviderElement<PositionSource> $createElement($ProviderPointer pointer) =>
+      $ProviderElement(pointer);
+
+  @override
+  PositionSource create(Ref ref) {
+    return sharingPositionSource(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(PositionSource value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<PositionSource>(value),
+    );
+  }
+}
+
+String _$sharingPositionSourceHash() =>
+    r'5988a8bf45bda5a0f5af8b537c1fb3474c0080dd';
+
 @ProviderFor(connectivity)
 final connectivityProvider = ConnectivityProvider._();
 
@@ -873,3 +923,51 @@ final class ShareRepositoryProvider
 }
 
 String _$shareRepositoryHash() => r'e8056024f20711470a1b8c3256fe616de033ba27';
+
+@ProviderFor(livePositionRepository)
+final livePositionRepositoryProvider = LivePositionRepositoryProvider._();
+
+final class LivePositionRepositoryProvider
+    extends
+        $FunctionalProvider<
+          LivePositionRepository,
+          LivePositionRepository,
+          LivePositionRepository
+        >
+    with $Provider<LivePositionRepository> {
+  LivePositionRepositoryProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'livePositionRepositoryProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$livePositionRepositoryHash();
+
+  @$internal
+  @override
+  $ProviderElement<LivePositionRepository> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
+
+  @override
+  LivePositionRepository create(Ref ref) {
+    return livePositionRepository(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(LivePositionRepository value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<LivePositionRepository>(value),
+    );
+  }
+}
+
+String _$livePositionRepositoryHash() =>
+    r'e687b152bf7cf6246b125d16bd1184613ceb588d';

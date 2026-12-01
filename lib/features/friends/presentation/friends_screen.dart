@@ -1,6 +1,9 @@
 import 'dart:async';
 
 import 'package:ctrlgo/app/dependencies.dart';
+import 'package:ctrlgo/core/format/distance.dart';
+import 'package:ctrlgo/core/format/duration.dart';
+import 'package:ctrlgo/core/location/geo_math.dart';
 import 'package:ctrlgo/core/theme/ct_colors.dart';
 import 'package:ctrlgo/core/theme/ct_radius.dart';
 import 'package:ctrlgo/core/theme/ct_spacing.dart';
@@ -16,15 +19,18 @@ import 'package:ctrlgo/features/friends/presentation/add_friend_screen.dart';
 import 'package:ctrlgo/features/friends/presentation/friend_manage_screen.dart';
 import 'package:ctrlgo/features/friends/presentation/friend_widgets.dart';
 import 'package:ctrlgo/features/friends/presentation/friends_providers.dart';
+import 'package:ctrlgo/features/map/presentation/current_position.dart';
+import 'package:ctrlgo/features/sharing/domain/share.dart';
+import 'package:ctrlgo/features/sharing/presentation/sharing_providers.dart';
 import 'package:ctrlgo/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:share_plus/share_plus.dart';
+import 'package:share_plus/share_plus.dart' show ShareParams, SharePlus;
 
 /// Friends tab (`Friends` artboard, or `FriendsEmpty` with nobody yet).
-/// Requests to answer, requests you sent, and your friends. Sharing banner,
-/// live rows and the map button land with sharing (3.4–3.7).
+/// Requests to answer, requests you sent, friends sharing with you, and
+/// the rest. The sharing banner and map button land with 3.6–3.7.
 class FriendsScreen extends ConsumerWidget {
   const new({super.key});
 
@@ -37,6 +43,15 @@ class FriendsScreen extends ConsumerWidget {
     final incoming = ref.watch(incomingRequestsProvider).value ?? const [];
     final outgoing = ref.watch(outgoingRequestsProvider).value ?? const [];
     final empty = friends.isEmpty && incoming.isEmpty && outgoing.isEmpty;
+    final shares = ref.watch(sharesWithMeProvider);
+    final sharing = [
+      for (final f in friends)
+        if (shares.containsKey(f.profile.uid)) f,
+    ];
+    final notSharing = [
+      for (final f in friends)
+        if (!shares.containsKey(f.profile.uid)) f,
+    ];
 
     return Scaffold(
       body: SafeArea(
@@ -69,10 +84,21 @@ class FriendsScreen extends ConsumerWidget {
                 SectionLabel(l10n.sentSection),
                 RowGroup([for (final r in outgoing) _OutgoingRow(r)]),
               ],
-              if (friends.isNotEmpty) ...[
-                SectionLabel(l10n.friendsSection(friends.length)),
+              if (sharing.isNotEmpty) ...[
+                SectionLabel(l10n.sharingWithYouSection(sharing.length)),
                 RowGroup([
-                  for (final f in friends)
+                  for (final f in sharing)
+                    _SharingRow(friend: f, share: shares[f.profile.uid]!),
+                ]),
+              ],
+              if (notSharing.isNotEmpty) ...[
+                SectionLabel(
+                  sharing.isEmpty
+                      ? l10n.friendsSection(notSharing.length)
+                      : l10n.notSharingSection,
+                ),
+                RowGroup([
+                  for (final f in notSharing)
                     Semantics(
                       label: l10n.friendOptions(f.profile.displayName),
                       button: true,
@@ -367,6 +393,77 @@ class _OutgoingRow extends ConsumerWidget {
           ),
         ),
       ],
+    );
+  }
+}
+
+/// A friend sharing with you (canvas "Sharing with you" row): how fresh
+/// their position is and how far away. Stale ones fade and say how old.
+class _SharingRow extends ConsumerWidget {
+  const new({required this.friend, required this.share});
+
+  final Friend friend;
+  final Share share;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    final c = context.ctColors;
+    final p = friend.profile;
+    final live = share.mode == ShareMode.live;
+    final position = live
+        ? ref.watch(friendPositionProvider(p.uid)).value
+        : null;
+    final now =
+        ref.watch(minuteTickProvider).value ?? ref.watch(clockProvider).now();
+    final here = ref.watch(currentPositionProvider).value;
+    final stale = position != null && position.isStaleAt(now);
+    final age = position == null ? null : now.difference(position.updatedAt);
+
+    final status = !live
+        ? l10n.sharingEtaOnly
+        : age == null
+        ? l10n.waitingForLocation
+        : age.inMinutes < 1
+        ? l10n.updatedNow
+        : l10n.updatedAgo(formatDuration(age));
+    final distance = position == null || here == null
+        ? null
+        : formatDistance(
+            distanceMeters(
+              here.lat,
+              here.lng,
+              position.lat,
+              position.lng,
+            ).round(),
+          );
+
+    return Semantics(
+      label: [
+        if (stale)
+          l10n.friendStaleLabel(p.displayName, status)
+        else
+          l10n.friendLiveLabel(p.displayName, status),
+        ?distance,
+      ].join(', '),
+      button: true,
+      excludeSemantics: true,
+      child: PersonRow(
+        profile: p,
+        subtitle: status,
+        live: position == null ? null : !stale,
+        onTap: () => context.push(friendManageRoute(p.uid)),
+        trailing: [
+          if (distance != null)
+            Text(
+              distance,
+              style: CtText.rowTitle.copyWith(
+                fontSize: 14,
+                color: stale ? c.muted : c.ink,
+              ),
+            ),
+        ],
+      ),
     );
   }
 }

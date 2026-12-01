@@ -1563,6 +1563,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{name}, selected'**
   String friendSelected(String name);
+
+  /// No description provided for @sharingNotificationTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sharing your location'**
+  String get sharingNotificationTitle;
+
+  /// No description provided for @sharingNotificationText.
+  ///
+  /// In en, this message translates to:
+  /// **'ctrlGo is sharing your location until you stop. Open to stop.'**
+  String get sharingNotificationText;
+
+  /// No description provided for @sharingWithYouSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Sharing with you · {count}'**
+  String sharingWithYouSection(int count);
+
+  /// No description provided for @notSharingSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Not sharing'**
+  String get notSharingSection;
+
+  /// No description provided for @updatedNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Updated now'**
+  String get updatedNow;
+
+  /// No description provided for @updatedAgo.
+  ///
+  /// In en, this message translates to:
+  /// **'Updated {age} ago'**
+  String updatedAgo(String age);
+
+  /// No description provided for @sharingEtaOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Sharing ETA only'**
+  String get sharingEtaOnly;
+
+  /// No description provided for @waitingForLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for location'**
+  String get waitingForLocation;
+
+  /// No description provided for @friendLiveLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}, sharing live, {status}'**
+  String friendLiveLabel(String name, String status);
+
+  /// No description provided for @friendStaleLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}, last seen, {status}'**
+  String friendStaleLabel(String name, String status);
 }
 
 class _AppLocalizationsDelegate

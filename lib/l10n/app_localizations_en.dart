@@ -884,4 +884,43 @@ class AppLocalizationsEn extends AppLocalizations {
   String friendSelected(String name) {
     return '$name, selected';
   }
+
+  @override
+  String get sharingNotificationTitle => 'Sharing your location';
+
+  @override
+  String get sharingNotificationText =>
+      'ctrlGo is sharing your location until you stop. Open to stop.';
+
+  @override
+  String sharingWithYouSection(int count) {
+    return 'Sharing with you · $count';
+  }
+
+  @override
+  String get notSharingSection => 'Not sharing';
+
+  @override
+  String get updatedNow => 'Updated now';
+
+  @override
+  String updatedAgo(String age) {
+    return 'Updated $age ago';
+  }
+
+  @override
+  String get sharingEtaOnly => 'Sharing ETA only';
+
+  @override
+  String get waitingForLocation => 'Waiting for location';
+
+  @override
+  String friendLiveLabel(String name, String status) {
+    return '$name, sharing live, $status';
+  }
+
+  @override
+  String friendStaleLabel(String name, String status) {
+    return '$name, last seen, $status';
+  }
 }

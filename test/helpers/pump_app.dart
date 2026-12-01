@@ -16,6 +16,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'fake_accounts.dart';
 import 'fake_friends.dart';
+import 'fake_live_positions.dart';
 import 'fake_location_permission_repository.dart';
 import 'fake_maps_platform.dart';
 import 'fake_recent_search_repository.dart';
@@ -45,6 +46,8 @@ Future<FakeLocationPermissionRepository> pumpApp(
   FakeProfiles? profiles,
   FakeFriends? friends,
   FakeShares? shares,
+  PositionSource? sharingPositions,
+  FakeLivePositions? livePositions,
 }) async {
   tester.view
     ..physicalSize = const Size(390, 844)
@@ -67,6 +70,10 @@ Future<FakeLocationPermissionRepository> pumpApp(
           positions ??
               SimulatedPositionSource.of(const [], clock: const SystemClock()),
         ),
+        sharingPositionSourceProvider.overrideWithValue(
+          sharingPositions ??
+              SimulatedPositionSource.of(const [], clock: const SystemClock()),
+        ),
         recentSearchRepositoryProvider.overrideWithValue(
           recents ?? FakeRecentSearchRepository(),
         ),
@@ -84,6 +91,9 @@ Future<FakeLocationPermissionRepository> pumpApp(
           friends ?? FakeFriends(const []),
         ),
         shareRepositoryProvider.overrideWithValue(shares ?? FakeShares()),
+        livePositionRepositoryProvider.overrideWithValue(
+          livePositions ?? FakeLivePositions(),
+        ),
         speedLimitRepositoryProvider.overrideWithValue(FixtureSpeedLimits()),
         nearbyParkingRepositoryProvider.overrideWithValue(FixtureParking()),
         routeMarkerPainterProvider.overrideWithValue(

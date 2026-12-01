@@ -25,11 +25,15 @@ import 'package:ctrlgo/features/search/data/drift_recent_search_repository.dart'
 import 'package:ctrlgo/features/search/data/google_places_repository.dart';
 import 'package:ctrlgo/features/search/domain/place_search_repository.dart';
 import 'package:ctrlgo/features/search/domain/recent_search.dart';
+import 'package:ctrlgo/features/sharing/data/firestore_live_position_repository.dart';
 import 'package:ctrlgo/features/sharing/data/firestore_share_repository.dart';
+import 'package:ctrlgo/features/sharing/domain/live_position.dart';
 import 'package:ctrlgo/features/sharing/domain/share.dart';
+import 'package:ctrlgo/l10n/app_localizations.dart';
 import 'package:dio/dio.dart';
 import 'package:drift_flutter/drift_flutter.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:flutter/widgets.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -44,6 +48,21 @@ Clock clock(Ref ref) => const SystemClock();
 
 @Riverpod(keepAlive: true)
 PositionSource positionSource(Ref ref) => const GeolocatorPositionSource();
+
+/// Fixes for sharing, which carry on in the background behind a visible
+/// notification.
+@Riverpod(keepAlive: true)
+PositionSource sharingPositionSource(Ref ref) {
+  // shortcut: English notification text, as the app has only English;
+  // follow the device locale when Bahasa Melayu lands (Phase 6).
+  final l10n = lookupAppLocalizations(const Locale('en'));
+  return GeolocatorPositionSource.background(
+    notification: (
+      title: l10n.sharingNotificationTitle,
+      text: l10n.sharingNotificationText,
+    ),
+  );
+}
 
 @Riverpod(keepAlive: true)
 Connectivity connectivity(Ref ref) => const AlwaysOnline();
@@ -146,3 +165,9 @@ FriendsRepository friendsRepository(Ref ref) => ref.watch(firebaseReadyProvider)
 ShareRepository shareRepository(Ref ref) => ref.watch(firebaseReadyProvider)
     ? FirestoreShareRepository(FirebaseFirestore.instance)
     : const UnavailableShares();
+
+@Riverpod(keepAlive: true)
+LivePositionRepository livePositionRepository(Ref ref) =>
+    ref.watch(firebaseReadyProvider)
+    ? FirestoreLivePositionRepository(FirebaseFirestore.instance)
+    : const UnavailableLivePositions();

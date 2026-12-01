@@ -171,12 +171,19 @@ service cloud.firestore {
     // that), and the audience loses access the moment it passes, before
     // the scheduled function deletes it.
     match /shares/{ownerId} {
-      allow read: if signedIn()
+      allow get: if signedIn()
         && (ownerId == request.auth.uid
             || (resource != null
                 && request.auth.uid in resource.data.audienceIds
                 && resource.data.expiresAt > request.time
                 && !blocks(ownerId, request.auth.uid)));
+
+      // The audience finds the shares that include them. A query can't be
+      // checked against the clock, so an ended share stays listable for
+      // the minute until it's deleted; it carries no location, and its
+      // position is already hidden (see positions).
+      allow list: if signedIn()
+        && request.auth.uid in resource.data.audienceIds;
 
       allow create: if signedIn() && ownerId == request.auth.uid
         && validShare(request.resource.data)
@@ -189,6 +196,44 @@ service cloud.firestore {
              in [resource.data.startsAt, request.time];
 
       allow delete: if signedIn() && ownerId == request.auth.uid;
+    }
+
+    // Where a sharer is (PRD §7 LivePosition), at `positions/{ownerId}`.
+    // Only while their share is running and in Live mode: ETA-only
+    // audiences never see a position. Written only by the owner, and only
+    // while sharing live.
+    match /positions/{ownerId} {
+      allow read: if signedIn()
+        && (ownerId == request.auth.uid
+            || (sharingLiveWith(ownerId, request.auth.uid)
+                && !blocks(ownerId, request.auth.uid)));
+
+      allow create, update: if signedIn() && ownerId == request.auth.uid
+        && sharingLive(ownerId)
+        && request.resource.data.keys().hasOnly(['lat', 'lng', 'accuracyM',
+             'headingDeg', 'speedKmh', 'updatedAt'])
+        && request.resource.data.lat is number
+        && request.resource.data.lat >= -90 && request.resource.data.lat <= 90
+        && request.resource.data.lng is number
+        && request.resource.data.lng >= -180
+        && request.resource.data.lng <= 180
+        && request.resource.data.accuracyM is number
+        && request.resource.data.updatedAt == request.time;
+
+      // Stopping clears it; the expiry function clears it too.
+      allow delete: if signedIn() && ownerId == request.auth.uid;
+    }
+
+    function sharingLive(ownerId) {
+      let share = doc('shares', ownerId);
+      return exists(share)
+        && get(share).data.expiresAt > request.time
+        && get(share).data.mode == 'live';
+    }
+
+    function sharingLiveWith(ownerId, uid) {
+      let share = doc('shares', ownerId);
+      return sharingLive(ownerId) && uid in get(share).data.audienceIds;
     }
 
     function validShare(d) {

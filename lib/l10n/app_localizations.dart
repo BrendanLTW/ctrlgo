@@ -1113,6 +1113,300 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'@{name}'**
   String atUsername(String name);
+
+  /// No description provided for @friendsEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Find your people'**
+  String get friendsEmptyTitle;
+
+  /// No description provided for @friendsEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Add friends and family to see each other on the map and know when someone’s on the way.'**
+  String get friendsEmptyBody;
+
+  /// No description provided for @friendsPointChooseTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'You choose who and how long'**
+  String get friendsPointChooseTitle;
+
+  /// No description provided for @friendsPointChooseBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Share for 15 minutes, until tonight, or not at all.'**
+  String get friendsPointChooseBody;
+
+  /// No description provided for @friendsPointEtaTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'See ETAs, not just dots'**
+  String get friendsPointEtaTitle;
+
+  /// No description provided for @friendsPointEtaBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Know how far away someone is and when they’ll arrive.'**
+  String get friendsPointEtaBody;
+
+  /// No description provided for @friendsPointStopTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop any time'**
+  String get friendsPointStopTitle;
+
+  /// No description provided for @friendsPointStopBody.
+  ///
+  /// In en, this message translates to:
+  /// **'One tap ends sharing for everyone.'**
+  String get friendsPointStopBody;
+
+  /// No description provided for @addFriends.
+  ///
+  /// In en, this message translates to:
+  /// **'Add friends'**
+  String get addFriends;
+
+  /// No description provided for @inviteWithLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite with a link'**
+  String get inviteWithLink;
+
+  /// No description provided for @friendsSignInTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to add friends'**
+  String get friendsSignInTitle;
+
+  /// No description provided for @addFriend.
+  ///
+  /// In en, this message translates to:
+  /// **'Add friend'**
+  String get addFriend;
+
+  /// No description provided for @requestsSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Requests'**
+  String get requestsSection;
+
+  /// No description provided for @sentSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent'**
+  String get sentSection;
+
+  /// No description provided for @friendsSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Friends · {count}'**
+  String friendsSection(int count);
+
+  /// No description provided for @accept.
+  ///
+  /// In en, this message translates to:
+  /// **'Accept'**
+  String get accept;
+
+  /// No description provided for @decline.
+  ///
+  /// In en, this message translates to:
+  /// **'Decline'**
+  String get decline;
+
+  /// No description provided for @acceptFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'Accept {name}'**
+  String acceptFrom(String name);
+
+  /// No description provided for @declineFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'Decline {name}'**
+  String declineFrom(String name);
+
+  /// No description provided for @cancelRequest.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get cancelRequest;
+
+  /// No description provided for @cancelRequestTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel request to {name}'**
+  String cancelRequestTo(String name);
+
+  /// No description provided for @findByUsername.
+  ///
+  /// In en, this message translates to:
+  /// **'@username'**
+  String get findByUsername;
+
+  /// No description provided for @findByUsernameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Find by username'**
+  String get findByUsernameLabel;
+
+  /// No description provided for @noUserFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No one with that username'**
+  String get noUserFound;
+
+  /// No description provided for @yourCtrlGoId.
+  ///
+  /// In en, this message translates to:
+  /// **'Your ctrlGo ID'**
+  String get yourCtrlGoId;
+
+  /// No description provided for @letFriendScan.
+  ///
+  /// In en, this message translates to:
+  /// **'Let a friend scan your code'**
+  String get letFriendScan;
+
+  /// No description provided for @showMyCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Show my code'**
+  String get showMyCode;
+
+  /// No description provided for @scanCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan code'**
+  String get scanCode;
+
+  /// No description provided for @inviteLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite link'**
+  String get inviteLink;
+
+  /// No description provided for @inviteMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Add me on ctrlGo: {link}'**
+  String inviteMessage(String link);
+
+  /// No description provided for @addFriendHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Friends only see your location when you choose to share it. Adding someone shares nothing by itself.'**
+  String get addFriendHelp;
+
+  /// No description provided for @add.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get add;
+
+  /// No description provided for @requested.
+  ///
+  /// In en, this message translates to:
+  /// **'Requested'**
+  String get requested;
+
+  /// No description provided for @alreadyFriends.
+  ///
+  /// In en, this message translates to:
+  /// **'Friends'**
+  String get alreadyFriends;
+
+  /// No description provided for @you.
+  ///
+  /// In en, this message translates to:
+  /// **'You'**
+  String get you;
+
+  /// No description provided for @scanTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan a ctrlGo code'**
+  String get scanTitle;
+
+  /// No description provided for @scanHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Point at a friend’s code'**
+  String get scanHint;
+
+  /// No description provided for @notACtrlGoCode.
+  ///
+  /// In en, this message translates to:
+  /// **'That’s not a ctrlGo code'**
+  String get notACtrlGoCode;
+
+  /// No description provided for @friendsSince.
+  ///
+  /// In en, this message translates to:
+  /// **'@{username} · friends since {date}'**
+  String friendsSince(String username, DateTime date);
+
+  /// No description provided for @removeFriend.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove friend'**
+  String get removeFriend;
+
+  /// No description provided for @blockName.
+  ///
+  /// In en, this message translates to:
+  /// **'Block {name}'**
+  String blockName(String name);
+
+  /// No description provided for @removeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove {name}?'**
+  String removeTitle(String name);
+
+  /// No description provided for @removeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You’ll stop seeing each other’s location and leave any shared groups. You can add each other again later.'**
+  String get removeBody;
+
+  /// No description provided for @remove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get remove;
+
+  /// No description provided for @blockTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Block {name}?'**
+  String blockTitle(String name);
+
+  /// No description provided for @blockBody.
+  ///
+  /// In en, this message translates to:
+  /// **'They won’t be able to find you, see your location or invite you to groups. We won’t tell them.'**
+  String get blockBody;
+
+  /// No description provided for @block.
+  ///
+  /// In en, this message translates to:
+  /// **'Block'**
+  String get block;
+
+  /// No description provided for @friendOptions.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}, friend settings'**
+  String friendOptions(String name);
+
+  /// No description provided for @somethingWentWrong.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong. Try again.'**
+  String get somethingWentWrong;
 }
 
 class _AppLocalizationsDelegate

@@ -108,7 +108,7 @@ Each criterion is testable as written and doubles as a test case. Story IDs map 
 ### Friends and live location
 
 **US-9 Add and manage friends.** As a user, I want to connect with people I trust.
-- Add by username, phone contact, QR code or invite link; requests must be accepted.
+- Add by username, QR code or invite link; requests must be accepted. (Phone contacts dropped 2026-12-01: sign-in collects no phone numbers to match, and it avoids uploading address books.)
 - Friends can be removed or blocked. Blocking hides you from search, sharing and groups, without notifying them.
 
 **US-10 Share my location temporarily.** As a user, I want to share where I am for a set time.

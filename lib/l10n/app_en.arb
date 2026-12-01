@@ -424,5 +424,128 @@
         "type": "String"
       }
     }
-  }
+  },
+  "friendsEmptyTitle": "Find your people",
+  "friendsEmptyBody": "Add friends and family to see each other on the map and know when someone’s on the way.",
+  "friendsPointChooseTitle": "You choose who and how long",
+  "friendsPointChooseBody": "Share for 15 minutes, until tonight, or not at all.",
+  "friendsPointEtaTitle": "See ETAs, not just dots",
+  "friendsPointEtaBody": "Know how far away someone is and when they’ll arrive.",
+  "friendsPointStopTitle": "Stop any time",
+  "friendsPointStopBody": "One tap ends sharing for everyone.",
+  "addFriends": "Add friends",
+  "inviteWithLink": "Invite with a link",
+  "friendsSignInTitle": "Sign in to add friends",
+  "addFriend": "Add friend",
+  "requestsSection": "Requests",
+  "sentSection": "Sent",
+  "friendsSection": "Friends · {count}",
+  "@friendsSection": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "accept": "Accept",
+  "decline": "Decline",
+  "acceptFrom": "Accept {name}",
+  "@acceptFrom": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "declineFrom": "Decline {name}",
+  "@declineFrom": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "cancelRequest": "Cancel",
+  "cancelRequestTo": "Cancel request to {name}",
+  "@cancelRequestTo": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "findByUsername": "@username",
+  "findByUsernameLabel": "Find by username",
+  "noUserFound": "No one with that username",
+  "yourCtrlGoId": "Your ctrlGo ID",
+  "letFriendScan": "Let a friend scan your code",
+  "showMyCode": "Show my code",
+  "scanCode": "Scan code",
+  "inviteLink": "Invite link",
+  "inviteMessage": "Add me on ctrlGo: {link}",
+  "@inviteMessage": {
+    "placeholders": {
+      "link": {
+        "type": "String"
+      }
+    }
+  },
+  "addFriendHelp": "Friends only see your location when you choose to share it. Adding someone shares nothing by itself.",
+  "add": "Add",
+  "requested": "Requested",
+  "alreadyFriends": "Friends",
+  "you": "You",
+  "scanTitle": "Scan a ctrlGo code",
+  "scanHint": "Point at a friend’s code",
+  "notACtrlGoCode": "That’s not a ctrlGo code",
+  "friendsSince": "@{username} · friends since {date}",
+  "@friendsSince": {
+    "placeholders": {
+      "username": {
+        "type": "String"
+      },
+      "date": {
+        "type": "DateTime",
+        "format": "yMMM"
+      }
+    }
+  },
+  "removeFriend": "Remove friend",
+  "blockName": "Block {name}",
+  "@blockName": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "removeTitle": "Remove {name}?",
+  "@removeTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "removeBody": "You’ll stop seeing each other’s location and leave any shared groups. You can add each other again later.",
+  "remove": "Remove",
+  "blockTitle": "Block {name}?",
+  "@blockTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "blockBody": "They won’t be able to find you, see your location or invite you to groups. We won’t tell them.",
+  "block": "Block",
+  "friendOptions": "{name}, friend settings",
+  "@friendOptions": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "somethingWentWrong": "Something went wrong. Try again."
 }

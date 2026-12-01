@@ -9,6 +9,8 @@ import 'package:ctrlgo/core/network/connectivity.dart';
 import 'package:ctrlgo/core/time/clock.dart';
 import 'package:ctrlgo/features/auth/data/firebase_auth_repository.dart';
 import 'package:ctrlgo/features/auth/domain/account.dart';
+import 'package:ctrlgo/features/friends/data/firestore_friends_repository.dart';
+import 'package:ctrlgo/features/friends/domain/friends.dart';
 import 'package:ctrlgo/features/navigation/data/google_roads_speed_limits.dart';
 import 'package:ctrlgo/features/navigation/domain/speed.dart';
 import 'package:ctrlgo/features/places/data/google_nearby_parking.dart';
@@ -132,3 +134,8 @@ AuthRepository authRepository(Ref ref) => ref.watch(firebaseReadyProvider)
 ProfileRepository profileRepository(Ref ref) => ref.watch(firebaseReadyProvider)
     ? FirestoreProfileRepository(FirebaseFirestore.instance)
     : const UnavailableProfiles();
+
+@Riverpod(keepAlive: true)
+FriendsRepository friendsRepository(Ref ref) => ref.watch(firebaseReadyProvider)
+    ? FirestoreFriendsRepository(FirebaseFirestore.instance)
+    : const UnavailableFriends();

@@ -15,6 +15,7 @@ import 'package:google_maps_flutter_platform_interface/google_maps_flutter_platf
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'fake_accounts.dart';
+import 'fake_friends.dart';
 import 'fake_location_permission_repository.dart';
 import 'fake_maps_platform.dart';
 import 'fake_recent_search_repository.dart';
@@ -41,6 +42,7 @@ Future<FakeLocationPermissionRepository> pumpApp(
   Clock? clock,
   FakeAuth? auth,
   FakeProfiles? profiles,
+  FakeFriends? friends,
 }) async {
   tester.view
     ..physicalSize = const Size(390, 844)
@@ -76,6 +78,9 @@ Future<FakeLocationPermissionRepository> pumpApp(
         textToSpeechProvider.overrideWithValue(_SilentTts()),
         authRepositoryProvider.overrideWithValue(auth ?? FakeAuth()),
         profileRepositoryProvider.overrideWithValue(profiles ?? FakeProfiles()),
+        friendsRepositoryProvider.overrideWithValue(
+          friends ?? FakeFriends(const []),
+        ),
         speedLimitRepositoryProvider.overrideWithValue(FixtureSpeedLimits()),
         nearbyParkingRepositoryProvider.overrideWithValue(FixtureParking()),
         routeMarkerPainterProvider.overrideWithValue(

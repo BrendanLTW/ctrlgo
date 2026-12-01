@@ -784,3 +784,50 @@ final class ProfileRepositoryProvider
 }
 
 String _$profileRepositoryHash() => r'9015e08c966b461bf1d29e4d2731c1a8302a2881';
+
+@ProviderFor(friendsRepository)
+final friendsRepositoryProvider = FriendsRepositoryProvider._();
+
+final class FriendsRepositoryProvider
+    extends
+        $FunctionalProvider<
+          FriendsRepository,
+          FriendsRepository,
+          FriendsRepository
+        >
+    with $Provider<FriendsRepository> {
+  FriendsRepositoryProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'friendsRepositoryProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$friendsRepositoryHash();
+
+  @$internal
+  @override
+  $ProviderElement<FriendsRepository> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
+
+  @override
+  FriendsRepository create(Ref ref) {
+    return friendsRepository(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(FriendsRepository value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<FriendsRepository>(value),
+    );
+  }
+}
+
+String _$friendsRepositoryHash() => r'515c12fe8a422bb23200aaa4bfc6423b4d553b44';

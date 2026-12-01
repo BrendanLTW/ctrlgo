@@ -608,4 +608,180 @@ class AppLocalizationsEn extends AppLocalizations {
   String atUsername(String name) {
     return '@$name';
   }
+
+  @override
+  String get friendsEmptyTitle => 'Find your people';
+
+  @override
+  String get friendsEmptyBody =>
+      'Add friends and family to see each other on the map and know when someone’s on the way.';
+
+  @override
+  String get friendsPointChooseTitle => 'You choose who and how long';
+
+  @override
+  String get friendsPointChooseBody =>
+      'Share for 15 minutes, until tonight, or not at all.';
+
+  @override
+  String get friendsPointEtaTitle => 'See ETAs, not just dots';
+
+  @override
+  String get friendsPointEtaBody =>
+      'Know how far away someone is and when they’ll arrive.';
+
+  @override
+  String get friendsPointStopTitle => 'Stop any time';
+
+  @override
+  String get friendsPointStopBody => 'One tap ends sharing for everyone.';
+
+  @override
+  String get addFriends => 'Add friends';
+
+  @override
+  String get inviteWithLink => 'Invite with a link';
+
+  @override
+  String get friendsSignInTitle => 'Sign in to add friends';
+
+  @override
+  String get addFriend => 'Add friend';
+
+  @override
+  String get requestsSection => 'Requests';
+
+  @override
+  String get sentSection => 'Sent';
+
+  @override
+  String friendsSection(int count) {
+    return 'Friends · $count';
+  }
+
+  @override
+  String get accept => 'Accept';
+
+  @override
+  String get decline => 'Decline';
+
+  @override
+  String acceptFrom(String name) {
+    return 'Accept $name';
+  }
+
+  @override
+  String declineFrom(String name) {
+    return 'Decline $name';
+  }
+
+  @override
+  String get cancelRequest => 'Cancel';
+
+  @override
+  String cancelRequestTo(String name) {
+    return 'Cancel request to $name';
+  }
+
+  @override
+  String get findByUsername => '@username';
+
+  @override
+  String get findByUsernameLabel => 'Find by username';
+
+  @override
+  String get noUserFound => 'No one with that username';
+
+  @override
+  String get yourCtrlGoId => 'Your ctrlGo ID';
+
+  @override
+  String get letFriendScan => 'Let a friend scan your code';
+
+  @override
+  String get showMyCode => 'Show my code';
+
+  @override
+  String get scanCode => 'Scan code';
+
+  @override
+  String get inviteLink => 'Invite link';
+
+  @override
+  String inviteMessage(String link) {
+    return 'Add me on ctrlGo: $link';
+  }
+
+  @override
+  String get addFriendHelp =>
+      'Friends only see your location when you choose to share it. Adding someone shares nothing by itself.';
+
+  @override
+  String get add => 'Add';
+
+  @override
+  String get requested => 'Requested';
+
+  @override
+  String get alreadyFriends => 'Friends';
+
+  @override
+  String get you => 'You';
+
+  @override
+  String get scanTitle => 'Scan a ctrlGo code';
+
+  @override
+  String get scanHint => 'Point at a friend’s code';
+
+  @override
+  String get notACtrlGoCode => 'That’s not a ctrlGo code';
+
+  @override
+  String friendsSince(String username, DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMM(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return '@$username · friends since $dateString';
+  }
+
+  @override
+  String get removeFriend => 'Remove friend';
+
+  @override
+  String blockName(String name) {
+    return 'Block $name';
+  }
+
+  @override
+  String removeTitle(String name) {
+    return 'Remove $name?';
+  }
+
+  @override
+  String get removeBody =>
+      'You’ll stop seeing each other’s location and leave any shared groups. You can add each other again later.';
+
+  @override
+  String get remove => 'Remove';
+
+  @override
+  String blockTitle(String name) {
+    return 'Block $name?';
+  }
+
+  @override
+  String get blockBody =>
+      'They won’t be able to find you, see your location or invite you to groups. We won’t tell them.';
+
+  @override
+  String get block => 'Block';
+
+  @override
+  String friendOptions(String name) {
+    return '$name, friend settings';
+  }
+
+  @override
+  String get somethingWentWrong => 'Something went wrong. Try again.';
 }

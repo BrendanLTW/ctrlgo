@@ -1,8 +1,11 @@
 import 'package:ctrlgo/app/app_shell.dart';
-import 'package:ctrlgo/core/theme/ct_text.dart';
 import 'package:ctrlgo/features/auth/presentation/profile_screen.dart';
 import 'package:ctrlgo/features/auth/presentation/sign_in_screen.dart';
 import 'package:ctrlgo/features/auth/presentation/username_screen.dart';
+import 'package:ctrlgo/features/friends/presentation/add_friend_screen.dart';
+import 'package:ctrlgo/features/friends/presentation/friend_manage_screen.dart';
+import 'package:ctrlgo/features/friends/presentation/friends_screen.dart';
+import 'package:ctrlgo/features/friends/presentation/scan_screen.dart';
 import 'package:ctrlgo/features/map/presentation/explore_screen.dart';
 import 'package:ctrlgo/features/navigation/presentation/arrived_screen.dart';
 import 'package:ctrlgo/features/navigation/presentation/navigate_screen.dart';
@@ -12,7 +15,6 @@ import 'package:ctrlgo/features/saved/domain/saved_place.dart';
 import 'package:ctrlgo/features/saved/presentation/place_edit_screen.dart';
 import 'package:ctrlgo/features/saved/presentation/saved_screen.dart';
 import 'package:ctrlgo/features/search/presentation/search_screen.dart';
-import 'package:ctrlgo/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
@@ -46,6 +48,25 @@ GoRouter buildRouter({Widget Function(AppTab tab) tabRoot = _tabRoot}) {
       GoRoute(path: arrivedPath, builder: (_, _) => const ArrivedScreen()),
       GoRoute(path: signInPath, builder: (_, _) => const SignInScreen()),
       GoRoute(path: usernamePath, builder: (_, _) => const UsernameScreen()),
+      // Before friendManagePath, which would match them as a uid.
+      GoRoute(
+        path: addFriendPath,
+        builder: (_, state) =>
+            AddFriendScreen(username: state.uri.queryParameters['u']),
+      ),
+      GoRoute(path: scanPath, builder: (_, _) => const ScanScreen()),
+      GoRoute(
+        path: friendManagePath,
+        builder: (_, state) =>
+            FriendManageScreen(uid: state.pathParameters['uid']!),
+      ),
+      // Invite links (https://ctrlgo.app/u/<username>) arrive as this path
+      // through Flutter's deep linking.
+      GoRoute(
+        path: '/u/:username',
+        redirect: (_, state) =>
+            addFriendRoute(state.pathParameters['username']),
+      ),
       GoRoute(
         path: routesPath,
         // A link without a destination has nothing to route to.
@@ -79,12 +100,5 @@ Widget _tabRoot(AppTab tab) => switch (tab) {
   AppTab.explore => const ExploreScreen(),
   AppTab.saved => const SavedScreen(),
   AppTab.profile => const ProfileScreen(),
-  _ => _placeholder(tab),
+  AppTab.friends => const FriendsScreen(),
 };
-
-// shortcut: placeholder until the Friends tab lands (3.3).
-Widget _placeholder(AppTab tab) => Builder(
-  builder: (context) => Scaffold(
-    body: Center(child: Text(tab.label(context.l10n), style: CtText.pageTitle)),
-  ),
-);

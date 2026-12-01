@@ -1,0 +1,26 @@
+{
+  "name": "ctrlgo-functions",
+  "private": true,
+  "description": "ctrlGo Cloud Functions and Firestore rules tests",
+  "main": "lib/index.js",
+  "engines": {
+    "node": "22"
+  },
+  "scripts": {
+    "build": "tsc",
+    "test": "vitest run",
+    "emulators:test": "firebase emulators:exec --only firestore,functions --project demo-ctrlgo \"npm test\""
+  },
+  "dependencies": {
+    "firebase-admin": "^14.5.1",
+    "firebase-functions": "^7.4.0"
+  },
+  "devDependencies": {
+    "@firebase/rules-unit-testing": "^6.0.0",
+    "@types/node": "^22.0.0",
+    "firebase": "^13.4.0",
+    "firebase-tools": "^15.37.0",
+    "typescript": "^5.9.0",
+    "vitest": "^5.1.2"
+  }
+}

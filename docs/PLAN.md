@@ -17,7 +17,7 @@ dart format --set-exit-if-changed .
 flutter analyze
 flutter test
 tool/check_secrets.sh
-firebase emulators:exec --only firestore,functions "npm --prefix functions test"   # from Phase 3
+npm --prefix functions run emulators:test   # from Phase 3: rules and functions tests in the emulator
 ```
 
 ## Project structure
@@ -106,11 +106,13 @@ test/ · integration_test/ · test_fixtures/ (recorded API responses)
 - [x] **2.6 Arrival** (`Arrived` screen): summary stats, parking nearby, Save place, Done.
   Done when: arrival is detected within 30 m of the destination in the replay.
 - [ ] **Gate — MVP:** a passenger-run drive test (Bangsar South → KLCC) completes with no crash, at most one wrong instruction, and an ETA error under 3 minutes. Record the result in `docs/TESTING.md`.
+  Skipped for now (2026-12-01, owner's call): no keys or test drive yet. Run it before v1.0 using `docs/TESTING.md`; Phase 3 went ahead without it.
 
 ## Phase 3 — Accounts, friends, sharing (weeks 6–7)
 
-- [ ] **3.1 Firebase setup**: Auth (Google, Apple), Firestore, Functions (TypeScript), FCM, App Check; emulator config; the rules test harness in `functions/test`.
+- [x] **3.1 Firebase setup**: Auth (Google, Apple), Firestore, Functions (TypeScript), FCM, App Check; emulator config; the rules test harness in `functions/test`.
   Done when: `emulators:exec` runs an empty rules suite in CI.
+  Note: backend side done against the offline `demo-ctrlgo` project (emulators, deny-all rules, functions workspace, rules CI job). Connecting the app (`firebase_options.dart`, `google-services.json`, Auth providers, FCM, App Check) needs a real Firebase project only the owner can create; it's picked up in 3.2.
 - [ ] **3.2 Sign-in and username** (FR-06): unique lowercase username reserved in a transaction.
   Done when: rules tests show a username can't be taken twice and a profile can't be edited by another user.
 - [ ] **3.3 Friend requests** (FR-07): send by username, QR code or invite link; accept or decline; remove; block.

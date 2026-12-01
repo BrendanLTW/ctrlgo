@@ -50,3 +50,9 @@ app.*.map.json
 # API keys (see README › Setup)
 env.json
 /android/build/
+
+# Firebase (emulators, functions build)
+/functions/node_modules/
+/functions/lib/
+*-debug.log
+.firebase/

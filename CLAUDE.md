@@ -79,7 +79,7 @@ dart format --set-exit-if-changed .
 flutter analyze
 flutter test
 tool/check_secrets.sh
-firebase emulators:exec --only firestore,functions "npm --prefix functions test"   # from Phase 3
+npm --prefix functions run emulators:test   # from Phase 3: rules and functions tests in the emulator
 ```
 
 Other:

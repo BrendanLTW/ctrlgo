@@ -1,0 +1,11 @@
+rules_version = '2';
+
+// Deny by default. Each collection opens deliberately in its own task,
+// with allow and deny tests in functions/test (PLAN Phase 3 gate).
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

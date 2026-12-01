@@ -50,6 +50,18 @@ Before pushing, `tool/check_secrets.sh` fails if any tracked file contains a Goo
 
 Golden (pixel) tests are tagged `golden` and run locally only, because they were recorded on macOS and Linux renders fonts slightly differently: `flutter test --tags golden`.
 
+## Firebase emulators
+
+The backend runs locally in the Firebase emulators under the offline project `demo-ctrlgo`; no Firebase account is needed for tests.
+
+```bash
+npm --prefix functions install
+npm --prefix functions run emulators:test   # Firestore rules and functions tests
+```
+
+The emulators need Java 21 or later. Without a system Java, Android Studio's bundled one works:
+`export JAVA_HOME="/Applications/Android Studio.app/Contents/jbr/Contents/Home"`.
+
 ## Checks
 
 ```bash
@@ -57,4 +69,5 @@ dart format --set-exit-if-changed .
 flutter analyze
 flutter test                  # includes goldens locally
 tool/check_secrets.sh
+npm --prefix functions run emulators:test
 ```

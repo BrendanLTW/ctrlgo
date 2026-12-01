@@ -50,6 +50,13 @@ jobs:
           flutter-version: 3.47.9
           cache: true
       - run: flutter pub get
+      # sqlite3's build hook downloads a prebuilt library from GitHub, and
+      # runners sometimes get a damaged file (sha256 mismatch). Keep a good
+      # copy between runs, and retry once if a fresh download still fails.
+      - uses: actions/cache@v6
+        with:
+          path: .dart_tool/hooks_runner/shared
+          key: hooks-${{ runner.os }}-${{ hashFiles('pubspec.lock') }}
       - uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: 34
@@ -57,7 +64,7 @@ jobs:
           arch: x86_64
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim
           disable-animations: true
-          script: flutter test integration_test
+          script: flutter test integration_test || flutter test integration_test
 
   # Firestore rules and Cloud Functions tests, against the emulator.
   rules:

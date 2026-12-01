@@ -1,9 +1,12 @@
+import 'dart:async';
+
 import 'package:ctrlgo/core/theme/ct_spacing.dart';
 import 'package:ctrlgo/core/widgets/ct_fab.dart';
 import 'package:ctrlgo/core/widgets/ct_icon.dart';
 import 'package:ctrlgo/core/widgets/ct_nav_bar.dart';
 import 'package:ctrlgo/features/saved/presentation/place_edit_screen.dart';
 import 'package:ctrlgo/features/search/presentation/search_screen.dart';
+import 'package:ctrlgo/features/sharing/presentation/share_sheet.dart';
 import 'package:ctrlgo/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
@@ -88,8 +91,7 @@ class AppShell extends StatelessWidget {
         AppTab.friends => CtFab(
           icon: CtIcon.share,
           label: l10n.shareMyLocation,
-          // shortcut: no-op until ShareSheet (3.4).
-          onPressed: () {},
+          onPressed: () => unawaited(showShareSheet(context)),
         ),
         AppTab.saved => CtFab(
           icon: CtIcon.add,

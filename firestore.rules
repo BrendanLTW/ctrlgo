@@ -166,5 +166,44 @@ service cloud.firestore {
 
       allow update: if false;
     }
+    // Live shares (PRD §7 Share), one per owner at `shares/{ownerId}`.
+    // Every share ends: at most 24 hours ahead ("Always" renews within
+    // that), and the audience loses access the moment it passes, before
+    // the scheduled function deletes it.
+    match /shares/{ownerId} {
+      allow read: if signedIn()
+        && (ownerId == request.auth.uid
+            || (resource != null
+                && request.auth.uid in resource.data.audienceIds
+                && resource.data.expiresAt > request.time
+                && !blocks(ownerId, request.auth.uid)));
+
+      allow create: if signedIn() && ownerId == request.auth.uid
+        && validShare(request.resource.data)
+        && request.resource.data.startsAt == request.time;
+
+      // Extending keeps the start; sharing again replaces it with now.
+      allow update: if signedIn() && ownerId == request.auth.uid
+        && validShare(request.resource.data)
+        && request.resource.data.startsAt
+             in [resource.data.startsAt, request.time];
+
+      allow delete: if signedIn() && ownerId == request.auth.uid;
+    }
+
+    function validShare(d) {
+      return d.keys().hasOnly(['ownerId', 'audienceIds', 'mode', 'startsAt',
+          'expiresAt', 'untilStopped'])
+        && d.ownerId == request.auth.uid
+        && d.audienceIds is list
+        && d.audienceIds.size() >= 1 && d.audienceIds.size() <= 50
+        && !(request.auth.uid in d.audienceIds)
+        && d.mode in ['live', 'eta']
+        && d.untilStopped is bool
+        && d.expiresAt is timestamp
+        && d.expiresAt > request.time
+        // 24 hours, plus a few minutes for a phone clock running fast.
+        && d.expiresAt <= request.time + duration.value(24 * 60 + 5, 'm');
+    }
   }
 }

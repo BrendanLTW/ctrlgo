@@ -784,4 +784,104 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get somethingWentWrong => 'Something went wrong. Try again.';
+
+  @override
+  String get shareMyLocationTitle => 'Share my location';
+
+  @override
+  String get close => 'Close';
+
+  @override
+  String get forHowLong => 'For how long';
+
+  @override
+  String get duration15 => '15 min';
+
+  @override
+  String get duration1h => '1 hour';
+
+  @override
+  String get durationToday => 'Today';
+
+  @override
+  String get durationAlways => 'Always';
+
+  @override
+  String untilTime(String time) {
+    return 'til $time';
+  }
+
+  @override
+  String get for24Hours => '24 h, renewable';
+
+  @override
+  String get whatTheySee => 'What they see';
+
+  @override
+  String get liveLocation => 'Live location';
+
+  @override
+  String get etaOnly => 'ETA only';
+
+  @override
+  String get shareWith => 'With';
+
+  @override
+  String selectedCount(int count) {
+    return '$count selected';
+  }
+
+  @override
+  String shareStopsAt(String time) {
+    return 'Sharing stops by itself at $time. You can stop it any time from Friends.';
+  }
+
+  @override
+  String get shareAlwaysNote =>
+      'Sharing stops after 24 hours unless you keep it going. You can stop it any time from Friends.';
+
+  @override
+  String get pickSomeone => 'Pick at least one person';
+
+  @override
+  String shareWithCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Share with $count people',
+      one: 'Share with 1 person',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get youreSharing => 'You’re sharing your location';
+
+  @override
+  String sharingVisibleUntil(String what, String who, String time) {
+    return '$what is visible to $who until $time.';
+  }
+
+  @override
+  String get yourEta => 'Your ETA';
+
+  @override
+  String andJoin(String first, String last) {
+    return '$first and $last';
+  }
+
+  @override
+  String get keepSharing => 'Keep sharing 24 more hours';
+
+  @override
+  String get stopSharingNow => 'Stop sharing now';
+
+  @override
+  String get noFriendsToShare =>
+      'Add a friend first, then you can share with them.';
+
+  @override
+  String friendSelected(String name) {
+    return '$name, selected';
+  }
 }

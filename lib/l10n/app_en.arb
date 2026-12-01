@@ -547,5 +547,89 @@
       }
     }
   },
-  "somethingWentWrong": "Something went wrong. Try again."
+  "somethingWentWrong": "Something went wrong. Try again.",
+  "shareMyLocationTitle": "Share my location",
+  "close": "Close",
+  "forHowLong": "For how long",
+  "duration15": "15 min",
+  "duration1h": "1 hour",
+  "durationToday": "Today",
+  "durationAlways": "Always",
+  "untilTime": "til {time}",
+  "@untilTime": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "for24Hours": "24 h, renewable",
+  "whatTheySee": "What they see",
+  "liveLocation": "Live location",
+  "etaOnly": "ETA only",
+  "shareWith": "With",
+  "selectedCount": "{count} selected",
+  "@selectedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "shareStopsAt": "Sharing stops by itself at {time}. You can stop it any time from Friends.",
+  "@shareStopsAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "shareAlwaysNote": "Sharing stops after 24 hours unless you keep it going. You can stop it any time from Friends.",
+  "pickSomeone": "Pick at least one person",
+  "shareWithCount": "{count, plural, =1{Share with 1 person} other{Share with {count} people}}",
+  "@shareWithCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "youreSharing": "You’re sharing your location",
+  "sharingVisibleUntil": "{what} is visible to {who} until {time}.",
+  "@sharingVisibleUntil": {
+    "placeholders": {
+      "what": {
+        "type": "String"
+      },
+      "who": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "yourEta": "Your ETA",
+  "andJoin": "{first} and {last}",
+  "@andJoin": {
+    "placeholders": {
+      "first": {
+        "type": "String"
+      },
+      "last": {
+        "type": "String"
+      }
+    }
+  },
+  "keepSharing": "Keep sharing 24 more hours",
+  "stopSharingNow": "Stop sharing now",
+  "noFriendsToShare": "Add a friend first, then you can share with them.",
+  "friendSelected": "{name}, selected",
+  "@friendSelected": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  }
 }

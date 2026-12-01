@@ -831,3 +831,45 @@ final class FriendsRepositoryProvider
 }
 
 String _$friendsRepositoryHash() => r'515c12fe8a422bb23200aaa4bfc6423b4d553b44';
+
+@ProviderFor(shareRepository)
+final shareRepositoryProvider = ShareRepositoryProvider._();
+
+final class ShareRepositoryProvider
+    extends
+        $FunctionalProvider<ShareRepository, ShareRepository, ShareRepository>
+    with $Provider<ShareRepository> {
+  ShareRepositoryProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'shareRepositoryProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$shareRepositoryHash();
+
+  @$internal
+  @override
+  $ProviderElement<ShareRepository> $createElement($ProviderPointer pointer) =>
+      $ProviderElement(pointer);
+
+  @override
+  ShareRepository create(Ref ref) {
+    return shareRepository(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(ShareRepository value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<ShareRepository>(value),
+    );
+  }
+}
+
+String _$shareRepositoryHash() => r'e8056024f20711470a1b8c3256fe616de033ba27';

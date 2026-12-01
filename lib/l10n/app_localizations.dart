@@ -1407,6 +1407,162 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Something went wrong. Try again.'**
   String get somethingWentWrong;
+
+  /// No description provided for @shareMyLocationTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Share my location'**
+  String get shareMyLocationTitle;
+
+  /// No description provided for @close.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get close;
+
+  /// No description provided for @forHowLong.
+  ///
+  /// In en, this message translates to:
+  /// **'For how long'**
+  String get forHowLong;
+
+  /// No description provided for @duration15.
+  ///
+  /// In en, this message translates to:
+  /// **'15 min'**
+  String get duration15;
+
+  /// No description provided for @duration1h.
+  ///
+  /// In en, this message translates to:
+  /// **'1 hour'**
+  String get duration1h;
+
+  /// No description provided for @durationToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get durationToday;
+
+  /// No description provided for @durationAlways.
+  ///
+  /// In en, this message translates to:
+  /// **'Always'**
+  String get durationAlways;
+
+  /// No description provided for @untilTime.
+  ///
+  /// In en, this message translates to:
+  /// **'til {time}'**
+  String untilTime(String time);
+
+  /// No description provided for @for24Hours.
+  ///
+  /// In en, this message translates to:
+  /// **'24 h, renewable'**
+  String get for24Hours;
+
+  /// No description provided for @whatTheySee.
+  ///
+  /// In en, this message translates to:
+  /// **'What they see'**
+  String get whatTheySee;
+
+  /// No description provided for @liveLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Live location'**
+  String get liveLocation;
+
+  /// No description provided for @etaOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'ETA only'**
+  String get etaOnly;
+
+  /// No description provided for @shareWith.
+  ///
+  /// In en, this message translates to:
+  /// **'With'**
+  String get shareWith;
+
+  /// No description provided for @selectedCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} selected'**
+  String selectedCount(int count);
+
+  /// No description provided for @shareStopsAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Sharing stops by itself at {time}. You can stop it any time from Friends.'**
+  String shareStopsAt(String time);
+
+  /// No description provided for @shareAlwaysNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Sharing stops after 24 hours unless you keep it going. You can stop it any time from Friends.'**
+  String get shareAlwaysNote;
+
+  /// No description provided for @pickSomeone.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick at least one person'**
+  String get pickSomeone;
+
+  /// No description provided for @shareWithCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Share with 1 person} other{Share with {count} people}}'**
+  String shareWithCount(int count);
+
+  /// No description provided for @youreSharing.
+  ///
+  /// In en, this message translates to:
+  /// **'You’re sharing your location'**
+  String get youreSharing;
+
+  /// No description provided for @sharingVisibleUntil.
+  ///
+  /// In en, this message translates to:
+  /// **'{what} is visible to {who} until {time}.'**
+  String sharingVisibleUntil(String what, String who, String time);
+
+  /// No description provided for @yourEta.
+  ///
+  /// In en, this message translates to:
+  /// **'Your ETA'**
+  String get yourEta;
+
+  /// No description provided for @andJoin.
+  ///
+  /// In en, this message translates to:
+  /// **'{first} and {last}'**
+  String andJoin(String first, String last);
+
+  /// No description provided for @keepSharing.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep sharing 24 more hours'**
+  String get keepSharing;
+
+  /// No description provided for @stopSharingNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop sharing now'**
+  String get stopSharingNow;
+
+  /// No description provided for @noFriendsToShare.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a friend first, then you can share with them.'**
+  String get noFriendsToShare;
+
+  /// No description provided for @friendSelected.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}, selected'**
+  String friendSelected(String name);
 }
 
 class _AppLocalizationsDelegate

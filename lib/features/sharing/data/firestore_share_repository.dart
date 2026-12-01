@@ -1,0 +1,63 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:ctrlgo/features/sharing/domain/share.dart';
+
+/// Your share at `shares/{uid}` (firestore.rules checks the shape and
+/// that it ends within 24 hours; a scheduled function deletes it after).
+class FirestoreShareRepository implements ShareRepository {
+  new(this._db);
+
+  final FirebaseFirestore _db;
+
+  DocumentReference<Map<String, dynamic>> _doc(String uid) =>
+      _db.doc('shares/$uid');
+
+  @override
+  Stream<Share?> watchMine(String uid) => _doc(uid).snapshots().map((s) {
+    final d = s.data();
+    // startsAt is null in the local echo before the server stamps it.
+    final starts = d?['startsAt'] as Timestamp?;
+    if (d == null) return null;
+    return Share(
+      ownerId: uid,
+      audienceIds: (d['audienceIds'] as List).cast<String>(),
+      mode: ShareMode.values.byName(d['mode'] as String),
+      startsAt: starts?.toDate() ?? DateTime.now(),
+      expiresAt: (d['expiresAt'] as Timestamp).toDate(),
+      untilStopped: d['untilStopped'] as bool? ?? false,
+    );
+  });
+
+  @override
+  Future<void> start(Share share) => _doc(share.ownerId).set({
+    'ownerId': share.ownerId,
+    'audienceIds': share.audienceIds,
+    'mode': share.mode.name,
+    'startsAt': FieldValue.serverTimestamp(),
+    'expiresAt': Timestamp.fromDate(share.expiresAt),
+    'untilStopped': share.untilStopped,
+  });
+
+  @override
+  Future<void> stop(String uid) => _doc(uid).delete();
+
+  @override
+  Future<void> extend(String uid, DateTime expiresAt) =>
+      _doc(uid).update({'expiresAt': Timestamp.fromDate(expiresAt)});
+}
+
+/// No Firebase in this build: nothing to share.
+class UnavailableShares implements ShareRepository {
+  const new();
+
+  @override
+  Stream<Share?> watchMine(String uid) => Stream.value(null);
+
+  @override
+  Future<void> start(Share share) async {}
+
+  @override
+  Future<void> stop(String uid) async {}
+
+  @override
+  Future<void> extend(String uid, DateTime expiresAt) async {}
+}

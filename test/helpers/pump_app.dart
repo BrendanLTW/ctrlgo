@@ -21,6 +21,7 @@ import 'fake_maps_platform.dart';
 import 'fake_recent_search_repository.dart';
 import 'fake_routes.dart';
 import 'fake_saved_places.dart';
+import 'fake_shares.dart';
 import 'fixtures.dart';
 
 /// The fake installed by `flutter_test_config.dart`.
@@ -43,6 +44,7 @@ Future<FakeLocationPermissionRepository> pumpApp(
   FakeAuth? auth,
   FakeProfiles? profiles,
   FakeFriends? friends,
+  FakeShares? shares,
 }) async {
   tester.view
     ..physicalSize = const Size(390, 844)
@@ -81,6 +83,7 @@ Future<FakeLocationPermissionRepository> pumpApp(
         friendsRepositoryProvider.overrideWithValue(
           friends ?? FakeFriends(const []),
         ),
+        shareRepositoryProvider.overrideWithValue(shares ?? FakeShares()),
         speedLimitRepositoryProvider.overrideWithValue(FixtureSpeedLimits()),
         nearbyParkingRepositoryProvider.overrideWithValue(FixtureParking()),
         routeMarkerPainterProvider.overrideWithValue(

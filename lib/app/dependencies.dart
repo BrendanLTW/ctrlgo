@@ -25,6 +25,8 @@ import 'package:ctrlgo/features/search/data/drift_recent_search_repository.dart'
 import 'package:ctrlgo/features/search/data/google_places_repository.dart';
 import 'package:ctrlgo/features/search/domain/place_search_repository.dart';
 import 'package:ctrlgo/features/search/domain/recent_search.dart';
+import 'package:ctrlgo/features/sharing/data/firestore_share_repository.dart';
+import 'package:ctrlgo/features/sharing/domain/share.dart';
 import 'package:dio/dio.dart';
 import 'package:drift_flutter/drift_flutter.dart';
 import 'package:firebase_auth/firebase_auth.dart';
@@ -139,3 +141,8 @@ ProfileRepository profileRepository(Ref ref) => ref.watch(firebaseReadyProvider)
 FriendsRepository friendsRepository(Ref ref) => ref.watch(firebaseReadyProvider)
     ? FirestoreFriendsRepository(FirebaseFirestore.instance)
     : const UnavailableFriends();
+
+@Riverpod(keepAlive: true)
+ShareRepository shareRepository(Ref ref) => ref.watch(firebaseReadyProvider)
+    ? FirestoreShareRepository(FirebaseFirestore.instance)
+    : const UnavailableShares();

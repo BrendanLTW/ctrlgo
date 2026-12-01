@@ -5,6 +5,7 @@ import 'package:ctrlgo/core/theme/ct_radius.dart';
 import 'package:ctrlgo/core/theme/ct_shadows.dart';
 import 'package:ctrlgo/core/theme/ct_spacing.dart';
 import 'package:ctrlgo/core/theme/ct_text.dart';
+import 'package:ctrlgo/core/theme/ct_tones.dart';
 import 'package:ctrlgo/core/theme/go_colors.dart';
 import 'package:ctrlgo/core/widgets/ct_icon.dart';
 import 'package:ctrlgo/features/navigation/domain/guidance_engine.dart';
@@ -74,29 +75,52 @@ String roadOf(String instruction) {
 /// and what to do, in white on the hero colour. A polite live region, so
 /// screen readers announce each new instruction (DESIGN §7).
 class TurnBanner extends StatelessWidget {
-  const new({required this.guidance, required this.destination, super.key});
+  const new({
+    required this.guidance,
+    required this.destination,
+    this.rerouting = false,
+    this.missed,
+    super.key,
+  });
 
   /// Null while waiting for the first fix.
   final GuidanceState? guidance;
   final String destination;
+
+  /// `NavReroute`: a spinner, "Rerouting…" and what you missed.
+  final bool rerouting;
+  final RouteStep? missed;
 
   @override
   Widget build(BuildContext context) {
     final c = context.ctColors;
     final go = context.goColors;
     final l10n = context.l10n;
-    final g = guidance;
-    final instruction = g == null
-        ? l10n.waitingForGps
-        : instructionFor(g.next, l10n, destination: destination);
+    final g = rerouting ? null : guidance;
+    final instruction = switch ((rerouting, g)) {
+      (true, _) => switch (missed) {
+        final m? when m.instruction.isNotEmpty => l10n.missedTurnOnto(
+          roadOf(m.instruction),
+        ),
+        _ => l10n.leftRoute,
+      },
+      (false, null) => l10n.waitingForGps,
+      (false, final g?) => instructionFor(
+        g.next,
+        l10n,
+        destination: destination,
+      ),
+    };
     final (number, unit) = g == null ? ('', '') : distanceParts(g.toNextM);
 
     return Semantics(
       liveRegion: true,
       container: true,
-      label: g == null
-          ? instruction
-          : l10n.turnIn('$number $unit', instruction),
+      label: switch ((rerouting, g)) {
+        (true, _) => '${l10n.rerouting} $instruction',
+        (false, null) => instruction,
+        (false, _) => l10n.turnIn('$number $unit', instruction),
+      },
       excludeSemantics: true,
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 16),
@@ -121,17 +145,36 @@ class TurnBanner extends StatelessWidget {
                 color: go.heroTile,
                 borderRadius: BorderRadius.circular(20),
               ),
-              child: CtIconView(
-                g == null ? CtIcon.turnStraight : maneuverIcon(g.next.maneuver),
-                size: CtSize.turnGlyph,
-                color: go.onHero,
-                stroke: 2.6,
-              ),
+              child: rerouting
+                  ? _Spinning(
+                      child: CtIconView(
+                        CtIcon.retry,
+                        size: CtSize.turnGlyph,
+                        color: go.onHero,
+                        stroke: 2.6,
+                      ),
+                    )
+                  : CtIconView(
+                      g == null
+                          ? CtIcon.turnStraight
+                          : maneuverIcon(g.next.maneuver),
+                      size: CtSize.turnGlyph,
+                      color: go.onHero,
+                      stroke: 2.6,
+                    ),
             ),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
+                  if (rerouting)
+                    Text(
+                      l10n.rerouting,
+                      style: CtText.turnDistance.copyWith(
+                        fontSize: 24,
+                        color: go.onHero,
+                      ),
+                    ),
                   if (g != null)
                     Text.rich(
                       TextSpan(
@@ -428,4 +471,138 @@ class NavPanel extends StatelessWidget {
       ),
     );
   }
+}
+
+/// Turns its child once a second (DESIGN §6 reroute spinner); still when
+/// the system asks for reduced motion.
+class _Spinning extends StatefulWidget {
+  const new({required this.child});
+
+  final Widget child;
+
+  @override
+  State<_Spinning> createState() => _SpinningState();
+}
+
+class _SpinningState extends State<_Spinning>
+    with SingleTickerProviderStateMixin {
+  late final _turn = AnimationController(
+    vsync: this,
+    duration: const Duration(seconds: 1),
+  );
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (MediaQuery.disableAnimationsOf(context)) {
+      _turn.stop();
+    } else if (!_turn.isAnimating) {
+      _turn.repeat();
+    }
+  }
+
+  @override
+  void dispose() {
+    _turn.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) =>
+      RotationTransition(turns: _turn, child: widget.child);
+}
+
+/// The `NavReroute` card: the new route's time change, road and arrival.
+class RerouteCard extends StatelessWidget {
+  const new({
+    required this.change,
+    required this.via,
+    required this.eta,
+    required this.onOk,
+    super.key,
+  });
+
+  final Duration change;
+  final String via;
+  final DateTime eta;
+  final VoidCallback onOk;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.ctColors;
+    final green = context.tones.green;
+    final l10n = context.l10n;
+    final time = DateFormat.jm(l10n.localeName).format(eta.toLocal());
+    return Semantics(
+      liveRegion: true,
+      container: true,
+      child: Container(
+        padding: const EdgeInsets.fromLTRB(14, 12, 10, 12),
+        decoration: ShapeDecoration(
+          color: c.surface,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(CtRadius.r22),
+          ),
+          shadows: context.shadows.floating,
+        ),
+        child: Row(
+          spacing: CtSpacing.cardGap,
+          children: [
+            Container(
+              width: CtSize.tileMd,
+              height: CtSize.tileMd,
+              decoration: BoxDecoration(
+                color: green.tile,
+                borderRadius: BorderRadius.circular(CtRadius.r13),
+              ),
+              child: CtIconView(
+                CtIcon.check,
+                size: 19,
+                color: green.fg,
+                stroke: CtIconStroke.tile,
+              ),
+            ),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    l10n.newRoute(changeLabel(change, l10n)),
+                    style: CtText.body.copyWith(fontWeight: FontWeight.w600),
+                  ),
+                  Text(
+                    via.isEmpty
+                        ? l10n.arriveTime(time)
+                        : l10n.newRouteDetail(via, time),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: CtText.meta.copyWith(color: c.muted),
+                  ),
+                ],
+              ),
+            ),
+            TextButton(
+              onPressed: onOk,
+              style: TextButton.styleFrom(
+                backgroundColor: c.fill,
+                foregroundColor: c.ink,
+                minimumSize: const Size(CtSize.target, CtSize.pillSm),
+                shape: const StadiumBorder(),
+                textStyle: CtText.chip,
+              ),
+              child: Text(l10n.ok),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// "+2 min", "−3 min" or "same time" against the old route.
+String changeLabel(Duration change, AppLocalizations l10n) {
+  final minutes = (change.inSeconds / 60).round();
+  if (minutes > 0) return l10n.minutesLonger(minutes);
+  if (minutes < 0) return l10n.minutesShorter(-minutes);
+  return l10n.sameTime;
 }

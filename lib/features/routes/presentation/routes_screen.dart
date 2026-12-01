@@ -61,6 +61,7 @@ class _RoutesScreenState extends ConsumerState<RoutesScreen> {
   void _select(int i) => setState(() => _selected = i);
 
   void _start(RouteOption route) {
+    final query = _query!;
     ref
         .read(navigationSessionProvider.notifier)
         .start(
@@ -68,6 +69,8 @@ class _RoutesScreenState extends ConsumerState<RoutesScreen> {
           destination: _swapped
               ? context.l10n.yourLocation
               : widget.destination.name,
+          to: query.to,
+          mode: query.mode,
         );
     unawaited(context.push(navigatePath));
   }

@@ -29,6 +29,11 @@ abstract class GuidanceState with _$GuidanceState {
 
     /// The one after it, for the "Then" strip; null when [next] is arrival.
     required RouteStep? then,
+
+    /// The manoeuvre you last passed, and how far back it was: if you leave
+    /// the route just after one, that's the turn you missed.
+    required RouteStep? passed,
+    required double passedM,
     required double remainingM,
     required Duration remaining,
     required DateTime eta,
@@ -82,6 +87,9 @@ class GuidanceEngine {
     );
     final next = ahead.firstOrNull ?? arrive;
     final then = next == arrive ? null : (ahead.skip(1).firstOrNull ?? arrive);
+    final passed = _steps
+        .where((s) => _cum[s.startIndex] <= along + 1)
+        .lastOrNull;
 
     final end = route.points.last;
     _arrived =
@@ -101,6 +109,10 @@ class GuidanceEngine {
       next: next,
       toNextM: max(0, _cum[next.startIndex] - along).toDouble(),
       then: then,
+      passed: passed,
+      passedM: passed == null
+          ? 0
+          : max(0, along - _cum[passed.startIndex]).toDouble(),
       remainingM: remainingM,
       remaining: remaining,
       eta: now.add(remaining),

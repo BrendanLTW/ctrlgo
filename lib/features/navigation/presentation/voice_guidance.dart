@@ -52,22 +52,26 @@ class VoiceGuidance extends _$VoiceGuidance {
       }
       if (session.route != _route) {
         // A new drive or a reroute starts its prompts afresh.
+        final rerouted = _route != null;
         _route = session.route;
         _prompter = VoicePrompter();
+        if (session.notice case final n?
+            when rerouted && !ref.read(voiceMutedProvider)) {
+          _say(newRouteSpoken(n.change, _l10n));
+        }
       }
       final g = session.guidance;
       if (g == null) return;
       final prompt = _prompter.update(g);
       if (prompt == null || ref.read(voiceMutedProvider)) return;
-      final text = spokenPrompt(
-        prompt,
-        _l10n,
-        destination: session.destination,
-      );
-      state = text;
-      unawaited(ref.read(textToSpeechProvider).speak(text));
+      _say(spokenPrompt(prompt, _l10n, destination: session.destination));
     });
     return null;
+  }
+
+  void _say(String text) {
+    state = text;
+    unawaited(ref.read(textToSpeechProvider).speak(text));
   }
 }
 
@@ -91,4 +95,12 @@ String spokenPrompt(
           : instruction[0].toLowerCase() + instruction.substring(1),
     ),
   };
+}
+
+/// US-3: a reroute is announced, with how it changes the arrival.
+String newRouteSpoken(Duration change, AppLocalizations l10n) {
+  final minutes = (change.inSeconds / 60).round();
+  if (minutes > 0) return l10n.voiceNewRouteLonger(minutes);
+  if (minutes < 0) return l10n.voiceNewRouteShorter(-minutes);
+  return l10n.voiceNewRouteSame;
 }

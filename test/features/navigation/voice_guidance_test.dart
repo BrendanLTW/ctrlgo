@@ -91,7 +91,12 @@ Future<({ProviderContainer container, _FakeTts tts, _Fixes fixes})> _setUp({
   container.listen(voiceGuidanceProvider, (_, _) {});
   container
       .read(navigationSessionProvider.notifier)
-      .start(_route, destination: 'Suria KLCC');
+      .start(
+        _route,
+        destination: 'Suria KLCC',
+        to: const Waypoint.place('suria'),
+        mode: TravelMode.car,
+      );
   await pumpEventQueue();
   return (container: container, tts: tts, fixes: fixes);
 }

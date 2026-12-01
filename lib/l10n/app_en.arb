@@ -297,5 +297,77 @@
         "type": "int"
       }
     }
-  }
+  },
+  "rerouting": "Rerouting…",
+  "missedTurnOnto": "You missed the turn onto {road}",
+  "@missedTurnOnto": {
+    "placeholders": {
+      "road": {
+        "type": "String"
+      }
+    }
+  },
+  "leftRoute": "You left the route",
+  "newRoute": "New route · {change}",
+  "@newRoute": {
+    "placeholders": {
+      "change": {
+        "type": "String"
+      }
+    }
+  },
+  "minutesLonger": "+{minutes} min",
+  "@minutesLonger": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "minutesShorter": "−{minutes} min",
+  "@minutesShorter": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "sameTime": "same time",
+  "newRouteDetail": "Via {road} · arrive {time}",
+  "@newRouteDetail": {
+    "placeholders": {
+      "road": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "arriveTime": "Arrive {time}",
+  "@arriveTime": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "ok": "OK",
+  "voiceNewRouteLonger": "New route. {minutes, plural, =1{1 minute} other{{minutes} minutes}} longer.",
+  "@voiceNewRouteLonger": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "voiceNewRouteShorter": "New route. {minutes, plural, =1{1 minute} other{{minutes} minutes}} shorter.",
+  "@voiceNewRouteShorter": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "voiceNewRouteSame": "New route. About the same time."
 }

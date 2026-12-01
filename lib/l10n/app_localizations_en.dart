@@ -437,4 +437,71 @@ class AppLocalizationsEn extends AppLocalizations {
   String speedingLabel(int speed, int limit) {
     return 'Slow down: $speed kilometres an hour, limit $limit';
   }
+
+  @override
+  String get rerouting => 'Rerouting…';
+
+  @override
+  String missedTurnOnto(String road) {
+    return 'You missed the turn onto $road';
+  }
+
+  @override
+  String get leftRoute => 'You left the route';
+
+  @override
+  String newRoute(String change) {
+    return 'New route · $change';
+  }
+
+  @override
+  String minutesLonger(int minutes) {
+    return '+$minutes min';
+  }
+
+  @override
+  String minutesShorter(int minutes) {
+    return '−$minutes min';
+  }
+
+  @override
+  String get sameTime => 'same time';
+
+  @override
+  String newRouteDetail(String road, String time) {
+    return 'Via $road · arrive $time';
+  }
+
+  @override
+  String arriveTime(String time) {
+    return 'Arrive $time';
+  }
+
+  @override
+  String get ok => 'OK';
+
+  @override
+  String voiceNewRouteLonger(int minutes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      minutes,
+      locale: localeName,
+      other: '$minutes minutes',
+      one: '1 minute',
+    );
+    return 'New route. $_temp0 longer.';
+  }
+
+  @override
+  String voiceNewRouteShorter(int minutes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      minutes,
+      locale: localeName,
+      other: '$minutes minutes',
+      one: '1 minute',
+    );
+    return 'New route. $_temp0 shorter.';
+  }
+
+  @override
+  String get voiceNewRouteSame => 'New route. About the same time.';
 }

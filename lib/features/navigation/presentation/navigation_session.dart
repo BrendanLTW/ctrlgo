@@ -4,6 +4,7 @@ import 'package:ctrlgo/app/dependencies.dart';
 import 'package:ctrlgo/core/location/geo_position.dart';
 import 'package:ctrlgo/features/map/presentation/current_position.dart';
 import 'package:ctrlgo/features/navigation/domain/guidance_engine.dart';
+import 'package:ctrlgo/features/navigation/domain/rerouting.dart';
 import 'package:ctrlgo/features/navigation/domain/speed.dart';
 import 'package:ctrlgo/features/routes/domain/route_option.dart';
 import 'package:flutter/foundation.dart';
@@ -13,20 +14,32 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'navigation_session.g.dart';
 
+/// What changed when a new route replaced the old one (`NavReroute`).
+typedef RerouteNotice = ({Duration change, String via, DateTime eta});
+
 /// A drive in progress: the route, where it goes, and the latest guidance.
 @immutable
 class NavSession {
   const new({
     required this.route,
     required this.destination,
+    required this.to,
+    required this.mode,
     this.guidance,
     this.position,
     this.limits,
     this.speeding = false,
+    this.rerouting = false,
+    this.missed,
+    this.notice,
   });
 
   final RouteOption route;
   final String destination;
+
+  /// Where the route ends, kept to ask for a new route from where you are.
+  final Waypoint to;
+  final TravelMode mode;
 
   /// Null until the first fix after Start.
   final GuidanceState? guidance;
@@ -36,6 +49,15 @@ class NavSession {
   final SpeedLimitProfile? limits;
   final bool speeding;
 
+  /// A new route is being fetched.
+  final bool rerouting;
+
+  /// The manoeuvre you missed, for "You missed the turn onto …".
+  final RouteStep? missed;
+
+  /// Shown after a reroute until dismissed or timed out.
+  final RerouteNotice? notice;
+
   /// The limit where you are, if known.
   int? get limitKmh => switch ((limits, guidance)) {
     (final l?, final g?) => l.at(g.alongM),
@@ -43,17 +65,28 @@ class NavSession {
   };
 
   NavSession copyWith({
+    RouteOption? route,
     GuidanceState? guidance,
     GeoPosition? position,
     SpeedLimitProfile? limits,
     bool? speeding,
+    bool? rerouting,
+    RouteStep? missed,
+    RerouteNotice? notice,
+    bool clearNotice = false,
   }) => NavSession(
-    route: route,
+    route: route ?? this.route,
     destination: destination,
+    to: to,
+    mode: mode,
     guidance: guidance ?? this.guidance,
     position: position ?? this.position,
-    limits: limits ?? this.limits,
+    // A new route's limits are fetched afresh.
+    limits: route != null ? limits : (limits ?? this.limits),
     speeding: speeding ?? this.speeding,
+    rerouting: rerouting ?? this.rerouting,
+    missed: missed ?? this.missed,
+    notice: clearNotice ? null : (notice ?? this.notice),
   );
 }
 
@@ -61,21 +94,38 @@ class NavSession {
 /// leaving the Navigate screen for the route overview.
 @Riverpod(keepAlive: true)
 class NavigationSession extends _$NavigationSession {
+  /// How long the "New route" card stays if not dismissed.
+  static const noticeFor = Duration(seconds: 10);
+
   GuidanceEngine? _engine;
   SpeedingMonitor _speeding = SpeedingMonitor();
+  OffRouteDetector _offRoute = OffRouteDetector();
   ProviderSubscription<AsyncValue<GeoPosition>>? _fixes;
+  Timer? _noticeTimer;
 
   @override
   NavSession? build() {
-    ref.onDispose(() => _fixes?.close());
+    ref.onDispose(() {
+      _fixes?.close();
+      _noticeTimer?.cancel();
+    });
     return null;
   }
 
-  void start(RouteOption route, {required String destination}) {
+  void start(
+    RouteOption route, {
+    required String destination,
+    required Waypoint to,
+    required TravelMode mode,
+  }) {
     _fixes?.close();
-    _engine = GuidanceEngine(route);
-    _speeding = SpeedingMonitor();
-    state = NavSession(route: route, destination: destination);
+    _useRoute(route);
+    state = NavSession(
+      route: route,
+      destination: destination,
+      to: to,
+      mode: mode,
+    );
     unawaited(_loadLimits(route));
     _fixes = ref.listen(currentPositionProvider, (_, next) {
       if (next.value case final fix?) _update(fix);
@@ -86,7 +136,19 @@ class NavigationSession extends _$NavigationSession {
     _fixes?.close();
     _fixes = null;
     _engine = null;
+    _noticeTimer?.cancel();
     state = null;
+  }
+
+  void dismissNotice() {
+    _noticeTimer?.cancel();
+    if (state case final s?) state = s.copyWith(clearNotice: true);
+  }
+
+  void _useRoute(RouteOption route) {
+    _engine = GuidanceEngine(route);
+    _speeding = SpeedingMonitor();
+    _offRoute = OffRouteDetector();
   }
 
   /// Once per route (PRD: Roads API); the sign appears when they arrive.
@@ -102,10 +164,8 @@ class NavigationSession extends _$NavigationSession {
     final session = state;
     if (engine == null || session == null) return;
     final now = ref.read(clockProvider).now();
-    final next = session.copyWith(
-      guidance: engine.update(fix, now: now),
-      position: fix,
-    );
+    final guidance = engine.update(fix, now: now);
+    final next = session.copyWith(guidance: guidance, position: fix);
     state = next.copyWith(
       speeding: _speeding.update(
         speedKmh: fix.speedKmh,
@@ -113,5 +173,74 @@ class NavigationSession extends _$NavigationSession {
         now: now,
       ),
     );
+    if (!session.rerouting &&
+        !guidance.arrived &&
+        _offRoute.update(guidance.offRouteM, now)) {
+      unawaited(_reroute(fix, missed: _missed(guidance)));
+    }
+  }
+
+  /// The turn you missed: one you passed within the last 150 m. Driving
+  /// straight past a turn still projects a little way onto the road you
+  /// should have taken, so the turn counts as "passed" by the time the
+  /// reroute fires. Null (just "You left the route") otherwise.
+  static RouteStep? _missed(GuidanceState g) => switch (g.passed) {
+    final p? when p.maneuver != Maneuver.depart && g.passedM <= 150 => p,
+    _ => null,
+  };
+
+  /// Asks for a route from [fix] to the same destination and swaps it in.
+  Future<void> _reroute(GeoPosition fix, {required RouteStep? missed}) async {
+    final before = state!;
+    state = NavSession(
+      route: before.route,
+      destination: before.destination,
+      to: before.to,
+      mode: before.mode,
+      guidance: before.guidance,
+      position: before.position,
+      limits: before.limits,
+      speeding: before.speeding,
+      rerouting: true,
+      missed: missed,
+      notice: before.notice,
+    );
+    try {
+      final routes = await ref
+          .read(routesRepositoryProvider)
+          .routes(
+            from: Waypoint.at(fix.lat, fix.lng),
+            to: before.to,
+            mode: before.mode,
+          );
+      final current = state;
+      // Ended, or a different drive started, while we waited.
+      if (current == null || current.to != before.to) return;
+      final route = routes.firstOrNull;
+      if (route == null) throw StateError('no route back');
+
+      final now = ref.read(clockProvider).now();
+      _useRoute(route);
+      state = current.copyWith(
+        route: route,
+        rerouting: false,
+        notice: (
+          // Against the time left on the old route when you left it.
+          change:
+              route.duration - (before.guidance?.remaining ?? Duration.zero),
+          via: route.via,
+          eta: now.add(route.duration),
+        ),
+      );
+      _noticeTimer?.cancel();
+      _noticeTimer = Timer(noticeFor, dismissNotice);
+      unawaited(_loadLimits(route));
+      _update(fix);
+    } on Object {
+      // Offline or no route: keep guiding on the old one and try again if
+      // you're still off it in another few seconds.
+      _offRoute.rearm(ref.read(clockProvider).now());
+      if (state case final s?) state = s.copyWith(rerouting: false);
+    }
   }
 }

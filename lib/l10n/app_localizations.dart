@@ -849,6 +849,84 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Slow down: {speed} kilometres an hour, limit {limit}'**
   String speedingLabel(int speed, int limit);
+
+  /// No description provided for @rerouting.
+  ///
+  /// In en, this message translates to:
+  /// **'Rerouting…'**
+  String get rerouting;
+
+  /// No description provided for @missedTurnOnto.
+  ///
+  /// In en, this message translates to:
+  /// **'You missed the turn onto {road}'**
+  String missedTurnOnto(String road);
+
+  /// No description provided for @leftRoute.
+  ///
+  /// In en, this message translates to:
+  /// **'You left the route'**
+  String get leftRoute;
+
+  /// No description provided for @newRoute.
+  ///
+  /// In en, this message translates to:
+  /// **'New route · {change}'**
+  String newRoute(String change);
+
+  /// No description provided for @minutesLonger.
+  ///
+  /// In en, this message translates to:
+  /// **'+{minutes} min'**
+  String minutesLonger(int minutes);
+
+  /// No description provided for @minutesShorter.
+  ///
+  /// In en, this message translates to:
+  /// **'−{minutes} min'**
+  String minutesShorter(int minutes);
+
+  /// No description provided for @sameTime.
+  ///
+  /// In en, this message translates to:
+  /// **'same time'**
+  String get sameTime;
+
+  /// No description provided for @newRouteDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'Via {road} · arrive {time}'**
+  String newRouteDetail(String road, String time);
+
+  /// No description provided for @arriveTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Arrive {time}'**
+  String arriveTime(String time);
+
+  /// No description provided for @ok.
+  ///
+  /// In en, this message translates to:
+  /// **'OK'**
+  String get ok;
+
+  /// No description provided for @voiceNewRouteLonger.
+  ///
+  /// In en, this message translates to:
+  /// **'New route. {minutes, plural, =1{1 minute} other{{minutes} minutes}} longer.'**
+  String voiceNewRouteLonger(int minutes);
+
+  /// No description provided for @voiceNewRouteShorter.
+  ///
+  /// In en, this message translates to:
+  /// **'New route. {minutes, plural, =1{1 minute} other{{minutes} minutes}} shorter.'**
+  String voiceNewRouteShorter(int minutes);
+
+  /// No description provided for @voiceNewRouteSame.
+  ///
+  /// In en, this message translates to:
+  /// **'New route. About the same time.'**
+  String get voiceNewRouteSame;
 }
 
 class _AppLocalizationsDelegate

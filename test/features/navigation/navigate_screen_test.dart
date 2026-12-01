@@ -19,6 +19,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 
+import '../../helpers/fake_routes.dart';
 import '../../helpers/fixtures.dart';
 import '../../helpers/pump_app.dart';
 
@@ -59,7 +60,12 @@ Future<void> navigateFixture(
   );
   ProviderScope.containerOf(tester.element(find.byType(CtrlGoApp)))
       .read(navigationSessionProvider.notifier)
-      .start(_route, destination: 'Suria KLCC');
+      .start(
+        _route,
+        destination: 'Suria KLCC',
+        to: const Waypoint.place('suria'),
+        mode: TravelMode.car,
+      );
   unawaited(
     GoRouter.of(tester.element(find.byType(ExploreScreen))).push(navigatePath),
   );
@@ -170,7 +176,12 @@ void main() {
     await pumpApp(tester, clock: clock, positions: _Stream(fixes.stream));
     ProviderScope.containerOf(tester.element(find.byType(CtrlGoApp)))
         .read(navigationSessionProvider.notifier)
-        .start(_route, destination: 'Suria KLCC');
+        .start(
+          _route,
+          destination: 'Suria KLCC',
+          to: const Waypoint.place('suria'),
+          mode: TravelMode.car,
+        );
     unawaited(
       GoRouter.of(tester.element(find.byType(ExploreScreen)))
           .push(navigatePath),
@@ -201,6 +212,61 @@ void main() {
       find.bySemanticsLabel('Slow down: 72 kilometres an hour, limit 60'),
       findsOneWidget,
     );
+  });
+
+  testWidgets('NavReroute: Rerouting…, then the new route card', (
+    tester,
+  ) async {
+    final fixes = StreamController<GeoPosition>.broadcast();
+    addTearDown(fixes.close);
+    final clock = _StepClock();
+    final hold = Completer<void>();
+    final routes = FixtureRoutesRepository()..hold = hold;
+    await pumpApp(
+      tester,
+      clock: clock,
+      routes: routes,
+      positions: _Stream(fixes.stream),
+    );
+    ProviderScope.containerOf(tester.element(find.byType(CtrlGoApp)))
+        .read(navigationSessionProvider.notifier)
+        .start(
+          _route,
+          destination: 'Suria KLCC',
+          to: const Waypoint.place('suria'),
+          mode: TravelMode.car,
+        );
+    unawaited(
+      GoRouter.of(tester.element(find.byType(ExploreScreen)))
+          .push(navigatePath),
+    );
+    await tester.pumpAndSettle();
+
+    // 150 m west of the start, a fix a second, for 6 s.
+    for (var s = 0; s <= 6; s++) {
+      fixes.add(
+        GeoPosition(
+          lat: 3.1105,
+          lng: 101.66465,
+          timestamp: DateTime.utc(2026).add(Duration(seconds: s)),
+        ),
+      );
+      await tester.pump();
+      clock.time = clock.time.add(const Duration(seconds: 1));
+    }
+    await tester.pump(const Duration(milliseconds: 100));
+    expect(find.text('Rerouting…'), findsOneWidget);
+    expect(find.text('You left the route'), findsOneWidget);
+
+    hold.complete();
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 100));
+    expect(find.textContaining('New route'), findsOneWidget);
+    expect(find.text('Rerouting…'), findsNothing);
+
+    await tester.tap(find.text('OK'));
+    await tester.pump();
+    expect(find.textContaining('New route'), findsNothing);
   });
 
   testWidgets('one tap mutes voice guidance', (tester) async {

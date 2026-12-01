@@ -102,15 +102,34 @@ class _NavigateScreenState extends ConsumerState<NavigateScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               verticalDirection: VerticalDirection.up,
               children: [
-                if (g?.then case final then?)
+                if (session.notice case final n?)
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(4, 0, 4, 0),
+                    child: RerouteCard(
+                      change: n.change,
+                      via: n.via,
+                      eta: n.eta,
+                      onOk: ref
+                          .read(navigationSessionProvider.notifier)
+                          .dismissNotice,
+                    ),
+                  ),
+                if (g?.then case final then? when !session.rerouting)
                   Transform.translate(
                     offset: const Offset(16, -18),
                     child: ThenStrip(
                       step: then,
                       destination: session.destination,
                     ),
-                  ),
-                TurnBanner(guidance: g, destination: session.destination),
+                  )
+                else
+                  const SizedBox(height: 12),
+                TurnBanner(
+                  guidance: g,
+                  destination: session.destination,
+                  rerouting: session.rerouting,
+                  missed: session.missed,
+                ),
               ],
             ),
           ),

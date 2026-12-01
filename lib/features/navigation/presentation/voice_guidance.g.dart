@@ -153,7 +153,7 @@ final class VoiceGuidanceProvider
   }
 }
 
-String _$voiceGuidanceHash() => r'f8957cb43b6dba16cbc8df674ba599ddb826f875';
+String _$voiceGuidanceHash() => r'a8fe944d351f5b39e6caf05173123bae6b195f40';
 
 /// Speaks guidance for the active drive. Watch it while navigating; it
 /// listens to the session and says each prompt unless muted. The state is

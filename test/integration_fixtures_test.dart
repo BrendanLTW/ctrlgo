@@ -13,6 +13,7 @@ void main() {
     (autocompleteKlcc, 'places/autocomplete_klcc.json'),
     (carRoutes, 'routes/car_bangsar_south_klcc.json'),
     (walkRoutes, 'routes/walk_bangsar_south_klcc.json'),
+    (speedLimits, 'roads/speed_limits_bangsar_south_klcc.json'),
   ]) {
     test('$path is embedded as is', () {
       expect(jsonDecode(copy), fixtureJson(path));

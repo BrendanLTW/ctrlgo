@@ -99,7 +99,7 @@ test/ · integration_test/ · test_fixtures/ (recorded API responses)
   Done when: golden tests for light and dark; End returns to Explore.
 - [x] **2.3 Voice guidance** (FR-15): TTS at 500 m, 200 m and at the turn; mute toggle that persists.
   Done when: a unit test with a fake TTS asserts the phrases and timing.
-- [ ] **2.4 Lanes and speed** (FR-15): lane hints from route data; limit sign; speeding state when the limit is exceeded by more than 5 km/h for 3 s.
+- [x] **2.4 Speed** (FR-15): limit sign from the Roads API (sampled along the route, fetched once); speeding state when the limit is exceeded by more than 5 km/h for 3 s. Lanes dropped: no source in the Routes API.
   Done when: unit tests cover hysteresis (no flicker around the limit).
 - [ ] **2.5 Rerouting** (FR-16): off-route after 50 m for 5 s → fetch → "New route · +n min" card; the `NavReroute` screen.
   Done when: a replay with a missed turn triggers exactly one reroute.

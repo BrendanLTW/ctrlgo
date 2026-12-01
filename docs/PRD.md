@@ -72,7 +72,7 @@ Each criterion is testable as written and doubles as a test case. Story IDs map 
 - While loading, skeleton cards and a progress bar show; if offline, the error state offers retry.
 
 **US-3 Turn-by-turn navigation.** As a driver, I want clear instructions I can follow without reading much.
-- The turn banner shows distance, manoeuvre arrow, street name, lane guidance, and the following turn.
+- The turn banner shows distance, manoeuvre arrow, street name, and the following turn. (No lane guidance: the Routes API doesn't provide it; decided 2026-11-30.)
 - Voice guidance speaks each manoeuvre; it can be muted from the map with one tap.
 - The speedometer turns red and shows "Slow down" when speed exceeds the limit by more than 5 km/h.
 - If the user leaves the route by more than 50 m for 5 s, a new route is fetched and announced ("New route · +2 min").
@@ -183,7 +183,7 @@ P0 is the minimum shippable app, P1 completes the public launch, P2 holds stretc
 | FR-12 | Motorcycle mode and route preferences (avoid tolls, highways, ferries), toll estimate | US-5 | P1 |
 | FR-13 | Public transport routes, step view, interchanges, live departures | US-6 | P1 |
 | FR-14 | Service disruption banners on transit lines | US-6 | P1 |
-| FR-15 | Voice guidance, lane guidance, speed limit and speeding alert | US-3 | P1 |
+| FR-15 | Voice guidance, speed limit (Roads API) and speeding alert | US-3 | P1 |
 | FR-16 | Automatic rerouting on missed turns | US-3 | P1 |
 | FR-17 | Share trip ETA from navigation; auto-stop on arrival | US-10 | P1 |
 | FR-18 | Road reports: create, show on route, alert, confirm or dismiss, expire | US-7, US-8 | P1 |
@@ -269,6 +269,7 @@ ctrlGo reuses ctrlSpend's feature-first structure and conventions (`CLAUDE.md`).
 | Map display | `google_maps_flutter` with JSON map styles (light and dark) | Mature SDK; styles match the design tokens |
 | Places | Google Places API (New): autocomplete, details, photos, nearby | Ratings, hours and photos without building a places database |
 | Routing | Google Routes API: traffic-aware car, two-wheeler, walk, transit; waypoints; avoid tolls, highways, ferries; toll info | One provider for all modes and preferences |
+| Speed limits | Google Roads API speedLimits, fetched once per route | The Routes API has none |
 | Transit disruptions | Malaysian open data (data.gov.my GTFS feeds) for live positions; alert source to confirm | Fills the gap for line-level disruptions |
 | Fuel prices | data.gov.my weekly fuel price data | Malaysian pump prices are set nationally each week |
 | Backend | Firebase: Auth, Firestore, Cloud Functions, Cloud Messaging, App Check | Real-time listeners, TTL deletion, security rules with an emulator for tests |
@@ -306,7 +307,7 @@ About ten part-time weeks to v1.0 (P0 + P1). Each phase maps to a section of [`d
 |---|---|---|---|
 | 0 | Setup: repo, CI, theme tokens, API keys, Firebase emulator | 1 | CI green; themed empty app on Android |
 | 1 | Map, search, saved places, car and walking routes | 2 | — |
-| 2 | Navigation: turn-by-turn, voice, lanes, speed, rerouting | 2 | **MVP gate:** drive test passes |
+| 2 | Navigation: turn-by-turn, voice, speed, rerouting | 2 | **MVP gate:** drive test passes |
 | 3 | Accounts, friends, live sharing, privacy | 2 | Security rules fully tested |
 | 4 | Transit, motorcycle, preferences, along-route, multi-stop, places | 2 | — |
 | 5 | Road reports, emergency, driving lock, polish | 1 | **v1.0 gate:** all P0 and P1 green; APK published |

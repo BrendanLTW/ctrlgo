@@ -226,24 +226,37 @@ class ThenStrip extends StatelessWidget {
   }
 }
 
-/// DESIGN §3 `SpeedBadge` (canvas `.spd`): your speed in a white disc.
+/// DESIGN §3 `SpeedBadge` (canvas `.spd`): your speed in a white disc,
+/// red with "Slow down" while speeding (US-3). Speeding is announced at
+/// once to screen readers (DESIGN §7: speeding alerts are assertive).
 class SpeedBadge extends StatelessWidget {
-  const new({required this.kmh, super.key});
+  const new({
+    required this.kmh,
+    this.speeding = false,
+    this.limitKmh,
+    super.key,
+  });
 
   final int kmh;
+  final bool speeding;
+  final int? limitKmh;
 
   @override
   Widget build(BuildContext context) {
     final c = context.ctColors;
     final l10n = context.l10n;
+    final fg = speeding ? c.onInk : c.ink;
     return Semantics(
-      label: l10n.speedNow(kmh),
+      liveRegion: speeding,
+      label: speeding && limitKmh != null
+          ? l10n.speedingLabel(kmh, limitKmh!)
+          : l10n.speedNow(kmh),
       excludeSemantics: true,
       child: Container(
         width: CtSize.speedBadge,
         height: CtSize.speedBadge,
         decoration: ShapeDecoration(
-          color: c.surface,
+          color: speeding ? c.negative : c.surface,
           shape: const CircleBorder(),
           shadows: context.shadows.floating,
         ),
@@ -252,11 +265,18 @@ class SpeedBadge extends StatelessWidget {
           children: [
             Text(
               '$kmh',
-              style: CtText.heroValue.copyWith(height: 1, letterSpacing: 0),
+              style: CtText.heroValue.copyWith(
+                height: 1,
+                letterSpacing: 0,
+                color: fg,
+              ),
             ),
             Text(
-              l10n.kmh,
-              style: CtText.small.copyWith(fontSize: 10, color: c.muted),
+              speeding ? l10n.slowDown : l10n.kmh,
+              style: CtText.small.copyWith(
+                fontSize: speeding ? 9 : 10,
+                color: speeding ? fg : c.muted,
+              ),
             ),
           ],
         ),

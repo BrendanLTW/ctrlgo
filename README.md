@@ -22,13 +22,13 @@ Without keys the app still runs; the map just stays blank.
 
 ctrlGo uses one key per platform so each can be locked to that platform. In the [Google Cloud console](https://console.cloud.google.com/), in one project:
 
-1. **Enable APIs:** Maps SDK for Android, Maps SDK for iOS, Places API (New), Routes API.
+1. **Enable APIs:** Maps SDK for Android, Maps SDK for iOS, Places API (New), Routes API, Roads API (speed limits).
 2. **Create two API keys** (APIs & Services › Credentials) and restrict each:
 
    | `env.json` name | Application restriction | API restriction |
    |---|---|---|
-   | `MAPS_API_KEY_ANDROID` | Android apps: package `app.ctrlgo` + the SHA-1 of your debug and release signing certificates | Maps SDK for Android, Places API (New), Routes API |
-   | `MAPS_API_KEY_IOS` | iOS apps: bundle ID `app.ctrlgo` | Maps SDK for iOS, Places API (New), Routes API |
+   | `MAPS_API_KEY_ANDROID` | Android apps: package `app.ctrlgo` + the SHA-1 of your debug and release signing certificates | Maps SDK for Android, Places API (New), Routes API, Roads API |
+   | `MAPS_API_KEY_IOS` | iOS apps: bundle ID `app.ctrlgo` | Maps SDK for iOS, Places API (New), Routes API, Roads API |
 
    Get the debug SHA-1 with `cd android && ./gradlew signingReport`.
    Put the same SHA-1 in `env.json` as `MAPS_ANDROID_CERT_SHA1`: Places and Routes are called over HTTPS, and an Android-restricted key only accepts those calls with the app's package and certificate in the headers.

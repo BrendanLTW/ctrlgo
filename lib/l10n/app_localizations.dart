@@ -837,6 +837,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Voice guidance off, turn on'**
   String get voiceOffUnmute;
+
+  /// No description provided for @slowDown.
+  ///
+  /// In en, this message translates to:
+  /// **'Slow down'**
+  String get slowDown;
+
+  /// No description provided for @speedingLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Slow down: {speed} kilometres an hour, limit {limit}'**
+  String speedingLabel(int speed, int limit);
 }
 
 class _AppLocalizationsDelegate

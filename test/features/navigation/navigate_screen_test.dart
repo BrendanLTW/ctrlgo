@@ -163,6 +163,46 @@ void main() {
     expect(ids, containsAll(['done', 'ahead', 'ahead-casing']));
   });
 
+  testWidgets('limit sign shows; 3 s over turns the badge red', (tester) async {
+    final fixes = StreamController<GeoPosition>.broadcast();
+    addTearDown(fixes.close);
+    final clock = _StepClock();
+    await pumpApp(tester, clock: clock, positions: _Stream(fixes.stream));
+    ProviderScope.containerOf(tester.element(find.byType(CtrlGoApp)))
+        .read(navigationSessionProvider.notifier)
+        .start(_route, destination: 'Suria KLCC');
+    unawaited(
+      GoRouter.of(tester.element(find.byType(ExploreScreen)))
+          .push(navigatePath),
+    );
+    await tester.pumpAndSettle();
+
+    // On Jalan Bangsar (limit 60) at 72 km/h, a fix each second. Each has
+    // its own timestamp, as real fixes do: identical values wouldn't reach
+    // the session (Riverpod skips a value equal to the last).
+    for (var s = 0; s < 4; s++) {
+      fixes.add(
+        GeoPosition(
+          lat: 3.1178228,
+          lng: 101.6679648,
+          timestamp: DateTime.utc(2026).add(Duration(seconds: s)),
+          speedKmh: 72,
+        ),
+      );
+      await tester.pumpAndSettle();
+      if (s < 3) expect(find.text('Slow down'), findsNothing, reason: '$s s');
+      clock.time = clock.time.add(const Duration(seconds: 1));
+    }
+
+    expect(find.byType(LimitSign), findsOneWidget);
+    expect(find.text('60'), findsOneWidget);
+    expect(find.text('Slow down'), findsOneWidget);
+    expect(
+      find.bySemanticsLabel('Slow down: 72 kilometres an hour, limit 60'),
+      findsOneWidget,
+    );
+  });
+
   testWidgets('one tap mutes voice guidance', (tester) async {
     await navigateFixture(tester);
 
@@ -188,4 +228,11 @@ class _Stream implements PositionSource {
 
   @override
   final Stream<GeoPosition> positions;
+}
+
+class _StepClock implements Clock {
+  DateTime time = DateTime(2026, 11, 30, 9, 41);
+
+  @override
+  DateTime now() => time;
 }

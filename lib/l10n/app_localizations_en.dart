@@ -429,4 +429,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get voiceOffUnmute => 'Voice guidance off, turn on';
+
+  @override
+  String get slowDown => 'Slow down';
+
+  @override
+  String speedingLabel(int speed, int limit) {
+    return 'Slow down: $speed kilometres an hour, limit $limit';
+  }
 }

@@ -134,7 +134,7 @@ Each maps to a Flutter widget that reads only from the theme (no hard-coded colo
 | Route option card | `RouteOptionCard` | selected (ink 2 px inset ring), alternative | Time, distance, tag, traffic dot + via |
 | Transit legs | `TransitLegs` | walk, LRT, MRT, KTM, bus | Chevron separators |
 | Transit timeline | `TransitTimeline` | walk (dotted), ride (line tone), interchange, arrive | Live departure row with dot |
-| Turn banner | `TurnBanner` | normal, rerouting (spinner), GPS lost (`#344054` background) | Lanes row; live region |
+| Turn banner | `TurnBanner` | normal, rerouting (spinner), GPS lost (`#344054` background) | Live region (no lanes row: no data source) |
 | Then strip | `ThenStrip` | — | Tucked under the banner |
 | Speed | `SpeedBadge`, `LimitSign` | normal, speeding (negative fill) | Hysteresis 3 s |
 | Nav panel | `NavPanel` | normal, estimated ETA, with share row | End button in negative |

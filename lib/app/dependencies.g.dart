@@ -555,3 +555,51 @@ final class TravelTimeRepositoryProvider
 
 String _$travelTimeRepositoryHash() =>
     r'8d6d11c470a717a81b172e81f1498a9e6e84e400';
+
+@ProviderFor(speedLimitRepository)
+final speedLimitRepositoryProvider = SpeedLimitRepositoryProvider._();
+
+final class SpeedLimitRepositoryProvider
+    extends
+        $FunctionalProvider<
+          SpeedLimitRepository,
+          SpeedLimitRepository,
+          SpeedLimitRepository
+        >
+    with $Provider<SpeedLimitRepository> {
+  SpeedLimitRepositoryProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'speedLimitRepositoryProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$speedLimitRepositoryHash();
+
+  @$internal
+  @override
+  $ProviderElement<SpeedLimitRepository> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
+
+  @override
+  SpeedLimitRepository create(Ref ref) {
+    return speedLimitRepository(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(SpeedLimitRepository value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<SpeedLimitRepository>(value),
+    );
+  }
+}
+
+String _$speedLimitRepositoryHash() =>
+    r'e8a80e5a76c3c8c6bb06343a600be6f96ce9cc4e';

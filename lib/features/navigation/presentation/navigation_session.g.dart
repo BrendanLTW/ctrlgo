@@ -47,7 +47,7 @@ final class NavigationSessionProvider
   }
 }
 
-String _$navigationSessionHash() => r'20f1da2ae4a784cf77f99a23361512bff60c8e55';
+String _$navigationSessionHash() => r'a77f99c5ae651a801255a8bfd670736bc29cdd75';
 
 /// The active navigation, or null. Kept alive so the drive survives
 /// leaving the Navigate screen for the route overview.

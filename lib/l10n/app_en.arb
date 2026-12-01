@@ -285,5 +285,17 @@
     }
   },
   "voiceOnMute": "Voice guidance on, mute",
-  "voiceOffUnmute": "Voice guidance off, turn on"
+  "voiceOffUnmute": "Voice guidance off, turn on",
+  "slowDown": "Slow down",
+  "speedingLabel": "Slow down: {speed} kilometres an hour, limit {limit}",
+  "@speedingLabel": {
+    "placeholders": {
+      "speed": {
+        "type": "int"
+      },
+      "limit": {
+        "type": "int"
+      }
+    }
+  }
 }

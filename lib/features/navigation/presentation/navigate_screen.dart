@@ -142,6 +142,12 @@ class _NavigateScreenState extends ConsumerState<NavigateScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
+                // Limit sign above the speed badge, as on the canvas.
+                if (session.limitKmh case final limit?)
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(24, 0, 0, 12),
+                    child: LimitSign(limit: limit),
+                  ),
                 if (speed != null)
                   Padding(
                     padding: const EdgeInsets.fromLTRB(
@@ -150,7 +156,11 @@ class _NavigateScreenState extends ConsumerState<NavigateScreen> {
                       0,
                       CtSpacing.cardGap,
                     ),
-                    child: SpeedBadge(kmh: speed.round()),
+                    child: SpeedBadge(
+                      kmh: speed.round(),
+                      speeding: session.speeding,
+                      limitKmh: session.limitKmh,
+                    ),
                   ),
                 NavPanel(guidance: g, route: session.route, onEnd: _end),
               ],

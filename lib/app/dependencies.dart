@@ -6,6 +6,8 @@ import 'package:ctrlgo/core/location/location_access.dart';
 import 'package:ctrlgo/core/location/position_source.dart';
 import 'package:ctrlgo/core/network/connectivity.dart';
 import 'package:ctrlgo/core/time/clock.dart';
+import 'package:ctrlgo/features/navigation/data/google_roads_speed_limits.dart';
+import 'package:ctrlgo/features/navigation/domain/speed.dart';
 import 'package:ctrlgo/features/routes/data/google_routes_repository.dart';
 import 'package:ctrlgo/features/routes/domain/cached_routes_repository.dart';
 import 'package:ctrlgo/features/routes/domain/route_option.dart';
@@ -92,3 +94,10 @@ RoutesRepository routesRepository(Ref ref) => CachedRoutesRepository(
 @Riverpod(keepAlive: true)
 TravelTimeRepository travelTimeRepository(Ref ref) =>
     RoutesTravelTime(ref.watch(routesRepositoryProvider));
+
+@Riverpod(keepAlive: true)
+SpeedLimitRepository speedLimitRepository(Ref ref) => GoogleRoadsSpeedLimits(
+  ref.watch(dioProvider),
+  apiKey: Env.mapsApiKey,
+  appHeaders: Env.mapsAppHeaders,
+);

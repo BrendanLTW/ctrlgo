@@ -1,0 +1,449 @@
+{
+  "speedLimits": [
+    {
+      "placeId": "fixture-kerinchi",
+      "speedLimit": 50,
+      "units": "KPH"
+    },
+    {
+      "placeId": "fixture-bangsar",
+      "speedLimit": 60,
+      "units": "KPH"
+    },
+    {
+      "placeId": "fixture-travers",
+      "speedLimit": 60,
+      "units": "KPH"
+    },
+    {
+      "placeId": "fixture-sambanthan",
+      "speedLimit": 50,
+      "units": "KPH"
+    },
+    {
+      "placeId": "fixture-syedputra",
+      "speedLimit": 70,
+      "units": "KPH"
+    },
+    {
+      "placeId": "fixture-sultanismail",
+      "speedLimit": 50,
+      "units": "KPH"
+    },
+    {
+      "placeId": "fixture-ampang",
+      "speedLimit": 50,
+      "units": "KPH"
+    }
+  ],
+  "snappedPoints": [
+    {
+      "location": {
+        "latitude": 0,
+        "longitude": 0
+      },
+      "originalIndex": 0,
+      "placeId": "fixture-kerinchi"
+    },
+    {
+      "location": {
+        "latitude": 0,
+        "longitude": 0
+      },
+      "originalIndex": 1,
+      "placeId": "fixture-kerinchi"
+    },
+    {
+      "location": {
+        "latitude": 0,
+        "longitude": 0
+      },
+      "originalIndex": 2,
+      "placeId": "fixture-kerinchi"
+    },
+    {
+      "location": {
+        "latitude": 0,
+        "longitude": 0
+      },
+      "originalIndex": 4,
+      "placeId": "fixture-kerinchi"
+    },
+    {
+      "location": {
+        "latitude": 0,
+        "longitude": 0
+      },
+      "originalIndex": 5,
+      "placeId": "fixture-kerinchi"
+    },
+    {
+      "location": {
+        "latitude": 0,
+        "longitude": 0
+      },
+      "originalIndex": 6,
+      "placeId": "fixture-bangsar"
+    },
+    {
+      "location": {
+        "latitude": 0,
+        "longitude": 0
+      },
+      "originalIndex": 7,
+      "placeId": "fixture-bangsar"
+    },
+    {
+      "location": {
+        "latitude": 0,
+        "longitude": 0
+      },
+      "originalIndex": 8,
+      "placeId": "fixture-bangsar"
+    },
+    {
+      "location": {
+        "latitude": 0,
+        "longitude": 0
+      },
+      "originalIndex": 9,
+      "placeId": "fixture-bangsar"
+    },
+    {
+      "location": {
+        "latitude": 0,
+        "longitude": 0
+      },
+      "originalIndex": 10,
+      "placeId": "fixture-bangsar"
+    },
+    {
+      "location": {
+        "latitude": 0,
+        "longitude": 0
+      },
+      "originalIndex": 11,
+      "placeId": "fixture-bangsar"
+    },
+    {
+      "location": {
+        "latitude": 0,
+        "longitude": 0
+      },
+      "originalIndex": 12,
+      "placeId": "fixture-bangsar"
+    },
+    {
+      "location": {
+        "latitude": 0,
+        "longitude": 0
+      },
+      "originalIndex": 13,
+      "placeId": "fixture-bangsar"
+    },
+    {
+      "location": {
+        "latitude": 0,
+        "longitude": 0
+      },
+      "originalIndex": 14,
+      "placeId": "fixture-bangsar"
+    },
+    {
+      "location": {
+        "latitude": 0,
+        "longitude": 0
+      },
+      "originalIndex": 15,
+      "placeId": "fixture-bangsar"
+    },
+    {
+      "location": {
+        "latitude": 0,
+        "longitude": 0
+      },
+      "originalIndex": 16,
+      "placeId": "fixture-bangsar"
+    },
+    {
+      "location": {
+        "latitude": 0,
+        "longitude": 0
+      },
+      "originalIndex": 17,
+      "placeId": "fixture-bangsar"
+    },
+    {
+      "location": {
+        "latitude": 0,
+        "longitude": 0
+      },
+      "originalIndex": 18,
+      "placeId": "fixture-travers"
+    },
+    {
+      "location": {
+        "latitude": 0,
+        "longitude": 0
+      },
+      "originalIndex": 19,
+      "placeId": "fixture-travers"
+    },
+    {
+      "location": {
+        "latitude": 0,
+        "longitude": 0
+      },
+      "originalIndex": 20,
+      "placeId": "fixture-travers"
+    },
+    {
+      "location": {
+        "latitude": 0,
+        "longitude": 0
+      },
+      "originalIndex": 21,
+      "placeId": "fixture-travers"
+    },
+    {
+      "location": {
+        "latitude": 0,
+        "longitude": 0
+      },
+      "originalIndex": 22,
+      "placeId": "fixture-travers"
+    },
+    {
+      "location": {
+        "latitude": 0,
+        "longitude": 0
+      },
+      "originalIndex": 23,
+      "placeId": "fixture-travers"
+    },
+    {
+      "location": {
+        "latitude": 0,
+        "longitude": 0
+      },
+      "originalIndex": 24,
+      "placeId": "fixture-travers"
+    },
+    {
+      "location": {
+        "latitude": 0,
+        "longitude": 0
+      },
+      "originalIndex": 25,
+      "placeId": "fixture-sambanthan"
+    },
+    {
+      "location": {
+        "latitude": 0,
+        "longitude": 0
+      },
+      "originalIndex": 26,
+      "placeId": "fixture-sambanthan"
+    },
+    {
+      "location": {
+        "latitude": 0,
+        "longitude": 0
+      },
+      "originalIndex": 27,
+      "placeId": "fixture-sambanthan"
+    },
+    {
+      "location": {
+        "latitude": 0,
+        "longitude": 0
+      },
+      "originalIndex": 28,
+      "placeId": "fixture-sambanthan"
+    },
+    {
+      "location": {
+        "latitude": 0,
+        "longitude": 0
+      },
+      "originalIndex": 29,
+      "placeId": "fixture-sambanthan"
+    },
+    {
+      "location": {
+        "latitude": 0,
+        "longitude": 0
+      },
+      "originalIndex": 30,
+      "placeId": "fixture-sambanthan"
+    },
+    {
+      "location": {
+        "latitude": 0,
+        "longitude": 0
+      },
+      "originalIndex": 31,
+      "placeId": "fixture-sambanthan"
+    },
+    {
+      "location": {
+        "latitude": 0,
+        "longitude": 0
+      },
+      "originalIndex": 32,
+      "placeId": "fixture-sambanthan"
+    },
+    {
+      "location": {
+        "latitude": 0,
+        "longitude": 0
+      },
+      "originalIndex": 33,
+      "placeId": "fixture-sambanthan"
+    },
+    {
+      "location": {
+        "latitude": 0,
+        "longitude": 0
+      },
+      "originalIndex": 34,
+      "placeId": "fixture-sambanthan"
+    },
+    {
+      "location": {
+        "latitude": 0,
+        "longitude": 0
+      },
+      "originalIndex": 35,
+      "placeId": "fixture-sambanthan"
+    },
+    {
+      "location": {
+        "latitude": 0,
+        "longitude": 0
+      },
+      "originalIndex": 36,
+      "placeId": "fixture-syedputra"
+    },
+    {
+      "location": {
+        "latitude": 0,
+        "longitude": 0
+      },
+      "originalIndex": 37,
+      "placeId": "fixture-syedputra"
+    },
+    {
+      "location": {
+        "latitude": 0,
+        "longitude": 0
+      },
+      "originalIndex": 38,
+      "placeId": "fixture-syedputra"
+    },
+    {
+      "location": {
+        "latitude": 0,
+        "longitude": 0
+      },
+      "originalIndex": 39,
+      "placeId": "fixture-syedputra"
+    },
+    {
+      "location": {
+        "latitude": 0,
+        "longitude": 0
+      },
+      "originalIndex": 40,
+      "placeId": "fixture-syedputra"
+    },
+    {
+      "location": {
+        "latitude": 0,
+        "longitude": 0
+      },
+      "originalIndex": 41,
+      "placeId": "fixture-syedputra"
+    },
+    {
+      "location": {
+        "latitude": 0,
+        "longitude": 0
+      },
+      "originalIndex": 42,
+      "placeId": "fixture-syedputra"
+    },
+    {
+      "location": {
+        "latitude": 0,
+        "longitude": 0
+      },
+      "originalIndex": 43,
+      "placeId": "fixture-syedputra"
+    },
+    {
+      "location": {
+        "latitude": 0,
+        "longitude": 0
+      },
+      "originalIndex": 44,
+      "placeId": "fixture-syedputra"
+    },
+    {
+      "location": {
+        "latitude": 0,
+        "longitude": 0
+      },
+      "originalIndex": 45,
+      "placeId": "fixture-sultanismail"
+    },
+    {
+      "location": {
+        "latitude": 0,
+        "longitude": 0
+      },
+      "originalIndex": 46,
+      "placeId": "fixture-sultanismail"
+    },
+    {
+      "location": {
+        "latitude": 0,
+        "longitude": 0
+      },
+      "originalIndex": 47,
+      "placeId": "fixture-sultanismail"
+    },
+    {
+      "location": {
+        "latitude": 0,
+        "longitude": 0
+      },
+      "originalIndex": 48,
+      "placeId": "fixture-sultanismail"
+    },
+    {
+      "location": {
+        "latitude": 0,
+        "longitude": 0
+      },
+      "originalIndex": 49,
+      "placeId": "fixture-ampang"
+    },
+    {
+      "location": {
+        "latitude": 0,
+        "longitude": 0
+      },
+      "originalIndex": 50,
+      "placeId": "fixture-ampang"
+    },
+    {
+      "location": {
+        "latitude": 0,
+        "longitude": 0
+      },
+      "originalIndex": 51,
+      "placeId": "fixture-ampang"
+    }
+  ]
+}

@@ -1,5 +1,7 @@
 import 'dart:async';
 
+import 'package:ctrlgo/features/navigation/data/google_roads_speed_limits.dart';
+import 'package:ctrlgo/features/navigation/domain/speed.dart';
 import 'package:ctrlgo/features/routes/data/google_routes_repository.dart';
 import 'package:ctrlgo/features/routes/domain/route_option.dart';
 import 'package:ctrlgo/features/routes/presentation/route_markers.dart';
@@ -53,4 +55,15 @@ class FakeRouteMarkerPainter extends RouteMarkerPainter {
   @override
   Future<BitmapDescriptor> pin({required Brightness brightness}) async =>
       BitmapDescriptor.defaultMarker;
+}
+
+/// Limits from the recorded Roads fixture, sampled the way the real
+/// repository samples.
+class FixtureSpeedLimits implements SpeedLimitRepository {
+  @override
+  Future<SpeedLimitProfile> limitsAlong(RouteOption route) async =>
+      parseSpeedLimits(
+        fixtureJson('roads/speed_limits_bangsar_south_klcc.json'),
+        sampleAlong(route, spacingM: 150),
+      );
 }

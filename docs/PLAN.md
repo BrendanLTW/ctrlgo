@@ -134,8 +134,9 @@ test/ · integration_test/ · test_fixtures/ (recorded API responses)
 - [x] **3.8 Privacy screen** (FR-10, `Privacy`): per-person switches, Stop all, permission radio with explanation, history off, delete recents.
   Done when: Stop all removes every active share in the emulator.
   Note: reached from Profile. One share per person means Stop all deletes your share and position in one write (emulator test: both go and every audience member loses access), with the same Undo as everywhere. Switching someone off edits the audience; the last one off stops the share; switching someone on while not sharing opens the ShareSheet so a duration is always chosen. The app can't set the OS permission, so picking another level asks (first time) or opens Settings. History is a disabled "off" switch: ctrlGo stores none.
-- [ ] **3.9 Share ETA from navigation** (FR-17): auto-stop on arrival; the arrival screen says so.
+- [x] **3.9 Share ETA from navigation** (FR-17): auto-stop on arrival; the arrival screen says so.
   Done when: the drive replay ends the share at arrival.
+  Note: Routes' Share ETA opens the ShareSheet for the trip ("Until you arrive", ETA only by default). The share carries the destination and ETA, which is pushed while navigating when it moves by a minute or more; friends see "ETA Suria KLCC 9:52". It stops on arrival without an Undo, and Arrived says so. The server still ends it an hour after the ETA (within 24 h) in case the phone never sees the arrival.
 - [ ] **Gate — Security:** every collection has rules tests for owner, audience, stranger and blocked user. No rule uses `allow read, write: if true`.
 
 ## Phase 4 — Transit, modes, places (weeks 8–9)

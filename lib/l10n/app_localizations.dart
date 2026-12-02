@@ -1995,6 +1995,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Recent searches deleted'**
   String get recentsDeleted;
+
+  /// No description provided for @shareMyEtaTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Share my ETA'**
+  String get shareMyEtaTitle;
+
+  /// No description provided for @untilYouArrive.
+  ///
+  /// In en, this message translates to:
+  /// **'Until you arrive'**
+  String get untilYouArrive;
+
+  /// No description provided for @untilYouArriveAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Stops by itself when you arrive at {place}.'**
+  String untilYouArriveAt(String place);
+
+  /// No description provided for @sharingVisibleUntilArrive.
+  ///
+  /// In en, this message translates to:
+  /// **'{what} is visible to {who} until you arrive.'**
+  String sharingVisibleUntilArrive(String what, String who);
+
+  /// No description provided for @etaToPlace.
+  ///
+  /// In en, this message translates to:
+  /// **'ETA {place} {time}'**
+  String etaToPlace(String place, String time);
+
+  /// No description provided for @etaSharingEnded.
+  ///
+  /// In en, this message translates to:
+  /// **'ETA sharing with {who} ended when you arrived. Your live location is no longer shared.'**
+  String etaSharingEnded(String who);
 }
 
 class _AppLocalizationsDelegate

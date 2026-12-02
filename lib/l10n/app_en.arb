@@ -841,5 +841,45 @@
   "deleteRecentsTitle": "Delete recent searches?",
   "deleteRecentsBody": "Your search history on this phone will be cleared. Saved places stay.",
   "delete": "Delete",
-  "recentsDeleted": "Recent searches deleted"
+  "recentsDeleted": "Recent searches deleted",
+  "shareMyEtaTitle": "Share my ETA",
+  "untilYouArrive": "Until you arrive",
+  "untilYouArriveAt": "Stops by itself when you arrive at {place}.",
+  "@untilYouArriveAt": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "sharingVisibleUntilArrive": "{what} is visible to {who} until you arrive.",
+  "@sharingVisibleUntilArrive": {
+    "placeholders": {
+      "what": {
+        "type": "String"
+      },
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "etaToPlace": "ETA {place} {time}",
+  "@etaToPlace": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "etaSharingEnded": "ETA sharing with {who} ended when you arrived. Your live location is no longer shared.",
+  "@etaSharingEnded": {
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
+  }
 }

@@ -11,6 +11,8 @@ import 'package:ctrlgo/core/theme/ct_text.dart';
 import 'package:ctrlgo/core/theme/ct_tones.dart';
 import 'package:ctrlgo/core/widgets/ct_button.dart';
 import 'package:ctrlgo/core/widgets/ct_icon.dart';
+import 'package:ctrlgo/features/friends/domain/friends.dart';
+import 'package:ctrlgo/features/friends/presentation/friends_providers.dart';
 import 'package:ctrlgo/features/map/presentation/ct_map.dart';
 import 'package:ctrlgo/features/navigation/presentation/navigation_session.dart';
 import 'package:ctrlgo/features/places/domain/parking.dart';
@@ -18,6 +20,8 @@ import 'package:ctrlgo/features/routes/domain/route_option.dart';
 import 'package:ctrlgo/features/routes/presentation/route_destination.dart';
 import 'package:ctrlgo/features/saved/domain/saved_place.dart';
 import 'package:ctrlgo/features/saved/presentation/place_edit_screen.dart';
+import 'package:ctrlgo/features/sharing/domain/share.dart';
+import 'package:ctrlgo/features/sharing/presentation/sharing_feedback.dart';
 import 'package:ctrlgo/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -36,7 +40,7 @@ Future<ParkingSpot?> parkingNear(Ref ref, LatLngPoint at) =>
     ref.read(nearbyParkingRepositoryProvider).nearest(at.lat, at.lng);
 
 /// `Arrived` artboard: the trip in three numbers, parking nearby, save the
-/// place or finish. Sharing's "ETA sharing ended" note comes with 3.9.
+/// place or finish, and whether a trip share ended on arrival (FR-17).
 class ArrivedScreen extends ConsumerWidget {
   const new({super.key});
 
@@ -59,6 +63,7 @@ class ArrivedScreen extends ConsumerWidget {
     final (km, unit) = distanceParts(session.drivenM);
 
     void done() {
+      ref.read(tripShareProvider.notifier).clear();
       ref.read(navigationSessionProvider.notifier).end();
       context.go(AppTab.explore.path);
     }
@@ -162,6 +167,8 @@ class ArrivedScreen extends ConsumerWidget {
                       ],
                     ),
                   ),
+                  if (ref.watch(tripShareProvider) case final ended?)
+                    _SharingEnded(ended),
                   if (parking != null)
                     _ParkingRow(
                       parking,
@@ -339,6 +346,56 @@ class _ParkingRow extends StatelessWidget {
             ),
           ],
         ),
+      ),
+    );
+  }
+}
+
+/// Canvas `.info`: the trip's ETA share ended when you arrived.
+class _SharingEnded extends ConsumerWidget {
+  const new(this.share);
+
+  final Share share;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final c = context.ctColors;
+    final names = {
+      for (final f in ref.watch(friendsProvider).value ?? const <Friend>[])
+        f.profile.uid: f.profile.displayName,
+    };
+    final who = [for (final id in share.audienceIds) ?names[id]].join(', ');
+    return Container(
+      margin: const EdgeInsets.fromLTRB(
+        CtSpacing.screenX,
+        14,
+        CtSpacing.screenX,
+        0,
+      ),
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+      decoration: BoxDecoration(
+        color: c.fill,
+        borderRadius: BorderRadius.circular(CtRadius.r18),
+      ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        spacing: 10,
+        children: [
+          CtIconView(CtIcon.shield, size: 20, color: c.ink2),
+          Expanded(
+            child: Semantics(
+              liveRegion: true,
+              child: Text(
+                context.l10n.etaSharingEnded(who),
+                style: CtText.meta.copyWith(
+                  color: c.ink2,
+                  fontWeight: FontWeight.w500,
+                  height: 1.45,
+                ),
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }

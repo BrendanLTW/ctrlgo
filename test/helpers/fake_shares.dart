@@ -33,6 +33,15 @@ class FakeShares implements ShareRepository {
     _changes.add(null);
   }
 
+  final etaUpdates = <DateTime>[];
+
+  @override
+  Future<void> updateEta(String uid, DateTime eta) async {
+    etaUpdates.add(eta);
+    byOwner[uid] = byOwner[uid]!.copyWith(eta: eta);
+    _changes.add(null);
+  }
+
   @override
   Future<void> setAudience(String uid, List<String> audienceIds) async {
     byOwner[uid] = byOwner[uid]!.copyWith(audienceIds: audienceIds);

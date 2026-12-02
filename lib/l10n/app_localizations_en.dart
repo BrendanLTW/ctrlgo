@@ -1163,4 +1163,30 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get recentsDeleted => 'Recent searches deleted';
+
+  @override
+  String get shareMyEtaTitle => 'Share my ETA';
+
+  @override
+  String get untilYouArrive => 'Until you arrive';
+
+  @override
+  String untilYouArriveAt(String place) {
+    return 'Stops by itself when you arrive at $place.';
+  }
+
+  @override
+  String sharingVisibleUntilArrive(String what, String who) {
+    return '$what is visible to $who until you arrive.';
+  }
+
+  @override
+  String etaToPlace(String place, String time) {
+    return 'ETA $place $time';
+  }
+
+  @override
+  String etaSharingEnded(String who) {
+    return 'ETA sharing with $who ended when you arrived. Your live location is no longer shared.';
+  }
 }

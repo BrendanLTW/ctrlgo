@@ -28,6 +28,7 @@ import 'package:ctrlgo/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:intl/intl.dart';
 import 'package:share_plus/share_plus.dart' show ShareParams, SharePlus;
 
 /// Friends tab (`Friends` artboard, or `FriendsEmpty` with nobody yet).
@@ -451,7 +452,13 @@ class _SharingRow extends ConsumerWidget {
     final age = position == null ? null : now.difference(position.updatedAt);
 
     final status = !live
-        ? l10n.sharingEtaOnly
+        ? switch ((share.destination, share.eta)) {
+            (final place?, final eta?) => l10n.etaToPlace(
+              place,
+              DateFormat.jm(l10n.localeName).format(eta.toLocal()),
+            ),
+            _ => l10n.sharingEtaOnly,
+          }
         : age == null
         ? l10n.waitingForLocation
         : age.inMinutes < 1

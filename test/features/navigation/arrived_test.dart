@@ -9,6 +9,8 @@ import 'package:ctrlgo/core/location/geo_position.dart';
 import 'package:ctrlgo/core/location/location_access.dart';
 import 'package:ctrlgo/core/location/position_source.dart';
 import 'package:ctrlgo/core/time/clock.dart';
+import 'package:ctrlgo/features/auth/domain/account.dart';
+import 'package:ctrlgo/features/friends/domain/friends.dart';
 import 'package:ctrlgo/features/map/presentation/explore_screen.dart';
 import 'package:ctrlgo/features/navigation/domain/speed.dart';
 import 'package:ctrlgo/features/navigation/presentation/arrived_screen.dart';
@@ -19,6 +21,7 @@ import 'package:ctrlgo/features/places/domain/parking.dart';
 import 'package:ctrlgo/features/routes/data/google_routes_repository.dart';
 import 'package:ctrlgo/features/routes/domain/route_option.dart';
 import 'package:ctrlgo/features/saved/presentation/place_edit_screen.dart';
+import 'package:ctrlgo/features/sharing/domain/share.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -26,7 +29,10 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../helpers/fake_accounts.dart';
+import '../../helpers/fake_friends.dart';
 import '../../helpers/fake_location_permission_repository.dart';
+import '../../helpers/fake_shares.dart';
 import '../../helpers/fixtures.dart';
 import '../../helpers/pump_app.dart';
 
@@ -183,10 +189,44 @@ void main() {
   });
 
   group('Arrived screen', () {
-    Future<void> arrive(WidgetTester tester) async {
+    Future<void> arrive(
+      WidgetTester tester, {
+      FakeShares? shares,
+      bool signedIn = false,
+    }) async {
       final fixes = StreamController<GeoPosition>.broadcast();
       addTearDown(fixes.close);
-      await pumpApp(tester, positions: _Stream(fixes.stream));
+      await pumpApp(
+        tester,
+        positions: _Stream(fixes.stream),
+        shares: shares,
+        auth: signedIn
+            ? FakeAuth(signedIn: const Account(uid: 'aisyah'))
+            : null,
+        profiles: signedIn
+            ? FakeProfiles([
+                const Profile(
+                  uid: 'aisyah',
+                  displayName: 'Aisyah Rahman',
+                  username: 'aisyah.r',
+                ),
+              ])
+            : null,
+        friends: signedIn
+            ? (FakeFriends([
+                const Profile(
+                  uid: 'aisyah',
+                  displayName: 'Aisyah Rahman',
+                  username: 'aisyah.r',
+                ),
+                const Profile(
+                  uid: 'weijie',
+                  displayName: 'Wei Jie Tan',
+                  username: 'weijie.t',
+                ),
+              ])..friendships.add(pairId('aisyah', 'weijie')))
+            : null,
+      );
       ProviderScope.containerOf(tester.element(find.byType(CtrlGoApp)))
           .read(navigationSessionProvider.notifier)
           .start(
@@ -254,6 +294,53 @@ void main() {
             .read(navigationSessionProvider),
         isNull,
       );
+    });
+
+    testWidgets('a trip share ends on arrival, and Arrived says so', (
+      tester,
+    ) async {
+      final now = DateTime.now();
+      final shares = FakeShares([
+        Share(
+          ownerId: 'aisyah',
+          audienceIds: const ['weijie'],
+          mode: ShareMode.eta,
+          startsAt: now,
+          expiresAt: now.add(const Duration(hours: 2)),
+          destination: 'Suria KLCC',
+          eta: now.add(const Duration(minutes: 18)),
+          endsOnArrival: true,
+        ),
+      ]);
+      await arrive(tester, shares: shares, signedIn: true);
+
+      expect(find.byType(ArrivedScreen), findsOneWidget);
+      expect(shares.byOwner, isEmpty);
+      expect(
+        find.text(
+          'ETA sharing with Wei Jie Tan ended when you arrived. '
+          'Your live location is no longer shared.',
+        ),
+        findsOneWidget,
+      );
+      // No "Sharing stopped" Undo: arriving isn't a mistake to undo.
+      expect(find.text('Location sharing stopped'), findsNothing);
+    });
+
+    testWidgets('an ordinary share keeps going after arrival', (tester) async {
+      final now = DateTime.now();
+      final shares = FakeShares([
+        Share(
+          ownerId: 'aisyah',
+          audienceIds: const ['weijie'],
+          mode: ShareMode.live,
+          startsAt: now,
+          expiresAt: now.add(const Duration(hours: 2)),
+        ),
+      ]);
+      await arrive(tester, shares: shares, signedIn: true);
+      expect(shares.byOwner, isNotEmpty);
+      expect(find.textContaining('ended when you arrived'), findsNothing);
     });
 
     testWidgets('renders in dark mode', (tester) async {

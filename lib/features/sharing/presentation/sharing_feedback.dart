@@ -11,6 +11,7 @@ import 'package:ctrlgo/core/widgets/ct_icon.dart';
 import 'package:ctrlgo/core/widgets/ct_toast.dart';
 import 'package:ctrlgo/features/friends/domain/friends.dart';
 import 'package:ctrlgo/features/friends/presentation/friends_providers.dart';
+import 'package:ctrlgo/features/navigation/presentation/navigation_session.dart';
 import 'package:ctrlgo/features/sharing/domain/share.dart';
 import 'package:ctrlgo/features/sharing/presentation/share_sheet.dart';
 import 'package:ctrlgo/features/sharing/presentation/sharing_providers.dart';
@@ -53,6 +54,50 @@ class ShareStop extends _$ShareStop {
         .read(shareRepositoryProvider)
         .start(stopped.copyWith(startsAt: now));
   }
+}
+
+/// A trip share (FR-17) follows the drive: its ETA is kept current, and
+/// it stops itself on arrival. The state is the share that ended that way,
+/// for the Arrived screen to say so. Kept alive by a listen in the app.
+@Riverpod(keepAlive: true)
+class TripShare extends _$TripShare {
+  Share? _share;
+  DateTime? _sentEta;
+
+  @override
+  Share? build() {
+    // Listening (not reading) keeps the share's providers running here.
+    ref
+      ..listen(activeShareProvider, (_, s) => _share = s, fireImmediately: true)
+      ..listen(navigationSessionProvider, (before, session) {
+        unawaited(_follow(before, session));
+      });
+    return null;
+  }
+
+  Future<void> _follow(NavSession? before, NavSession? session) async {
+    final share = _share;
+    if (share == null || !share.endsOnArrival || session == null) return;
+    final repo = ref.read(shareRepositoryProvider);
+    if (session.arrivedAt != null && before?.arrivedAt == null) {
+      _share = null;
+      await repo.stop(share.ownerId);
+      state = share;
+      return;
+    }
+    // A minute's change is worth telling; every fix's jitter isn't.
+    final eta = session.guidance?.eta;
+    final sent = _sentEta ?? share.eta;
+    if (eta == null) return;
+    if (sent == null ||
+        eta.difference(sent).abs() >= const Duration(minutes: 1)) {
+      _sentEta = eta;
+      await repo.updateEta(share.ownerId, eta);
+    }
+  }
+
+  /// The Arrived screen has been seen.
+  void clear() => state = null;
 }
 
 /// The "Sharing stopped" toast, over whichever screen you stopped from.

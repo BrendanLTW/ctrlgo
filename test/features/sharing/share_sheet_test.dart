@@ -1,11 +1,21 @@
+import 'dart:async';
+
+import 'package:ctrlgo/app/router.dart';
+import 'package:ctrlgo/core/location/geo_position.dart';
+import 'package:ctrlgo/core/location/position_source.dart';
+import 'package:ctrlgo/core/location/simulated_position_source.dart';
 import 'package:ctrlgo/core/time/clock.dart';
 import 'package:ctrlgo/core/widgets/ct_fab.dart';
 import 'package:ctrlgo/core/widgets/ct_nav_bar.dart';
 import 'package:ctrlgo/features/auth/domain/account.dart';
 import 'package:ctrlgo/features/friends/domain/friends.dart';
+import 'package:ctrlgo/features/routes/domain/route_option.dart';
+import 'package:ctrlgo/features/routes/presentation/route_destination.dart';
+import 'package:ctrlgo/features/routes/presentation/routes_screen.dart';
 import 'package:ctrlgo/features/sharing/domain/share.dart';
 import 'package:ctrlgo/features/sharing/presentation/share_sheet.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../helpers/fake_accounts.dart';
@@ -43,6 +53,7 @@ class _At implements Clock {
 /// Aisyah at 9:41 AM with two friends, Share sheet open from the Friends FAB.
 Future<FakeShares> _open(
   WidgetTester tester, {
+  PositionSource? positions,
   FakeShares? shares,
   Clock? clock,
   Brightness brightness = Brightness.light,
@@ -63,6 +74,7 @@ Future<FakeShares> _open(
     profiles: FakeProfiles([_aisyah]),
     friends: friends,
     shares: fake,
+    positions: positions,
   );
   await tester.tap(
     find.descendant(
@@ -198,5 +210,55 @@ void main() {
     await _open(tester, withFriends: false);
     expect(find.textContaining('Add a friend first'), findsOneWidget);
     expect(find.text('Pick at least one person'), findsOneWidget);
+  });
+
+  testWidgets('Routes: Share ETA shares until you arrive', (tester) async {
+    // Routes needs a start: Bangsar South.
+    final shares = await _open(
+      tester,
+      positions: SimulatedPositionSource.of([
+        GeoPosition(lat: 3.1105, lng: 101.666, timestamp: DateTime.utc(2026)),
+      ], clock: const SystemClock()),
+    );
+    // Close the Friends sheet and go to routes for Suria KLCC.
+    await tester.tapAt(const Offset(20, 20));
+    await tester.pumpAndSettle();
+    unawaited(
+      ProviderScope.containerOf(tester.element(find.byType(CtNavBar)))
+          .read(appRouterProvider)
+          .push(
+            const RouteDestination(
+              'Suria KLCC',
+              Waypoint.place('fixture-suria-klcc'),
+            ).location,
+          ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.byType(RoutesScreen), findsOneWidget);
+
+    await tester.tap(find.bySemanticsLabel('Share ETA with friends'));
+    await tester.pumpAndSettle();
+    expect(find.text('Share my ETA'), findsOneWidget);
+    expect(find.text('Until you arrive'), findsOneWidget);
+    expect(
+      find.text('Stops by itself when you arrive at Suria KLCC.'),
+      findsOneWidget,
+    );
+    await tester.tap(_inSheet('Wei Jie Tan'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Share with 1 person'));
+    await tester.pumpAndSettle();
+
+    final share = shares.byOwner['aisyah']!;
+    expect(share.mode, ShareMode.eta);
+    expect(share.endsOnArrival, isTrue);
+    expect(share.destination, 'Suria KLCC');
+    // The recommended route's time from the 9:41 clock.
+    expect(share.eta!.isAfter(DateTime(2026, 12, 1, 9, 41)), isTrue);
+    expect(share.expiresAt, share.eta!.add(const Duration(hours: 1)));
+    expect(
+      find.text('Your ETA is visible to Wei Jie Tan until you arrive.'),
+      findsOneWidget,
+    );
   });
 }

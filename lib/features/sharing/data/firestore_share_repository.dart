@@ -25,7 +25,17 @@ class FirestoreShareRepository implements ShareRepository {
     'startsAt': FieldValue.serverTimestamp(),
     'expiresAt': Timestamp.fromDate(share.expiresAt),
     'untilStopped': share.untilStopped,
+    'destination': ?share.destination,
+    'eta': ?switch (share.eta) {
+      final eta? => Timestamp.fromDate(eta),
+      null => null,
+    },
+    if (share.endsOnArrival) 'endsOnArrival': true,
   });
+
+  @override
+  Future<void> updateEta(String uid, DateTime eta) =>
+      _doc(uid).update({'eta': Timestamp.fromDate(eta)});
 
   /// The position goes in the same write, so nobody sees a last spot
   /// after you stop.
@@ -63,6 +73,9 @@ class UnavailableShares implements ShareRepository {
 
   @override
   Future<void> setAudience(String uid, List<String> audienceIds) async {}
+
+  @override
+  Future<void> updateEta(String uid, DateTime eta) async {}
 }
 
 Share shareFromFirestore(String ownerId, Map<String, dynamic> d) {
@@ -75,5 +88,8 @@ Share shareFromFirestore(String ownerId, Map<String, dynamic> d) {
     startsAt: starts?.toDate() ?? (d['expiresAt'] as Timestamp).toDate(),
     expiresAt: (d['expiresAt'] as Timestamp).toDate(),
     untilStopped: d['untilStopped'] as bool? ?? false,
+    destination: d['destination'] as String?,
+    eta: (d['eta'] as Timestamp?)?.toDate(),
+    endsOnArrival: d['endsOnArrival'] as bool? ?? false,
   );
 }

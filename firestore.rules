@@ -242,7 +242,12 @@ service cloud.firestore {
 
     function validShare(d) {
       return d.keys().hasOnly(['ownerId', 'audienceIds', 'mode', 'startsAt',
-          'expiresAt', 'untilStopped'])
+          'expiresAt', 'untilStopped', 'destination', 'eta', 'endsOnArrival'])
+        // A trip's ETA (FR-17), all optional.
+        && (!('destination' in d)
+            || (d.destination is string && d.destination.size() <= 120))
+        && (!('eta' in d) || d.eta is timestamp)
+        && (!('endsOnArrival' in d) || d.endsOnArrival is bool)
         && d.ownerId == request.auth.uid
         && d.audienceIds is list
         && d.audienceIds.size() >= 1 && d.audienceIds.size() <= 50

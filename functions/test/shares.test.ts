@@ -99,6 +99,29 @@ describe('shares (3.4)', () => {
       await assertFails(share(minutes(60), { audienceIds: ['aisyah'] }));
     });
 
+    it('a trip share carries its destination and ETA', async () => {
+      await assertSucceeds(
+        share(minutes(90), {
+          mode: 'eta',
+          destination: 'Suria KLCC',
+          eta: ClientTimestamp.fromDate(minutes(30)),
+          endsOnArrival: true,
+        }),
+      );
+      await assertSucceeds(
+        updateDoc(doc(as('aisyah'), 'shares/aisyah'), {
+          eta: ClientTimestamp.fromDate(minutes(25)),
+        }),
+      );
+      await assertFails(
+        updateDoc(doc(as('weijie'), 'shares/aisyah'), {
+          eta: ClientTimestamp.fromDate(minutes(5)),
+        }),
+      );
+      await assertFails(share(minutes(90), { eta: 'soon' }));
+      await assertFails(share(minutes(90), { destination: 'x'.repeat(121) }));
+    });
+
     it('not an unknown mode or extra fields', async () => {
       await assertFails(share(minutes(60), { mode: 'history' }));
       await assertFails(share(minutes(60), { lat: 3.1 }));

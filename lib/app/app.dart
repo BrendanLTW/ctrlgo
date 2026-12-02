@@ -20,7 +20,9 @@ class CtrlGoApp extends ConsumerWidget {
     ref
       ..listen(voiceGuidanceProvider, (_, _) {})
       // Sharing publishes from any screen too.
-      ..listen(locationPublisherProvider, (_, _) {});
+      ..listen(locationPublisherProvider, (_, _) {})
+      // A trip's ETA share follows the drive and stops on arrival.
+      ..listen(tripShareProvider, (_, _) {});
     return MaterialApp.router(
       onGenerateTitle: (context) => 'ctrlGo',
       theme: buildLightTheme(),

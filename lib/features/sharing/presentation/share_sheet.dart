@@ -22,22 +22,29 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 
+/// A drive to share the ETA of (FR-17), from Routes.
+typedef ShareTrip = ({String destination, DateTime eta});
+
 /// Opens the `ShareSheet`: pick duration, mode and friends, or, while
-/// sharing, see who and stop.
-Future<void> showShareSheet(BuildContext context) => showModalBottomSheet(
-  context: context,
-  isScrollControlled: true,
-  useSafeArea: true,
-  backgroundColor: context.ctColors.surface,
-  shape: const RoundedRectangleBorder(
-    borderRadius: BorderRadius.vertical(top: Radius.circular(CtRadius.r32)),
-  ),
-  builder: (_) => const ShareSheet(),
-);
+/// sharing, see who and stop. With [trip], it shares that drive's ETA
+/// until you arrive instead of for a chosen time.
+Future<void> showShareSheet(BuildContext context, {ShareTrip? trip}) =>
+    showModalBottomSheet(
+      context: context,
+      isScrollControlled: true,
+      useSafeArea: true,
+      backgroundColor: context.ctColors.surface,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(CtRadius.r32)),
+      ),
+      builder: (_) => ShareSheet(trip: trip),
+    );
 
 /// `ShareSheet` artboard (FR-08), both states: choosing, and sharing.
 class ShareSheet extends ConsumerStatefulWidget {
-  const new({super.key});
+  const new({this.trip, super.key});
+
+  final ShareTrip? trip;
 
   @override
   ConsumerState<ShareSheet> createState() => _ShareSheetState();
@@ -45,13 +52,15 @@ class ShareSheet extends ConsumerStatefulWidget {
 
 class _ShareSheetState extends ConsumerState<ShareSheet> {
   ShareDuration _duration = ShareDuration.hour1;
-  ShareMode _mode = ShareMode.live;
+  // A trip shares its ETA by default (the Routes button says "Share ETA").
+  late ShareMode _mode = widget.trip == null ? ShareMode.live : ShareMode.eta;
 
   /// Starts empty: you pick each person on purpose.
   final _selected = <String>{};
 
   Future<void> _share(Profile me) async {
     final now = ref.read(clockProvider).now();
+    final trip = widget.trip;
     await ref
         .read(shareRepositoryProvider)
         .start(
@@ -60,8 +69,13 @@ class _ShareSheetState extends ConsumerState<ShareSheet> {
             audienceIds: _selected.toList(),
             mode: _mode,
             startsAt: now,
-            expiresAt: expiresAtFor(_duration, now),
-            untilStopped: _duration == ShareDuration.always,
+            expiresAt: trip == null
+                ? expiresAtFor(_duration, now)
+                : tripShareExpiry(trip.eta, now),
+            untilStopped: trip == null && _duration == ShareDuration.always,
+            destination: trip?.destination,
+            eta: trip?.eta,
+            endsOnArrival: trip != null,
           ),
         );
   }
@@ -102,32 +116,47 @@ class _ShareSheetState extends ConsumerState<ShareSheet> {
     return ListView(
       shrinkWrap: true,
       children: [
-        _Header(l10n.shareMyLocationTitle),
-        _Label(l10n.forHowLong),
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: CtSpacing.screenX),
-          child: Row(
-            spacing: 8,
-            children: [
-              for (final d in ShareDuration.values)
-                Expanded(
-                  child: _DurationButton(
-                    label: switch (d) {
-                      ShareDuration.minutes15 => l10n.duration15,
-                      ShareDuration.hour1 => l10n.duration1h,
-                      ShareDuration.today => l10n.durationToday,
-                      ShareDuration.always => l10n.durationAlways,
-                    },
-                    detail: d == ShareDuration.always
-                        ? l10n.for24Hours
-                        : l10n.untilTime(time.format(expiresAtFor(d, now))),
-                    selected: d == _duration,
-                    onTap: () => setState(() => _duration = d),
-                  ),
-                ),
-            ],
-          ),
+        _Header(
+          widget.trip == null
+              ? l10n.shareMyLocationTitle
+              : l10n.shareMyEtaTitle,
         ),
+        _Label(l10n.forHowLong),
+        if (widget.trip != null)
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: CtSpacing.screenX),
+            child: _DurationButton(
+              label: l10n.untilYouArrive,
+              detail: widget.trip!.destination,
+              selected: true,
+              onTap: () {},
+            ),
+          )
+        else
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: CtSpacing.screenX),
+            child: Row(
+              spacing: 8,
+              children: [
+                for (final d in ShareDuration.values)
+                  Expanded(
+                    child: _DurationButton(
+                      label: switch (d) {
+                        ShareDuration.minutes15 => l10n.duration15,
+                        ShareDuration.hour1 => l10n.duration1h,
+                        ShareDuration.today => l10n.durationToday,
+                        ShareDuration.always => l10n.durationAlways,
+                      },
+                      detail: d == ShareDuration.always
+                          ? l10n.for24Hours
+                          : l10n.untilTime(time.format(expiresAtFor(d, now))),
+                      selected: d == _duration,
+                      onTap: () => setState(() => _duration = d),
+                    ),
+                  ),
+              ],
+            ),
+          ),
         _Label(l10n.whatTheySee),
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: CtSpacing.screenX),
@@ -221,7 +250,9 @@ class _ShareSheetState extends ConsumerState<ShareSheet> {
             ),
           ),
         _Info(
-          _duration == ShareDuration.always
+          widget.trip != null
+              ? l10n.untilYouArriveAt(widget.trip!.destination)
+              : _duration == ShareDuration.always
               ? l10n.shareAlwaysNote
               : l10n.shareStopsAt(time.format(ends)),
         ),
@@ -297,11 +328,21 @@ class _Sharing extends ConsumerWidget {
         Padding(
           padding: const EdgeInsets.fromLTRB(32, 8, 32, 0),
           child: Text(
-            l10n.sharingVisibleUntil(
-              share.mode == ShareMode.live ? l10n.liveLocation : l10n.yourEta,
-              whoText,
-              DateFormat.jm(l10n.localeName).format(share.expiresAt.toLocal()),
-            ),
+            share.endsOnArrival
+                ? l10n.sharingVisibleUntilArrive(
+                    share.mode == ShareMode.live
+                        ? l10n.liveLocation
+                        : l10n.yourEta,
+                    whoText,
+                  )
+                : l10n.sharingVisibleUntil(
+                    share.mode == ShareMode.live
+                        ? l10n.liveLocation
+                        : l10n.yourEta,
+                    whoText,
+                    DateFormat.jm(l10n.localeName)
+                        .format(share.expiresAt.toLocal()),
+                  ),
             textAlign: TextAlign.center,
             style: CtText.body.copyWith(color: c.muted, height: 1.5),
           ),

@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:ctrlgo/app/dependencies.dart';
 import 'package:ctrlgo/core/format/duration.dart';
 import 'package:ctrlgo/core/theme/ct_colors.dart';
 import 'package:ctrlgo/core/theme/ct_radius.dart';
@@ -20,6 +21,7 @@ import 'package:ctrlgo/features/routes/presentation/route_destination.dart';
 import 'package:ctrlgo/features/routes/presentation/route_markers.dart';
 import 'package:ctrlgo/features/routes/presentation/route_options_provider.dart';
 import 'package:ctrlgo/features/routes/presentation/route_widgets.dart';
+import 'package:ctrlgo/features/sharing/presentation/share_sheet.dart';
 import 'package:ctrlgo/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -199,6 +201,7 @@ class _RoutesScreenState extends ConsumerState<RoutesScreen> {
                   body: l10n.noRoutesFoundBody,
                 ),
                 AsyncData(value: final r) => _Options(
+                  destination: widget.destination.name,
                   routes: r,
                   selected: _selected.clamp(0, r.length - 1),
                   onSelect: _select,
@@ -491,12 +494,14 @@ class _Sheet extends StatelessWidget {
 
 class _Options extends ConsumerWidget {
   const new({
+    required this.destination,
     required this.routes,
     required this.selected,
     required this.onSelect,
     required this.onStart,
   });
 
+  final String destination;
   final List<RouteOption> routes;
   final int selected;
   final ValueChanged<int> onSelect;
@@ -548,8 +553,18 @@ class _Options extends ConsumerWidget {
                   borderRadius: BorderRadius.circular(CtRadius.r22),
                   clipBehavior: Clip.antiAlias,
                   child: InkWell(
-                    // shortcut: sharing an ETA is 3.9.
-                    onTap: () {},
+                    onTap: () => unawaited(
+                      showShareSheet(
+                        context,
+                        trip: (
+                          destination: destination,
+                          eta: ref
+                              .read(clockProvider)
+                              .now()
+                              .add(routes[selected].duration),
+                        ),
+                      ),
+                    ),
                     child: SizedBox.square(
                       dimension: CtSize.button,
                       child: CtIconView(CtIcon.share, size: 24, color: c.ink),

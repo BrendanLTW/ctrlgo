@@ -1000,4 +1000,55 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get mapNeedsKey =>
       'The map needs a Google Maps key. Add one to env.json and run with --dart-define-from-file=env.json (README › Setup).';
+
+  @override
+  String sharingLiveWith(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Sharing live with $count',
+      one: 'Sharing live with 1',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String sharingEtaWith(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Sharing your ETA with $count',
+      one: 'Sharing your ETA with 1',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String namesUntil(String names, String time) {
+    return '$names · until $time';
+  }
+
+  @override
+  String get stop => 'Stop';
+
+  @override
+  String get stopSharing => 'Stop sharing';
+
+  @override
+  String get notSharingTitle => 'Not sharing your location';
+
+  @override
+  String get notSharingBody => 'Only you can see where you are';
+
+  @override
+  String get share => 'Share';
+
+  @override
+  String get sharingStopped => 'Location sharing stopped';
+
+  @override
+  String get sharingLiveShort => 'Sharing live';
+
+  @override
+  String get sharingEtaShort => 'Sharing ETA';
 }

@@ -128,8 +128,9 @@ test/ · integration_test/ · test_fixtures/ (recorded API responses)
 - [x] **3.6 Live map** (FR-09, `LiveMap` screen): friend pins, selection sheet with distance, ETA, battery and update age, Notify me.
   Done when: selecting a pin updates the sheet (widget test).
   Note: `battery_plus` added with the owner's OK; positions carry an optional `battery` (0–100). The canvas's place line shows "Moving · 34 km/h" or "Still" from the shared speed instead of a reverse-geocoded place. ETA is the drive time from the routes repository, keyed on a ~110 m grid. **Blocker:** "Notify me" saves the choice on the device, but the arrival alert needs shares with a destination (3.9) and push notifications (FCM, a real Firebase project).
-- [ ] **3.7 Sharing feedback**: green banner on Friends, the live map and navigation; Stop with Undo; "Sharing stopped" toast.
+- [x] **3.7 Sharing feedback**: green banner on Friends, the live map and navigation; Stop with Undo; "Sharing stopped" toast.
   Done when: an integration test shares, sees the banner, stops, undoes, and stops again.
+  Note: the banner follows the canvas `.shr` (go-blue tint with a green pulse, since it's your sharing state). Friends gets the full banner (or "Not sharing" with Share); navigation a one-line one with a 56 px Stop; the live map keeps its canvas strip, whose Manage opens the sheet's Stop. Every Stop goes through one Undo; the toast sits in the app's builder so it shows over whichever screen you stopped from. Undo restores the same people, mode and end time, unless that time has passed.
 - [ ] **3.8 Privacy screen** (FR-10, `Privacy`): per-person switches, Stop all, permission radio with explanation, history off, delete recents.
   Done when: Stop all removes every active share in the emulator.
 - [ ] **3.9 Share ETA from navigation** (FR-17): auto-stop on arrival; the arrival screen says so.

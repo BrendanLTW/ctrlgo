@@ -14,6 +14,7 @@ import 'package:ctrlgo/features/friends/presentation/add_friend_screen.dart';
 import 'package:ctrlgo/features/friends/presentation/friend_widgets.dart';
 import 'package:ctrlgo/features/friends/presentation/friends_providers.dart';
 import 'package:ctrlgo/features/sharing/domain/share.dart';
+import 'package:ctrlgo/features/sharing/presentation/sharing_feedback.dart';
 import 'package:ctrlgo/features/sharing/presentation/sharing_providers.dart';
 import 'package:ctrlgo/l10n/l10n.dart';
 import 'package:flutter/material.dart';
@@ -321,7 +322,7 @@ class _Sharing extends ConsumerWidget {
           ),
         TextButton(
           onPressed: () async {
-            await repo.stop(share.ownerId);
+            await ref.read(shareStopProvider.notifier).stop(share);
             if (context.mounted) Navigator.pop(context);
           },
           style: TextButton.styleFrom(

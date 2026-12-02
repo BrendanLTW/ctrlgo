@@ -1731,6 +1731,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The map needs a Google Maps key. Add one to env.json and run with --dart-define-from-file=env.json (README › Setup).'**
   String get mapNeedsKey;
+
+  /// No description provided for @sharingLiveWith.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Sharing live with 1} other{Sharing live with {count}}}'**
+  String sharingLiveWith(int count);
+
+  /// No description provided for @sharingEtaWith.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Sharing your ETA with 1} other{Sharing your ETA with {count}}}'**
+  String sharingEtaWith(int count);
+
+  /// No description provided for @namesUntil.
+  ///
+  /// In en, this message translates to:
+  /// **'{names} · until {time}'**
+  String namesUntil(String names, String time);
+
+  /// No description provided for @stop.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop'**
+  String get stop;
+
+  /// No description provided for @stopSharing.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop sharing'**
+  String get stopSharing;
+
+  /// No description provided for @notSharingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Not sharing your location'**
+  String get notSharingTitle;
+
+  /// No description provided for @notSharingBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Only you can see where you are'**
+  String get notSharingBody;
+
+  /// No description provided for @share.
+  ///
+  /// In en, this message translates to:
+  /// **'Share'**
+  String get share;
+
+  /// No description provided for @sharingStopped.
+  ///
+  /// In en, this message translates to:
+  /// **'Location sharing stopped'**
+  String get sharingStopped;
+
+  /// No description provided for @sharingLiveShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Sharing live'**
+  String get sharingLiveShort;
+
+  /// No description provided for @sharingEtaShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Sharing ETA'**
+  String get sharingEtaShort;
 }
 
 class _AppLocalizationsDelegate

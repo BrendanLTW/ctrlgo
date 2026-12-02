@@ -12,6 +12,7 @@ import 'package:ctrlgo/features/navigation/presentation/guidance_widgets.dart';
 import 'package:ctrlgo/features/navigation/presentation/navigation_session.dart';
 import 'package:ctrlgo/features/navigation/presentation/voice_guidance.dart';
 import 'package:ctrlgo/features/routes/domain/route_option.dart';
+import 'package:ctrlgo/features/sharing/presentation/sharing_feedback.dart';
 import 'package:ctrlgo/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -185,6 +186,8 @@ class _NavigateScreenState extends ConsumerState<NavigateScreen> {
                       limitKmh: session.limitKmh,
                     ),
                   ),
+                // While you share: say so, and stop in one tap (3.7).
+                const SharingBanner(compact: true),
                 NavPanel(guidance: g, route: session.route, onEnd: _end),
               ],
             ),

@@ -745,5 +745,40 @@
     }
   },
   "nobodySharingLive": "When friends share their live location with you, they’ll show here.",
-  "mapNeedsKey": "The map needs a Google Maps key. Add one to env.json and run with --dart-define-from-file=env.json (README › Setup)."
+  "mapNeedsKey": "The map needs a Google Maps key. Add one to env.json and run with --dart-define-from-file=env.json (README › Setup).",
+  "sharingLiveWith": "{count, plural, =1{Sharing live with 1} other{Sharing live with {count}}}",
+  "@sharingLiveWith": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "sharingEtaWith": "{count, plural, =1{Sharing your ETA with 1} other{Sharing your ETA with {count}}}",
+  "@sharingEtaWith": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "namesUntil": "{names} · until {time}",
+  "@namesUntil": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "stop": "Stop",
+  "stopSharing": "Stop sharing",
+  "notSharingTitle": "Not sharing your location",
+  "notSharingBody": "Only you can see where you are",
+  "share": "Share",
+  "sharingStopped": "Location sharing stopped",
+  "sharingLiveShort": "Sharing live",
+  "sharingEtaShort": "Sharing ETA"
 }

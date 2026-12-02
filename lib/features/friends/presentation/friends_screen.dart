@@ -22,6 +22,7 @@ import 'package:ctrlgo/features/friends/presentation/friends_providers.dart';
 import 'package:ctrlgo/features/map/presentation/current_position.dart';
 import 'package:ctrlgo/features/sharing/domain/share.dart';
 import 'package:ctrlgo/features/sharing/presentation/live_map_screen.dart';
+import 'package:ctrlgo/features/sharing/presentation/sharing_feedback.dart';
 import 'package:ctrlgo/features/sharing/presentation/sharing_providers.dart';
 import 'package:ctrlgo/l10n/l10n.dart';
 import 'package:flutter/material.dart';
@@ -31,7 +32,7 @@ import 'package:share_plus/share_plus.dart' show ShareParams, SharePlus;
 
 /// Friends tab (`Friends` artboard, or `FriendsEmpty` with nobody yet).
 /// Requests to answer, requests you sent, friends sharing with you, and
-/// the rest. The sharing banner and map button land with 3.6–3.7.
+/// the rest, under the sharing banner.
 class FriendsScreen extends ConsumerWidget {
   const new({super.key});
 
@@ -80,6 +81,15 @@ class FriendsScreen extends ConsumerWidget {
                 inviteUsername: me.username,
               )
             else ...[
+              const Padding(
+                padding: EdgeInsets.fromLTRB(
+                  CtSpacing.screenX,
+                  4,
+                  CtSpacing.screenX,
+                  0,
+                ),
+                child: SharingBanner(),
+              ),
               if (incoming.isNotEmpty) ...[
                 SectionLabel(l10n.requestsSection),
                 RowGroup([for (final r in incoming) _IncomingRow(r)]),

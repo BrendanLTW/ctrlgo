@@ -131,8 +131,9 @@ test/ · integration_test/ · test_fixtures/ (recorded API responses)
 - [x] **3.7 Sharing feedback**: green banner on Friends, the live map and navigation; Stop with Undo; "Sharing stopped" toast.
   Done when: an integration test shares, sees the banner, stops, undoes, and stops again.
   Note: the banner follows the canvas `.shr` (go-blue tint with a green pulse, since it's your sharing state). Friends gets the full banner (or "Not sharing" with Share); navigation a one-line one with a 56 px Stop; the live map keeps its canvas strip, whose Manage opens the sheet's Stop. Every Stop goes through one Undo; the toast sits in the app's builder so it shows over whichever screen you stopped from. Undo restores the same people, mode and end time, unless that time has passed.
-- [ ] **3.8 Privacy screen** (FR-10, `Privacy`): per-person switches, Stop all, permission radio with explanation, history off, delete recents.
+- [x] **3.8 Privacy screen** (FR-10, `Privacy`): per-person switches, Stop all, permission radio with explanation, history off, delete recents.
   Done when: Stop all removes every active share in the emulator.
+  Note: reached from Profile. One share per person means Stop all deletes your share and position in one write (emulator test: both go and every audience member loses access), with the same Undo as everywhere. Switching someone off edits the audience; the last one off stops the share; switching someone on while not sharing opens the ShareSheet so a duration is always chosen. The app can't set the OS permission, so picking another level asks (first time) or opens Settings. History is a disabled "off" switch: ctrlGo stores none.
 - [ ] **3.9 Share ETA from navigation** (FR-17): auto-stop on arrival; the arrival screen says so.
   Done when: the drive replay ends the share at arrival.
 - [ ] **Gate — Security:** every collection has rules tests for owner, audience, stranger and blocked user. No rule uses `allow read, write: if true`.

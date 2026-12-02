@@ -9,14 +9,16 @@ import 'package:ctrlgo/core/widgets/ct_icon.dart';
 import 'package:ctrlgo/features/auth/presentation/account_providers.dart';
 import 'package:ctrlgo/features/auth/presentation/sign_in_screen.dart';
 import 'package:ctrlgo/features/auth/presentation/username_screen.dart';
+import 'package:ctrlgo/features/friends/presentation/friend_widgets.dart';
+import 'package:ctrlgo/features/settings/presentation/privacy_screen.dart';
 import 'package:ctrlgo/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-/// Profile tab (`Profile` artboard). For now the account card: sign in,
-/// finish setting up, or who you are with Sign out. Settings rows arrive
-/// with the features they control.
+/// Profile tab (`Profile` artboard): the account card (sign in, finish
+/// setting up, or who you are with Sign out) and Privacy & location. More
+/// settings rows arrive with the features they control.
 class ProfileScreen extends ConsumerWidget {
   const new({super.key});
 
@@ -57,6 +59,44 @@ class ProfileScreen extends ConsumerWidget {
               child: Text(l10n.tabProfile, style: CtText.pageTitle),
             ),
             card,
+            const SizedBox(height: 16),
+            RowGroup([
+              InkWell(
+                onTap: () => context.push(privacyPath),
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(minHeight: CtSize.row),
+                  child: Padding(
+                    padding: const EdgeInsets.fromLTRB(18, 10, 14, 10),
+                    child: Row(
+                      spacing: 14,
+                      children: [
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                l10n.privacyTitle,
+                                style: CtText.rowTitle.copyWith(fontSize: 15),
+                              ),
+                              Text(
+                                l10n.privacyRowBody,
+                                style: CtText.meta.copyWith(color: c.muted),
+                              ),
+                            ],
+                          ),
+                        ),
+                        CtIconView(
+                          CtIcon.chevronRight,
+                          size: 20,
+                          color: c.muted,
+                          stroke: CtIconStroke.chevron,
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+            ]),
             if (account != null)
               TextButton(
                 onPressed: () =>

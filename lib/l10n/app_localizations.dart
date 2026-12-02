@@ -1797,6 +1797,204 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Sharing ETA'**
   String get sharingEtaShort;
+
+  /// No description provided for @privacyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy & location'**
+  String get privacyTitle;
+
+  /// No description provided for @privacyRowBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Who sees you, permission, history'**
+  String get privacyRowBody;
+
+  /// No description provided for @endsAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Ends automatically at {time}'**
+  String endsAt(String time);
+
+  /// No description provided for @stopAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop all'**
+  String get stopAll;
+
+  /// No description provided for @stopAllLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop sharing with everyone'**
+  String get stopAllLabel;
+
+  /// No description provided for @noOneCanSeeYou.
+  ///
+  /// In en, this message translates to:
+  /// **'No one can see you'**
+  String get noOneCanSeeYou;
+
+  /// No description provided for @noOneCanSeeYouBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Only you can see where you are'**
+  String get noOneCanSeeYouBody;
+
+  /// No description provided for @whoCanSee.
+  ///
+  /// In en, this message translates to:
+  /// **'Who can see your location'**
+  String get whoCanSee;
+
+  /// No description provided for @liveUntil.
+  ///
+  /// In en, this message translates to:
+  /// **'Live · until {time}'**
+  String liveUntil(String time);
+
+  /// No description provided for @etaUntil.
+  ///
+  /// In en, this message translates to:
+  /// **'ETA · until {time}'**
+  String etaUntil(String time);
+
+  /// No description provided for @notSharingShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Not sharing'**
+  String get notSharingShort;
+
+  /// No description provided for @shareWithName.
+  ///
+  /// In en, this message translates to:
+  /// **'Share with {name}'**
+  String shareWithName(String name);
+
+  /// No description provided for @locationPermission.
+  ///
+  /// In en, this message translates to:
+  /// **'Location permission'**
+  String get locationPermission;
+
+  /// No description provided for @permissionAlways.
+  ///
+  /// In en, this message translates to:
+  /// **'Always'**
+  String get permissionAlways;
+
+  /// No description provided for @permissionAlwaysBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Friends see you even when the app is closed'**
+  String get permissionAlwaysBody;
+
+  /// No description provided for @permissionWhileUsing.
+  ///
+  /// In en, this message translates to:
+  /// **'While using the app'**
+  String get permissionWhileUsing;
+
+  /// No description provided for @permissionWhileUsingBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Recommended'**
+  String get permissionWhileUsingBody;
+
+  /// No description provided for @permissionNever.
+  ///
+  /// In en, this message translates to:
+  /// **'Never'**
+  String get permissionNever;
+
+  /// No description provided for @permissionNeverBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Maps and sharing won’t work'**
+  String get permissionNeverBody;
+
+  /// No description provided for @permissionAlwaysNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Friends see your live location in the background. Uses a little more battery.'**
+  String get permissionAlwaysNote;
+
+  /// No description provided for @permissionWhileUsingNote.
+  ///
+  /// In en, this message translates to:
+  /// **'When ctrlGo is closed, friends see where you last were and when. Choose Always to keep sharing live.'**
+  String get permissionWhileUsingNote;
+
+  /// No description provided for @permissionNeverNote.
+  ///
+  /// In en, this message translates to:
+  /// **'ctrlGo can’t show where you are or share your location. You can still search and browse the map.'**
+  String get permissionNeverNote;
+
+  /// No description provided for @permissionChangeInSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Change this in Settings'**
+  String get permissionChangeInSettings;
+
+  /// No description provided for @dataSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Data'**
+  String get dataSection;
+
+  /// No description provided for @preciseLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Precise location'**
+  String get preciseLocation;
+
+  /// No description provided for @preciseLocationBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Needed for turn-by-turn directions'**
+  String get preciseLocationBody;
+
+  /// No description provided for @locationHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Location history'**
+  String get locationHistory;
+
+  /// No description provided for @locationHistoryBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Off · nothing is stored'**
+  String get locationHistoryBody;
+
+  /// No description provided for @deleteRecents.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete recent searches'**
+  String get deleteRecents;
+
+  /// No description provided for @deleteRecentsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete recent searches?'**
+  String get deleteRecentsTitle;
+
+  /// No description provided for @deleteRecentsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your search history on this phone will be cleared. Saved places stay.'**
+  String get deleteRecentsBody;
+
+  /// No description provided for @delete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get delete;
+
+  /// No description provided for @recentsDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent searches deleted'**
+  String get recentsDeleted;
 }
 
 class _AppLocalizationsDelegate

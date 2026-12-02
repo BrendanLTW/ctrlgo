@@ -39,6 +39,10 @@ class FirestoreShareRepository implements ShareRepository {
   @override
   Future<void> extend(String uid, DateTime expiresAt) =>
       _doc(uid).update({'expiresAt': Timestamp.fromDate(expiresAt)});
+
+  @override
+  Future<void> setAudience(String uid, List<String> audienceIds) =>
+      _doc(uid).update({'audienceIds': audienceIds});
 }
 
 /// No Firebase in this build: nothing to share.
@@ -56,6 +60,9 @@ class UnavailableShares implements ShareRepository {
 
   @override
   Future<void> extend(String uid, DateTime expiresAt) async {}
+
+  @override
+  Future<void> setAudience(String uid, List<String> audienceIds) async {}
 }
 
 Share shareFromFirestore(String ownerId, Map<String, dynamic> d) {

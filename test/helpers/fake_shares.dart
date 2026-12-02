@@ -34,6 +34,12 @@ class FakeShares implements ShareRepository {
   }
 
   @override
+  Future<void> setAudience(String uid, List<String> audienceIds) async {
+    byOwner[uid] = byOwner[uid]!.copyWith(audienceIds: audienceIds);
+    _changes.add(null);
+  }
+
+  @override
   Future<void> extend(String uid, DateTime expiresAt) async {
     byOwner[uid] = byOwner[uid]!.copyWith(expiresAt: expiresAt);
     _changes.add(null);

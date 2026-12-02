@@ -780,5 +780,66 @@
   "share": "Share",
   "sharingStopped": "Location sharing stopped",
   "sharingLiveShort": "Sharing live",
-  "sharingEtaShort": "Sharing ETA"
+  "sharingEtaShort": "Sharing ETA",
+  "privacyTitle": "Privacy & location",
+  "privacyRowBody": "Who sees you, permission, history",
+  "endsAt": "Ends automatically at {time}",
+  "@endsAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "stopAll": "Stop all",
+  "stopAllLabel": "Stop sharing with everyone",
+  "noOneCanSeeYou": "No one can see you",
+  "noOneCanSeeYouBody": "Only you can see where you are",
+  "whoCanSee": "Who can see your location",
+  "liveUntil": "Live · until {time}",
+  "@liveUntil": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "etaUntil": "ETA · until {time}",
+  "@etaUntil": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "notSharingShort": "Not sharing",
+  "shareWithName": "Share with {name}",
+  "@shareWithName": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "locationPermission": "Location permission",
+  "permissionAlways": "Always",
+  "permissionAlwaysBody": "Friends see you even when the app is closed",
+  "permissionWhileUsing": "While using the app",
+  "permissionWhileUsingBody": "Recommended",
+  "permissionNever": "Never",
+  "permissionNeverBody": "Maps and sharing won’t work",
+  "permissionAlwaysNote": "Friends see your live location in the background. Uses a little more battery.",
+  "permissionWhileUsingNote": "When ctrlGo is closed, friends see where you last were and when. Choose Always to keep sharing live.",
+  "permissionNeverNote": "ctrlGo can’t show where you are or share your location. You can still search and browse the map.",
+  "permissionChangeInSettings": "Change this in Settings",
+  "dataSection": "Data",
+  "preciseLocation": "Precise location",
+  "preciseLocationBody": "Needed for turn-by-turn directions",
+  "locationHistory": "Location history",
+  "locationHistoryBody": "Off · nothing is stored",
+  "deleteRecents": "Delete recent searches",
+  "deleteRecentsTitle": "Delete recent searches?",
+  "deleteRecentsBody": "Your search history on this phone will be cleared. Saved places stay.",
+  "delete": "Delete",
+  "recentsDeleted": "Recent searches deleted"
 }

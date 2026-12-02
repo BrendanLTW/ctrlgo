@@ -15,7 +15,9 @@ import {
   serverTimestamp,
   setDoc,
   Timestamp as ClientTimestamp,
+  updateDoc,
   where,
+  writeBatch,
 } from 'firebase/firestore';
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { deleteExpiredShares } from '../src/shares';
@@ -176,6 +178,33 @@ describe('live positions (3.5)', () => {
       await assertFails(deleteDoc(doc(as('weijie'), 'positions/aisyah')));
       await assertSucceeds(deleteDoc(doc(as('aisyah'), 'positions/aisyah')));
     });
+  });
+
+  it('Stop all: the share and position go in one write, and so does access', async () => {
+    await shareFor(['weijie', 'hafiz']);
+    await seedPosition();
+    const db = as('aisyah');
+    const batch = writeBatch(db);
+    batch.delete(doc(db, 'shares/aisyah'));
+    batch.delete(doc(db, 'positions/aisyah'));
+    await assertSucceeds(batch.commit());
+
+    for (const uid of ['weijie', 'hafiz']) {
+      await assertFails(getDoc(doc(as(uid), 'shares/aisyah')));
+      await assertFails(read(uid));
+    }
+    const left = await getFirestore(admin).collection('shares').get();
+    expect(left.size).toBe(0);
+  });
+
+  it('the owner can take someone out of the share', async () => {
+    await shareFor(['weijie', 'hafiz']);
+    await seedPosition();
+    await assertSucceeds(
+      updateDoc(doc(as('aisyah'), 'shares/aisyah'), { audienceIds: ['hafiz'] }),
+    );
+    await assertFails(read('weijie'));
+    await assertSucceeds(read('hafiz'));
   });
 
   it('the expiry function deletes the position with the share', async () => {

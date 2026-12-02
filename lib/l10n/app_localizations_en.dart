@@ -1051,4 +1051,116 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sharingEtaShort => 'Sharing ETA';
+
+  @override
+  String get privacyTitle => 'Privacy & location';
+
+  @override
+  String get privacyRowBody => 'Who sees you, permission, history';
+
+  @override
+  String endsAt(String time) {
+    return 'Ends automatically at $time';
+  }
+
+  @override
+  String get stopAll => 'Stop all';
+
+  @override
+  String get stopAllLabel => 'Stop sharing with everyone';
+
+  @override
+  String get noOneCanSeeYou => 'No one can see you';
+
+  @override
+  String get noOneCanSeeYouBody => 'Only you can see where you are';
+
+  @override
+  String get whoCanSee => 'Who can see your location';
+
+  @override
+  String liveUntil(String time) {
+    return 'Live · until $time';
+  }
+
+  @override
+  String etaUntil(String time) {
+    return 'ETA · until $time';
+  }
+
+  @override
+  String get notSharingShort => 'Not sharing';
+
+  @override
+  String shareWithName(String name) {
+    return 'Share with $name';
+  }
+
+  @override
+  String get locationPermission => 'Location permission';
+
+  @override
+  String get permissionAlways => 'Always';
+
+  @override
+  String get permissionAlwaysBody =>
+      'Friends see you even when the app is closed';
+
+  @override
+  String get permissionWhileUsing => 'While using the app';
+
+  @override
+  String get permissionWhileUsingBody => 'Recommended';
+
+  @override
+  String get permissionNever => 'Never';
+
+  @override
+  String get permissionNeverBody => 'Maps and sharing won’t work';
+
+  @override
+  String get permissionAlwaysNote =>
+      'Friends see your live location in the background. Uses a little more battery.';
+
+  @override
+  String get permissionWhileUsingNote =>
+      'When ctrlGo is closed, friends see where you last were and when. Choose Always to keep sharing live.';
+
+  @override
+  String get permissionNeverNote =>
+      'ctrlGo can’t show where you are or share your location. You can still search and browse the map.';
+
+  @override
+  String get permissionChangeInSettings => 'Change this in Settings';
+
+  @override
+  String get dataSection => 'Data';
+
+  @override
+  String get preciseLocation => 'Precise location';
+
+  @override
+  String get preciseLocationBody => 'Needed for turn-by-turn directions';
+
+  @override
+  String get locationHistory => 'Location history';
+
+  @override
+  String get locationHistoryBody => 'Off · nothing is stored';
+
+  @override
+  String get deleteRecents => 'Delete recent searches';
+
+  @override
+  String get deleteRecentsTitle => 'Delete recent searches?';
+
+  @override
+  String get deleteRecentsBody =>
+      'Your search history on this phone will be cleared. Saved places stay.';
+
+  @override
+  String get delete => 'Delete';
+
+  @override
+  String get recentsDeleted => 'Recent searches deleted';
 }

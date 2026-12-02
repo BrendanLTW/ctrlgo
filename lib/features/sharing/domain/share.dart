@@ -57,4 +57,8 @@ abstract interface class ShareRepository {
 
   /// Pushes an "Always" share's end to [expiresAt].
   Future<void> extend(String uid, DateTime expiresAt);
+
+  /// Changes who sees your share (Privacy's per-person switches). Never
+  /// empty: with nobody left, stop it instead.
+  Future<void> setAudience(String uid, List<String> audienceIds);
 }

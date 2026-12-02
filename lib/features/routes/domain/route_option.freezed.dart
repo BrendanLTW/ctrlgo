@@ -13,6 +13,276 @@ part of 'route_option.dart';
 // dart format off
 T _$identity<T>(T value) => value;
 /// @nodoc
+mixin _$RoutePrefs {
+
+ bool get avoidTolls; bool get avoidHighways; bool get avoidFerries;
+/// Create a copy of RoutePrefs
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$RoutePrefsCopyWith<RoutePrefs> get copyWith => _$RoutePrefsCopyWithImpl<RoutePrefs>(this as RoutePrefs, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  final _this = this as RoutePrefs;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is RoutePrefs&&(identical(other.avoidTolls, _this.avoidTolls) || other.avoidTolls == _this.avoidTolls)&&(identical(other.avoidHighways, _this.avoidHighways) || other.avoidHighways == _this.avoidHighways)&&(identical(other.avoidFerries, _this.avoidFerries) || other.avoidFerries == _this.avoidFerries));
+}
+
+
+@override
+int get hashCode {
+  final _this = this as RoutePrefs;
+  return Object.hash(runtimeType,_this.avoidTolls,_this.avoidHighways,_this.avoidFerries);
+}
+
+@override
+String toString() {
+  final _this = this as RoutePrefs;
+  return 'RoutePrefs(avoidTolls: ${_this.avoidTolls}, avoidHighways: ${_this.avoidHighways}, avoidFerries: ${_this.avoidFerries})';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $RoutePrefsCopyWith<$Res>  {
+  factory $RoutePrefsCopyWith(RoutePrefs value, $Res Function(RoutePrefs) _then) = _$RoutePrefsCopyWithImpl;
+@useResult
+$Res call({
+ bool avoidTolls, bool avoidHighways, bool avoidFerries
+});
+
+
+
+
+}
+/// @nodoc
+class _$RoutePrefsCopyWithImpl<$Res>
+    implements $RoutePrefsCopyWith<$Res> {
+  _$RoutePrefsCopyWithImpl(this._self, this._then);
+
+  final RoutePrefs _self;
+  final $Res Function(RoutePrefs) _then;
+
+/// Create a copy of RoutePrefs
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? avoidTolls = null,Object? avoidHighways = null,Object? avoidFerries = null,}) {
+  return _then(RoutePrefs(
+avoidTolls: null == avoidTolls ? _self.avoidTolls : avoidTolls // ignore: cast_nullable_to_non_nullable
+as bool,avoidHighways: null == avoidHighways ? _self.avoidHighways : avoidHighways // ignore: cast_nullable_to_non_nullable
+as bool,avoidFerries: null == avoidFerries ? _self.avoidFerries : avoidFerries // ignore: cast_nullable_to_non_nullable
+as bool,
+  ));
+}
+
+}
+
+
+/// Adds pattern-matching-related methods to [RoutePrefs].
+extension RoutePrefsPatterns on RoutePrefs {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _RoutePrefs value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _RoutePrefs() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _RoutePrefs value)  $default,){
+final _that = this;
+switch (_that) {
+case _RoutePrefs():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _RoutePrefs value)?  $default,){
+final _that = this;
+switch (_that) {
+case _RoutePrefs() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( bool avoidTolls,  bool avoidHighways,  bool avoidFerries)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _RoutePrefs() when $default != null:
+return $default(_that.avoidTolls,_that.avoidHighways,_that.avoidFerries);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( bool avoidTolls,  bool avoidHighways,  bool avoidFerries)  $default,) {final _that = this;
+switch (_that) {
+case _RoutePrefs():
+return $default(_that.avoidTolls,_that.avoidHighways,_that.avoidFerries);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( bool avoidTolls,  bool avoidHighways,  bool avoidFerries)?  $default,) {final _that = this;
+switch (_that) {
+case _RoutePrefs() when $default != null:
+return $default(_that.avoidTolls,_that.avoidHighways,_that.avoidFerries);case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+
+
+class _RoutePrefs implements RoutePrefs {
+  const _RoutePrefs({this.avoidTolls = false, this.avoidHighways = false, this.avoidFerries = false});
+  
+
+@override@JsonKey() final  bool avoidTolls;
+@override@JsonKey() final  bool avoidHighways;
+@override@JsonKey() final  bool avoidFerries;
+
+/// Create a copy of RoutePrefs
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$RoutePrefsCopyWith<_RoutePrefs> get copyWith => __$RoutePrefsCopyWithImpl<_RoutePrefs>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _RoutePrefs&&(identical(other.avoidTolls, avoidTolls) || other.avoidTolls == avoidTolls)&&(identical(other.avoidHighways, avoidHighways) || other.avoidHighways == avoidHighways)&&(identical(other.avoidFerries, avoidFerries) || other.avoidFerries == avoidFerries));
+}
+
+
+@override
+int get hashCode {
+    return Object.hash(runtimeType,avoidTolls,avoidHighways,avoidFerries);
+}
+
+@override
+String toString() {
+    return 'RoutePrefs(avoidTolls: $avoidTolls, avoidHighways: $avoidHighways, avoidFerries: $avoidFerries)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$RoutePrefsCopyWith<$Res> implements $RoutePrefsCopyWith<$Res> {
+  factory _$RoutePrefsCopyWith(_RoutePrefs value, $Res Function(_RoutePrefs) _then) = __$RoutePrefsCopyWithImpl;
+@override @useResult
+$Res call({
+ bool avoidTolls, bool avoidHighways, bool avoidFerries
+});
+
+
+
+
+}
+/// @nodoc
+class __$RoutePrefsCopyWithImpl<$Res>
+    implements _$RoutePrefsCopyWith<$Res> {
+  __$RoutePrefsCopyWithImpl(this._self, this._then);
+
+  final _RoutePrefs _self;
+  final $Res Function(_RoutePrefs) _then;
+
+/// Create a copy of RoutePrefs
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? avoidTolls = null,Object? avoidHighways = null,Object? avoidFerries = null,}) {
+  return _then(_RoutePrefs(
+avoidTolls: null == avoidTolls ? _self.avoidTolls : avoidTolls // ignore: cast_nullable_to_non_nullable
+as bool,avoidHighways: null == avoidHighways ? _self.avoidHighways : avoidHighways // ignore: cast_nullable_to_non_nullable
+as bool,avoidFerries: null == avoidFerries ? _self.avoidFerries : avoidFerries // ignore: cast_nullable_to_non_nullable
+as bool,
+  ));
+}
+
+
+}
+
+/// @nodoc
 mixin _$Waypoint {
 
 
@@ -593,7 +863,8 @@ mixin _$RouteOption {
  Duration get typicalDuration; int get distanceM; List<LatLngPoint> get points;/// Road names to tell routes apart, e.g. "Federal Hwy".
  String get via; List<TrafficSegment> get traffic;/// The provider's recommended route.
  bool get recommended;/// Turn by turn, in order; the first is the departure.
- List<RouteStep> get steps;
+ List<RouteStep> get steps;/// The provider says the route uses a toll road.
+ bool get hasTolls;
 /// Create a copy of RouteOption
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -605,20 +876,20 @@ $RouteOptionCopyWith<RouteOption> get copyWith => _$RouteOptionCopyWithImpl<Rout
 @override
 bool operator ==(Object other) {
   final _this = this as RouteOption;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is RouteOption&&(identical(other.duration, _this.duration) || other.duration == _this.duration)&&(identical(other.typicalDuration, _this.typicalDuration) || other.typicalDuration == _this.typicalDuration)&&(identical(other.distanceM, _this.distanceM) || other.distanceM == _this.distanceM)&&const DeepCollectionEquality().equals(other.points, _this.points)&&(identical(other.via, _this.via) || other.via == _this.via)&&const DeepCollectionEquality().equals(other.traffic, _this.traffic)&&(identical(other.recommended, _this.recommended) || other.recommended == _this.recommended)&&const DeepCollectionEquality().equals(other.steps, _this.steps));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is RouteOption&&(identical(other.duration, _this.duration) || other.duration == _this.duration)&&(identical(other.typicalDuration, _this.typicalDuration) || other.typicalDuration == _this.typicalDuration)&&(identical(other.distanceM, _this.distanceM) || other.distanceM == _this.distanceM)&&const DeepCollectionEquality().equals(other.points, _this.points)&&(identical(other.via, _this.via) || other.via == _this.via)&&const DeepCollectionEquality().equals(other.traffic, _this.traffic)&&(identical(other.recommended, _this.recommended) || other.recommended == _this.recommended)&&const DeepCollectionEquality().equals(other.steps, _this.steps)&&(identical(other.hasTolls, _this.hasTolls) || other.hasTolls == _this.hasTolls));
 }
 
 
 @override
 int get hashCode {
   final _this = this as RouteOption;
-  return Object.hash(runtimeType,_this.duration,_this.typicalDuration,_this.distanceM,const DeepCollectionEquality().hash(_this.points),_this.via,const DeepCollectionEquality().hash(_this.traffic),_this.recommended,const DeepCollectionEquality().hash(_this.steps));
+  return Object.hash(runtimeType,_this.duration,_this.typicalDuration,_this.distanceM,const DeepCollectionEquality().hash(_this.points),_this.via,const DeepCollectionEquality().hash(_this.traffic),_this.recommended,const DeepCollectionEquality().hash(_this.steps),_this.hasTolls);
 }
 
 @override
 String toString() {
   final _this = this as RouteOption;
-  return 'RouteOption(duration: ${_this.duration}, typicalDuration: ${_this.typicalDuration}, distanceM: ${_this.distanceM}, points: ${_this.points}, via: ${_this.via}, traffic: ${_this.traffic}, recommended: ${_this.recommended}, steps: ${_this.steps})';
+  return 'RouteOption(duration: ${_this.duration}, typicalDuration: ${_this.typicalDuration}, distanceM: ${_this.distanceM}, points: ${_this.points}, via: ${_this.via}, traffic: ${_this.traffic}, recommended: ${_this.recommended}, steps: ${_this.steps}, hasTolls: ${_this.hasTolls})';
 }
 
 
@@ -629,7 +900,7 @@ abstract mixin class $RouteOptionCopyWith<$Res>  {
   factory $RouteOptionCopyWith(RouteOption value, $Res Function(RouteOption) _then) = _$RouteOptionCopyWithImpl;
 @useResult
 $Res call({
- Duration duration, Duration typicalDuration, int distanceM, List<LatLngPoint> points, String via, List<TrafficSegment> traffic, bool recommended, List<RouteStep> steps
+ Duration duration, Duration typicalDuration, int distanceM, List<LatLngPoint> points, String via, List<TrafficSegment> traffic, bool recommended, List<RouteStep> steps, bool hasTolls
 });
 
 
@@ -646,7 +917,7 @@ class _$RouteOptionCopyWithImpl<$Res>
 
 /// Create a copy of RouteOption
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? duration = null,Object? typicalDuration = null,Object? distanceM = null,Object? points = null,Object? via = null,Object? traffic = null,Object? recommended = null,Object? steps = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? duration = null,Object? typicalDuration = null,Object? distanceM = null,Object? points = null,Object? via = null,Object? traffic = null,Object? recommended = null,Object? steps = null,Object? hasTolls = null,}) {
   return _then(RouteOption(
 duration: null == duration ? _self.duration : duration // ignore: cast_nullable_to_non_nullable
 as Duration,typicalDuration: null == typicalDuration ? _self.typicalDuration : typicalDuration // ignore: cast_nullable_to_non_nullable
@@ -656,7 +927,8 @@ as List<LatLngPoint>,via: null == via ? _self.via : via // ignore: cast_nullable
 as String,traffic: null == traffic ? _self.traffic : traffic // ignore: cast_nullable_to_non_nullable
 as List<TrafficSegment>,recommended: null == recommended ? _self.recommended : recommended // ignore: cast_nullable_to_non_nullable
 as bool,steps: null == steps ? _self.steps : steps // ignore: cast_nullable_to_non_nullable
-as List<RouteStep>,
+as List<RouteStep>,hasTolls: null == hasTolls ? _self.hasTolls : hasTolls // ignore: cast_nullable_to_non_nullable
+as bool,
   ));
 }
 
@@ -741,10 +1013,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( Duration duration,  Duration typicalDuration,  int distanceM,  List<LatLngPoint> points,  String via,  List<TrafficSegment> traffic,  bool recommended,  List<RouteStep> steps)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( Duration duration,  Duration typicalDuration,  int distanceM,  List<LatLngPoint> points,  String via,  List<TrafficSegment> traffic,  bool recommended,  List<RouteStep> steps,  bool hasTolls)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _RouteOption() when $default != null:
-return $default(_that.duration,_that.typicalDuration,_that.distanceM,_that.points,_that.via,_that.traffic,_that.recommended,_that.steps);case _:
+return $default(_that.duration,_that.typicalDuration,_that.distanceM,_that.points,_that.via,_that.traffic,_that.recommended,_that.steps,_that.hasTolls);case _:
   return orElse();
 
 }
@@ -762,10 +1034,10 @@ return $default(_that.duration,_that.typicalDuration,_that.distanceM,_that.point
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( Duration duration,  Duration typicalDuration,  int distanceM,  List<LatLngPoint> points,  String via,  List<TrafficSegment> traffic,  bool recommended,  List<RouteStep> steps)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( Duration duration,  Duration typicalDuration,  int distanceM,  List<LatLngPoint> points,  String via,  List<TrafficSegment> traffic,  bool recommended,  List<RouteStep> steps,  bool hasTolls)  $default,) {final _that = this;
 switch (_that) {
 case _RouteOption():
-return $default(_that.duration,_that.typicalDuration,_that.distanceM,_that.points,_that.via,_that.traffic,_that.recommended,_that.steps);case _:
+return $default(_that.duration,_that.typicalDuration,_that.distanceM,_that.points,_that.via,_that.traffic,_that.recommended,_that.steps,_that.hasTolls);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -782,10 +1054,10 @@ return $default(_that.duration,_that.typicalDuration,_that.distanceM,_that.point
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( Duration duration,  Duration typicalDuration,  int distanceM,  List<LatLngPoint> points,  String via,  List<TrafficSegment> traffic,  bool recommended,  List<RouteStep> steps)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( Duration duration,  Duration typicalDuration,  int distanceM,  List<LatLngPoint> points,  String via,  List<TrafficSegment> traffic,  bool recommended,  List<RouteStep> steps,  bool hasTolls)?  $default,) {final _that = this;
 switch (_that) {
 case _RouteOption() when $default != null:
-return $default(_that.duration,_that.typicalDuration,_that.distanceM,_that.points,_that.via,_that.traffic,_that.recommended,_that.steps);case _:
+return $default(_that.duration,_that.typicalDuration,_that.distanceM,_that.points,_that.via,_that.traffic,_that.recommended,_that.steps,_that.hasTolls);case _:
   return null;
 
 }
@@ -797,7 +1069,7 @@ return $default(_that.duration,_that.typicalDuration,_that.distanceM,_that.point
 
 
 class _RouteOption extends RouteOption {
-  const _RouteOption({required this.duration, required this.typicalDuration, required this.distanceM, required  List<LatLngPoint> points, this.via = '',  List<TrafficSegment> traffic = const [], this.recommended = false,  List<RouteStep> steps = const []}): _points = points,_traffic = traffic,_steps = steps,super._();
+  const _RouteOption({required this.duration, required this.typicalDuration, required this.distanceM, required  List<LatLngPoint> points, this.via = '',  List<TrafficSegment> traffic = const [], this.recommended = false,  List<RouteStep> steps = const [], this.hasTolls = false}): _points = points,_traffic = traffic,_steps = steps,super._();
   
 
 /// With traffic, as the provider expects it now.
@@ -832,6 +1104,8 @@ class _RouteOption extends RouteOption {
   return EqualUnmodifiableListView(_steps);
 }
 
+/// The provider says the route uses a toll road.
+@override@JsonKey() final  bool hasTolls;
 
 /// Create a copy of RouteOption
 /// with the given fields replaced by the non-null parameter values.
@@ -843,18 +1117,18 @@ _$RouteOptionCopyWith<_RouteOption> get copyWith => __$RouteOptionCopyWithImpl<_
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _RouteOption&&(identical(other.duration, duration) || other.duration == duration)&&(identical(other.typicalDuration, typicalDuration) || other.typicalDuration == typicalDuration)&&(identical(other.distanceM, distanceM) || other.distanceM == distanceM)&&const DeepCollectionEquality().equals(other.points, _points)&&(identical(other.via, via) || other.via == via)&&const DeepCollectionEquality().equals(other.traffic, _traffic)&&(identical(other.recommended, recommended) || other.recommended == recommended)&&const DeepCollectionEquality().equals(other.steps, _steps));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _RouteOption&&(identical(other.duration, duration) || other.duration == duration)&&(identical(other.typicalDuration, typicalDuration) || other.typicalDuration == typicalDuration)&&(identical(other.distanceM, distanceM) || other.distanceM == distanceM)&&const DeepCollectionEquality().equals(other.points, _points)&&(identical(other.via, via) || other.via == via)&&const DeepCollectionEquality().equals(other.traffic, _traffic)&&(identical(other.recommended, recommended) || other.recommended == recommended)&&const DeepCollectionEquality().equals(other.steps, _steps)&&(identical(other.hasTolls, hasTolls) || other.hasTolls == hasTolls));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,duration,typicalDuration,distanceM,const DeepCollectionEquality().hash(_points),via,const DeepCollectionEquality().hash(_traffic),recommended,const DeepCollectionEquality().hash(_steps));
+    return Object.hash(runtimeType,duration,typicalDuration,distanceM,const DeepCollectionEquality().hash(_points),via,const DeepCollectionEquality().hash(_traffic),recommended,const DeepCollectionEquality().hash(_steps),hasTolls);
 }
 
 @override
 String toString() {
-    return 'RouteOption(duration: $duration, typicalDuration: $typicalDuration, distanceM: $distanceM, points: $points, via: $via, traffic: $traffic, recommended: $recommended, steps: $steps)';
+    return 'RouteOption(duration: $duration, typicalDuration: $typicalDuration, distanceM: $distanceM, points: $points, via: $via, traffic: $traffic, recommended: $recommended, steps: $steps, hasTolls: $hasTolls)';
 }
 
 
@@ -865,7 +1139,7 @@ abstract mixin class _$RouteOptionCopyWith<$Res> implements $RouteOptionCopyWith
   factory _$RouteOptionCopyWith(_RouteOption value, $Res Function(_RouteOption) _then) = __$RouteOptionCopyWithImpl;
 @override @useResult
 $Res call({
- Duration duration, Duration typicalDuration, int distanceM, List<LatLngPoint> points, String via, List<TrafficSegment> traffic, bool recommended, List<RouteStep> steps
+ Duration duration, Duration typicalDuration, int distanceM, List<LatLngPoint> points, String via, List<TrafficSegment> traffic, bool recommended, List<RouteStep> steps, bool hasTolls
 });
 
 
@@ -882,7 +1156,7 @@ class __$RouteOptionCopyWithImpl<$Res>
 
 /// Create a copy of RouteOption
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? duration = null,Object? typicalDuration = null,Object? distanceM = null,Object? points = null,Object? via = null,Object? traffic = null,Object? recommended = null,Object? steps = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? duration = null,Object? typicalDuration = null,Object? distanceM = null,Object? points = null,Object? via = null,Object? traffic = null,Object? recommended = null,Object? steps = null,Object? hasTolls = null,}) {
   return _then(_RouteOption(
 duration: null == duration ? _self.duration : duration // ignore: cast_nullable_to_non_nullable
 as Duration,typicalDuration: null == typicalDuration ? _self.typicalDuration : typicalDuration // ignore: cast_nullable_to_non_nullable
@@ -892,7 +1166,8 @@ as List<LatLngPoint>,via: null == via ? _self.via : via // ignore: cast_nullable
 as String,traffic: null == traffic ? _self._traffic : traffic // ignore: cast_nullable_to_non_nullable
 as List<TrafficSegment>,recommended: null == recommended ? _self.recommended : recommended // ignore: cast_nullable_to_non_nullable
 as bool,steps: null == steps ? _self._steps : steps // ignore: cast_nullable_to_non_nullable
-as List<RouteStep>,
+as List<RouteStep>,hasTolls: null == hasTolls ? _self.hasTolls : hasTolls // ignore: cast_nullable_to_non_nullable
+as bool,
   ));
 }
 

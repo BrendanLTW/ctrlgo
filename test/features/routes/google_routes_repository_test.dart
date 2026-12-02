@@ -169,13 +169,93 @@ void main() {
       expect(body['destination'], {'placeId': 'fixture-suria-klcc'});
     });
 
-    test('walk leaves traffic out', () async {
-      await repo.routes(from: _from, to: _to, mode: TravelMode.walk);
+    test('walk leaves traffic and avoidances out', () async {
+      await repo.routes(
+        from: _from,
+        to: _to,
+        mode: TravelMode.walk,
+        prefs: const RoutePrefs(avoidTolls: true),
+      );
 
       final body = adapter.last!.data as Map<String, dynamic>;
       expect(body['travelMode'], 'WALK');
       expect(body.containsKey('routingPreference'), isFalse);
       expect(body.containsKey('extraComputations'), isFalse);
+      expect(body.containsKey('routeModifiers'), isFalse);
+    });
+
+    test('motorcycle is two-wheeler, with traffic', () async {
+      await repo.routes(from: _from, to: _to, mode: TravelMode.motorcycle);
+
+      final body = adapter.last!.data as Map<String, dynamic>;
+      expect(body['travelMode'], 'TWO_WHEELER');
+      expect(body['routingPreference'], 'TRAFFIC_AWARE');
+    });
+
+    test('avoid flags reach the request', () async {
+      await repo.routes(
+        from: _from,
+        to: _to,
+        mode: TravelMode.car,
+        prefs: const RoutePrefs(avoidTolls: true, avoidFerries: true),
+      );
+
+      final body = adapter.last!.data as Map<String, dynamic>;
+      expect(body['routeModifiers'], {
+        'avoidTolls': true,
+        'avoidHighways': false,
+        'avoidFerries': true,
+      });
+    });
+
+    test('asks for warnings, where the toll flag comes from', () {
+      expect(GoogleRoutesRepository.fieldMask, contains('routes.warnings'));
+    });
+  });
+
+  // Recorded live (2026-12-02) with the same request and field mask: see
+  // test_fixtures/README.md.
+  group('recorded Malaysia responses', () {
+    List<RouteOption> fixture(String name) =>
+        parseRoutes(fixtureJson('routes/$name.json'));
+
+    test('car routes are flagged as using tolls', () {
+      final car = fixture('car_recorded_bangsar_south_klcc');
+      expect(car, hasLength(3));
+      expect(car.every((r) => r.hasTolls), isTrue);
+    });
+
+    test('motorcycle routes have none, and differ from the car', () {
+      final moto = fixture('motorcycle_bangsar_south_klcc');
+      final car = fixture('car_recorded_bangsar_south_klcc');
+      expect(moto, hasLength(3));
+      expect(moto.any((r) => r.hasTolls), isFalse);
+      expect(
+        moto.map((r) => r.via).toSet(),
+        isNot(car.map((r) => r.via).toSet()),
+      );
+    });
+
+    test('Avoid tolls changes the routes, but Google still flags tolls', () {
+      final plain = fixture('car_recorded_bangsar_south_klcc');
+      final avoid = fixture('car_avoid_tolls_bangsar_south_klcc');
+      // Different options come back...
+      expect(
+        avoid.map((r) => (r.via, r.distanceM)).toSet(),
+        isNot(plain.map((r) => (r.via, r.distanceM)).toSet()),
+      );
+      expect(
+        avoid.first.duration,
+        greaterThan(plain.first.duration),
+        reason: 'avoiding costs time',
+      );
+      // ...yet every one still has tolls in Malaysia, which is why the app
+      // shows a tag and a note rather than promising RM 0.00.
+      expect(avoid.every((r) => r.hasTolls), isTrue);
+    });
+
+    test('a route with no warnings has no tolls', () {
+      expect(fixture('car_bangsar_south_klcc').any((r) => r.hasTolls), isFalse);
     });
   });
 }

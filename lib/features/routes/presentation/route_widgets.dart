@@ -38,6 +38,7 @@ class ModeSelector extends StatelessWidget {
           children: [
             for (final (m, icon, label) in [
               (TravelMode.car, CtIcon.car, l10n.modeCar),
+              (TravelMode.motorcycle, CtIcon.motorcycle, l10n.modeMotorcycle),
               (TravelMode.walk, CtIcon.walk, l10n.modeWalk),
             ])
               Expanded(
@@ -136,7 +137,10 @@ class RouteOptionCard extends StatelessWidget {
       container: true,
       button: true,
       selected: selected,
-      label: l10n.routeLabel(index + 1, time, distance, trafficText),
+      label: [
+        l10n.routeLabel(index + 1, time, distance, trafficText),
+        if (route.hasTolls) l10n.routeHasTolls,
+      ].join(', '),
       excludeSemantics: true,
       child: Padding(
         padding: const EdgeInsets.fromLTRB(
@@ -175,6 +179,10 @@ class RouteOptionCard extends StatelessWidget {
                         style: CtText.chip.copyWith(color: c.muted),
                       ),
                       const Spacer(),
+                      if (route.hasTolls) ...[
+                        _Tag(l10n.tollsTag, tone: tones.orange),
+                        const SizedBox(width: 6),
+                      ],
                       _Tag(
                         isFastest ? l10n.fastest : l10n.slowerBy(extra),
                         tone: tagTone,

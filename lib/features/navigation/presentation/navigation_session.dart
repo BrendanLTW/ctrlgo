@@ -8,6 +8,7 @@ import 'package:ctrlgo/features/navigation/domain/guidance_engine.dart';
 import 'package:ctrlgo/features/navigation/domain/rerouting.dart';
 import 'package:ctrlgo/features/navigation/domain/speed.dart';
 import 'package:ctrlgo/features/routes/domain/route_option.dart';
+import 'package:ctrlgo/features/routes/presentation/route_prefs_controller.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart'
     show ProviderSubscription;
@@ -241,6 +242,8 @@ class NavigationSession extends _$NavigationSession {
             from: Waypoint.at(fix.lat, fix.lng),
             to: before.to,
             mode: before.mode,
+            // The way back keeps to what you asked to avoid.
+            prefs: ref.read(routePrefsControllerProvider),
           );
       final current = state;
       // Ended, or a different drive started, while we waited.

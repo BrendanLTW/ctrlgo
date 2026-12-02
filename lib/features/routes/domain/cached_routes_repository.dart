@@ -24,6 +24,7 @@ class CachedRoutesRepository implements RoutesRepository {
           Waypoint from,
           Waypoint to,
           TravelMode mode,
+          RoutePrefs prefs,
           DateTime at,
           List<RouteOption> routes,
         })
@@ -34,14 +35,32 @@ class CachedRoutesRepository implements RoutesRepository {
     required Waypoint from,
     required Waypoint to,
     required TravelMode mode,
+    RoutePrefs prefs = const RoutePrefs(),
   }) async {
     final now = _clock.now();
     _entries.removeWhere((e) => now.difference(e.at) >= ttl);
     for (final e in _entries) {
-      if (e.to == to && e.mode == mode && _same(e.from, from)) return e.routes;
+      if (e.to == to &&
+          e.mode == mode &&
+          e.prefs == prefs &&
+          _same(e.from, from)) {
+        return e.routes;
+      }
     }
-    final routes = await _inner.routes(from: from, to: to, mode: mode);
-    _entries.add((from: from, to: to, mode: mode, at: now, routes: routes));
+    final routes = await _inner.routes(
+      from: from,
+      to: to,
+      mode: mode,
+      prefs: prefs,
+    );
+    _entries.add((
+      from: from,
+      to: to,
+      mode: mode,
+      prefs: prefs,
+      at: now,
+      routes: routes,
+    ));
     return routes;
   }
 

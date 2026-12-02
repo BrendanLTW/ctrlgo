@@ -36,6 +36,7 @@ class _Reroutes implements RoutesRepository {
     required Waypoint from,
     required Waypoint to,
     required TravelMode mode,
+    RoutePrefs prefs = const RoutePrefs(),
   }) async {
     calls.add(from);
     if (failWith case final e?) throw e;

@@ -84,7 +84,7 @@ Each criterion is testable as written and doubles as a test case. Story IDs map 
 
 **US-5 Set route preferences.** As a user, I want to avoid tolls, highways or ferries.
 - Preferences apply to all new routes and are shown as a chip on the route sheet.
-- Each route shows an estimated toll total; avoiding tolls shows RM 0.00.
+- Each driving route shows whether Google says it uses a toll road. No RM estimate: Google returns no toll prices for Malaysia, and avoiding tolls is best effort (checked 2026-12-02).
 - Motorcycle mode never routes onto roads that ban motorcycles.
 
 **US-6 Take public transport.** As a car-free user, I want transit routes I can trust.
@@ -180,7 +180,7 @@ P0 is the minimum shippable app, P1 completes the public launch, P2 holds stretc
 | FR-09 | Friends on the map with distance, ETA and last-update age | US-11 | P0 |
 | FR-10 | Privacy screen and location permission flows, including the denied state | US-18 | P0 |
 | FR-11 | Light and dark themes; loading, empty, error and offline states for every screen | All | P0 |
-| FR-12 | Motorcycle mode and route preferences (avoid tolls, highways, ferries), toll estimate | US-5 | P1 |
+| FR-12 | Motorcycle mode and route preferences (avoid tolls, highways, ferries), toll tag | US-5 | P1 |
 | FR-13 | Public transport routes, step view, interchanges, live departures | US-6 | P1 |
 | FR-14 | Service disruption banners on transit lines | US-6 | P1 |
 | FR-15 | Voice guidance, speed limit (Roads API) and speeding alert | US-3 | P1 |
@@ -331,7 +331,7 @@ The biggest risks are API cost and the complexity of background location, not th
 
 **Open questions**
 
-- [ ] Confirm two-wheeler routing and toll info coverage for Malaysia in the Routes API, or fall back to car routes with motorway avoidance.
+- [x] Confirm two-wheeler routing and toll info coverage for Malaysia in the Routes API, or fall back to car routes with motorway avoidance. **Two-wheeler routing works; toll prices don't** (2026-12-02): `tollInfo` is empty and every car route, even with avoidTolls, carries a "This route has tolls" warning. The app shows a tag from that warning and a note, never an amount.
 - [ ] Which source gives line-level disruption alerts for Rapid KL and KTM? (Live positions exist in data.gov.my GTFS-realtime; alerts may not.)
 - [ ] Parking prices: no public API. Curate a small dataset for KLCC and Bangsar, or drop prices and show only locations?
 - [ ] Keep Google Maps for display and accept no offline areas, or move to Mapbox or MapLibre?

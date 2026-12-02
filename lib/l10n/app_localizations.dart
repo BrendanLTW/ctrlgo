@@ -2031,6 +2031,114 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'ETA sharing with {who} ended when you arrived. Your live location is no longer shared.'**
   String etaSharingEnded(String who);
+
+  /// No description provided for @modeMotorcycle.
+  ///
+  /// In en, this message translates to:
+  /// **'Motorcycle'**
+  String get modeMotorcycle;
+
+  /// No description provided for @routeOptions.
+  ///
+  /// In en, this message translates to:
+  /// **'Route options'**
+  String get routeOptions;
+
+  /// No description provided for @vehicle.
+  ///
+  /// In en, this message translates to:
+  /// **'Vehicle'**
+  String get vehicle;
+
+  /// No description provided for @avoid.
+  ///
+  /// In en, this message translates to:
+  /// **'Avoid'**
+  String get avoid;
+
+  /// No description provided for @avoidTolls.
+  ///
+  /// In en, this message translates to:
+  /// **'Tolls'**
+  String get avoidTolls;
+
+  /// No description provided for @avoidTollsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Best effort: Google can’t always avoid tolls in Malaysia'**
+  String get avoidTollsBody;
+
+  /// No description provided for @avoidHighways.
+  ///
+  /// In en, this message translates to:
+  /// **'Highways'**
+  String get avoidHighways;
+
+  /// No description provided for @avoidHighwaysBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Uses city roads; usually slower'**
+  String get avoidHighwaysBody;
+
+  /// No description provided for @avoidFerries.
+  ///
+  /// In en, this message translates to:
+  /// **'Ferries'**
+  String get avoidFerries;
+
+  /// No description provided for @avoidFerriesBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Rare in the Klang Valley'**
+  String get avoidFerriesBody;
+
+  /// No description provided for @avoidLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Avoid {what}'**
+  String avoidLabel(String what);
+
+  /// No description provided for @motorcycleNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Motorcycle routes come from Google’s two-wheeler routing, which keeps bikes off roads closed to them.'**
+  String get motorcycleNote;
+
+  /// No description provided for @tollsOnTrip.
+  ///
+  /// In en, this message translates to:
+  /// **'Tolls on this trip'**
+  String get tollsOnTrip;
+
+  /// No description provided for @routeHasTolls.
+  ///
+  /// In en, this message translates to:
+  /// **'This route uses a toll road'**
+  String get routeHasTolls;
+
+  /// No description provided for @routeNoTolls.
+  ///
+  /// In en, this message translates to:
+  /// **'Google shows no toll roads on this route'**
+  String get routeNoTolls;
+
+  /// No description provided for @tollsUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a driving route to see its tolls'**
+  String get tollsUnknown;
+
+  /// No description provided for @tollNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Google doesn’t give toll prices in Malaysia, so ctrlGo shows whether a route has tolls, not how much. Tap Done to recalculate routes.'**
+  String get tollNote;
+
+  /// No description provided for @tollsTag.
+  ///
+  /// In en, this message translates to:
+  /// **'Tolls'**
+  String get tollsTag;
 }
 
 class _AppLocalizationsDelegate

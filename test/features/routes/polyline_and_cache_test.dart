@@ -24,6 +24,7 @@ class _Routes implements RoutesRepository {
     required Waypoint from,
     required Waypoint to,
     required TravelMode mode,
+    RoutePrefs prefs = const RoutePrefs(),
   }) async {
     calls++;
     if (failWith case final e?) throw e;
@@ -72,7 +73,15 @@ void main() {
       Waypoint from = const Waypoint.at(3.1105, 101.6660),
       Waypoint to = const Waypoint.place('suria'),
       TravelMode mode = TravelMode.car,
-    }) => cached.routes(from: from, to: to, mode: mode);
+      RoutePrefs prefs = const RoutePrefs(),
+    }) => cached.routes(from: from, to: to, mode: mode, prefs: prefs);
+
+    test('different avoid settings are different trips', () async {
+      await ask();
+      await ask(prefs: const RoutePrefs(avoidTolls: true));
+      await ask(prefs: const RoutePrefs(avoidTolls: true));
+      expect(inner.calls, 2);
+    });
 
     test('the same trip within 60 s is one request', () async {
       await ask();

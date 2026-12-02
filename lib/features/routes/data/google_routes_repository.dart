@@ -14,6 +14,7 @@ class GoogleRoutesRepository implements RoutesRepository {
   static const fieldMask =
       'routes.duration,routes.staticDuration,routes.distanceMeters,'
       'routes.polyline.encodedPolyline,routes.description,routes.routeLabels,'
+      'routes.warnings,'
       'routes.travelAdvisory.speedReadingIntervals,'
       'routes.legs.steps.navigationInstruction,'
       'routes.legs.steps.distanceMeters,'
@@ -28,8 +29,9 @@ class GoogleRoutesRepository implements RoutesRepository {
     required Waypoint from,
     required Waypoint to,
     required TravelMode mode,
+    RoutePrefs prefs = const RoutePrefs(),
   }) async {
-    final drive = mode == TravelMode.car;
+    final drive = mode.drives;
     final response = await _dio.post<Map<String, dynamic>>(
       url,
       options: Options(
@@ -42,11 +44,22 @@ class GoogleRoutesRepository implements RoutesRepository {
       data: {
         'origin': _waypoint(from),
         'destination': _waypoint(to),
-        'travelMode': drive ? 'DRIVE' : 'WALK',
-        // Traffic only applies to driving, and the API rejects it for WALK.
+        'travelMode': switch (mode) {
+          TravelMode.car => 'DRIVE',
+          // Malaysia has two-wheeler routes (checked 2026-12-02).
+          TravelMode.motorcycle => 'TWO_WHEELER',
+          TravelMode.walk => 'WALK',
+        },
+        // Traffic and avoidances only apply on the road; the API rejects
+        // them for WALK.
         if (drive) ...{
           'routingPreference': 'TRAFFIC_AWARE',
           'extraComputations': ['TRAFFIC_ON_POLYLINE'],
+          'routeModifiers': {
+            'avoidTolls': prefs.avoidTolls,
+            'avoidHighways': prefs.avoidHighways,
+            'avoidFerries': prefs.avoidFerries,
+          },
         },
         'computeAlternativeRoutes': true,
         'languageCode': 'en',
@@ -92,6 +105,10 @@ RouteOption _route(Map<String, dynamic> r) {
     steps: _steps(r, points),
     via: r['description'] as String? ?? '',
     recommended: labels.contains('DEFAULT_ROUTE'),
+    // No toll field for Malaysia, only this warning (in the English the
+    // request asks for); tollInfo comes back empty.
+    hasTolls: [...?(r['warnings'] as List?)?.cast<String>()]
+        .any((w) => w.toLowerCase().contains('toll')),
     traffic: [
       for (final i in [
         ...?advisory['speedReadingIntervals'] as List?,

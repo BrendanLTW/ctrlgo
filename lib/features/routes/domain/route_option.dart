@@ -5,7 +5,26 @@ part 'route_option.freezed.dart';
 typedef LatLngPoint = ({double lat, double lng});
 
 /// Car and walk now (FR-03); motorcycle and transit arrive in Phase 4.
-enum TravelMode { car, walk }
+enum TravelMode {
+  car,
+  motorcycle,
+  walk;
+
+  /// On the road with traffic, tolls and highways (not walking).
+  bool get drives => this != walk;
+}
+
+/// What to keep off a driving route (US-5), sent to the provider. Best
+/// effort: in Malaysia Google can't always avoid tolls (checked
+/// 2026-12-02), so the app never promises a toll-free route.
+@freezed
+abstract class RoutePrefs with _$RoutePrefs {
+  const factory({
+    @Default(false) bool avoidTolls,
+    @Default(false) bool avoidHighways,
+    @Default(false) bool avoidFerries,
+  }) = _RoutePrefs;
+}
 
 /// Where a route starts or ends: a coordinate, or a place from search by
 /// its provider id (no coordinates needed).
@@ -82,6 +101,9 @@ abstract class RouteOption with _$RouteOption {
 
     /// Turn by turn, in order; the first is the departure.
     @Default([]) List<RouteStep> steps,
+
+    /// The provider says the route uses a toll road.
+    @Default(false) bool hasTolls,
   }) = _RouteOption;
   const new _();
 
@@ -104,5 +126,6 @@ abstract interface class RoutesRepository {
     required Waypoint from,
     required Waypoint to,
     required TravelMode mode,
+    RoutePrefs prefs = const RoutePrefs(),
   });
 }

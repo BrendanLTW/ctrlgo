@@ -1189,4 +1189,63 @@ class AppLocalizationsEn extends AppLocalizations {
   String etaSharingEnded(String who) {
     return 'ETA sharing with $who ended when you arrived. Your live location is no longer shared.';
   }
+
+  @override
+  String get modeMotorcycle => 'Motorcycle';
+
+  @override
+  String get routeOptions => 'Route options';
+
+  @override
+  String get vehicle => 'Vehicle';
+
+  @override
+  String get avoid => 'Avoid';
+
+  @override
+  String get avoidTolls => 'Tolls';
+
+  @override
+  String get avoidTollsBody =>
+      'Best effort: Google can’t always avoid tolls in Malaysia';
+
+  @override
+  String get avoidHighways => 'Highways';
+
+  @override
+  String get avoidHighwaysBody => 'Uses city roads; usually slower';
+
+  @override
+  String get avoidFerries => 'Ferries';
+
+  @override
+  String get avoidFerriesBody => 'Rare in the Klang Valley';
+
+  @override
+  String avoidLabel(String what) {
+    return 'Avoid $what';
+  }
+
+  @override
+  String get motorcycleNote =>
+      'Motorcycle routes come from Google’s two-wheeler routing, which keeps bikes off roads closed to them.';
+
+  @override
+  String get tollsOnTrip => 'Tolls on this trip';
+
+  @override
+  String get routeHasTolls => 'This route uses a toll road';
+
+  @override
+  String get routeNoTolls => 'Google shows no toll roads on this route';
+
+  @override
+  String get tollsUnknown => 'Pick a driving route to see its tolls';
+
+  @override
+  String get tollNote =>
+      'Google doesn’t give toll prices in Malaysia, so ctrlGo shows whether a route has tolls, not how much. Tap Done to recalculate routes.';
+
+  @override
+  String get tollsTag => 'Tolls';
 }

@@ -20,6 +20,8 @@ import 'package:ctrlgo/features/routes/domain/route_option.dart';
 import 'package:ctrlgo/features/routes/presentation/route_destination.dart';
 import 'package:ctrlgo/features/routes/presentation/route_markers.dart';
 import 'package:ctrlgo/features/routes/presentation/route_options_provider.dart';
+import 'package:ctrlgo/features/routes/presentation/route_prefs_controller.dart';
+import 'package:ctrlgo/features/routes/presentation/route_prefs_screen.dart';
 import 'package:ctrlgo/features/routes/presentation/route_widgets.dart';
 import 'package:ctrlgo/features/sharing/presentation/share_sheet.dart';
 import 'package:ctrlgo/l10n/l10n.dart';
@@ -41,7 +43,8 @@ class RoutesScreen extends ConsumerStatefulWidget {
 }
 
 class _RoutesScreenState extends ConsumerState<RoutesScreen> {
-  TravelMode _mode = TravelMode.car;
+  // Driving opens on your vehicle (RoutePrefs).
+  late TravelMode _mode = ref.read(defaultVehicleProvider);
   var _swapped = false;
   var _selected = 0;
 
@@ -56,6 +59,11 @@ class _RoutesScreenState extends ConsumerState<RoutesScreen> {
       from: _swapped ? widget.destination.waypoint : here,
       to: _swapped ? here : widget.destination.waypoint,
       mode: _mode,
+      // Walking has nothing to avoid; keeping it out also keeps one cache
+      // entry for walking whatever the switches say.
+      prefs: _mode.drives
+          ? ref.read(routePrefsControllerProvider)
+          : const RoutePrefs(),
     ),
     null => null,
   };
@@ -137,6 +145,7 @@ class _RoutesScreenState extends ConsumerState<RoutesScreen> {
       final fix = ref.watch(currentPositionProvider).value;
       if (fix != null) _here = Waypoint.at(fix.lat, fix.lng);
     }
+    ref.watch(routePrefsControllerProvider);
     final query = _query;
     if (query != null) {
       ref.listen(routeOptionsProvider(query), (_, next) {
@@ -177,6 +186,15 @@ class _RoutesScreenState extends ConsumerState<RoutesScreen> {
               destination: widget.destination.name,
               swapped: _swapped,
               onSwap: () => setState(() => _swapped = !_swapped),
+              onOptions: () => context.push(
+                routePrefsRoute(
+                  hasTolls: switch (routes.value) {
+                    final r? when r.isNotEmpty && _mode.drives =>
+                      r[_selected.clamp(0, r.length - 1)].hasTolls,
+                    _ => null,
+                  },
+                ),
+              ),
             ),
           ),
           Positioned(
@@ -336,11 +354,13 @@ class _Header extends StatelessWidget {
     required this.destination,
     required this.swapped,
     required this.onSwap,
+    required this.onOptions,
   });
 
   final String destination;
   final bool swapped;
   final VoidCallback onSwap;
+  final VoidCallback onOptions;
 
   @override
   Widget build(BuildContext context) {
@@ -382,6 +402,11 @@ class _Header extends StatelessWidget {
                   if (swapped) you else there,
                 ],
               ),
+            ),
+            IconButton(
+              tooltip: l10n.routeOptions,
+              onPressed: onOptions,
+              icon: CtIconView(CtIcon.sliders, size: 22, color: c.ink),
             ),
             Semantics(
               button: true,

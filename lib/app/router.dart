@@ -10,6 +10,7 @@ import 'package:ctrlgo/features/map/presentation/explore_screen.dart';
 import 'package:ctrlgo/features/navigation/presentation/arrived_screen.dart';
 import 'package:ctrlgo/features/navigation/presentation/navigate_screen.dart';
 import 'package:ctrlgo/features/routes/presentation/route_destination.dart';
+import 'package:ctrlgo/features/routes/presentation/route_prefs_screen.dart';
 import 'package:ctrlgo/features/routes/presentation/routes_screen.dart';
 import 'package:ctrlgo/features/saved/domain/saved_place.dart';
 import 'package:ctrlgo/features/saved/presentation/place_edit_screen.dart';
@@ -58,6 +59,16 @@ GoRouter buildRouter({Widget Function(AppTab tab) tabRoot = _tabRoot}) {
       ),
       GoRoute(path: scanPath, builder: (_, _) => const ScanScreen()),
       GoRoute(path: privacyPath, builder: (_, _) => const PrivacyScreen()),
+      GoRoute(
+        path: routePrefsPath,
+        builder: (_, state) => RoutePrefsScreen(
+          hasTolls: switch (state.uri.queryParameters['tolls']) {
+            'true' => true,
+            'false' => false,
+            _ => null,
+          },
+        ),
+      ),
       GoRoute(
         path: liveMapPath,
         builder: (_, state) =>

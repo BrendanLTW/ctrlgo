@@ -73,7 +73,7 @@ final class RouteOptionsProvider
   }
 }
 
-String _$routeOptionsHash() => r'31a8c3a3e37fe8318665fc7ca1ab9715d58aba13';
+String _$routeOptionsHash() => r'ab82bda03861efd3eebd62f1b02e002eeee4b0c6';
 
 /// The options for [query]. No automatic retry: each attempt is a paid
 /// request, and NoRoute has a Try again that calls `ref.invalidate`.

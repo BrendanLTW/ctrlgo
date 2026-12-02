@@ -881,5 +881,30 @@
         "type": "String"
       }
     }
-  }
+  },
+  "modeMotorcycle": "Motorcycle",
+  "routeOptions": "Route options",
+  "vehicle": "Vehicle",
+  "avoid": "Avoid",
+  "avoidTolls": "Tolls",
+  "avoidTollsBody": "Best effort: Google can’t always avoid tolls in Malaysia",
+  "avoidHighways": "Highways",
+  "avoidHighwaysBody": "Uses city roads; usually slower",
+  "avoidFerries": "Ferries",
+  "avoidFerriesBody": "Rare in the Klang Valley",
+  "avoidLabel": "Avoid {what}",
+  "@avoidLabel": {
+    "placeholders": {
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "motorcycleNote": "Motorcycle routes come from Google’s two-wheeler routing, which keeps bikes off roads closed to them.",
+  "tollsOnTrip": "Tolls on this trip",
+  "routeHasTolls": "This route uses a toll road",
+  "routeNoTolls": "Google shows no toll roads on this route",
+  "tollsUnknown": "Pick a driving route to see its tolls",
+  "tollNote": "Google doesn’t give toll prices in Malaysia, so ctrlGo shows whether a route has tolls, not how much. Tap Done to recalculate routes.",
+  "tollsTag": "Tolls"
 }

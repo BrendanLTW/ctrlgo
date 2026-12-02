@@ -1,0 +1,942 @@
+{
+  "routes": [
+    {
+      "legs": [
+        {
+          "steps": [
+            {
+              "distanceMeters": 135,
+              "startLocation": {
+                "latLng": {
+                  "latitude": 3.110236,
+                  "longitude": 101.6660003
+                }
+              },
+              "navigationInstruction": {
+                "maneuver": "DEPART",
+                "instructions": "Head east"
+              }
+            },
+            {
+              "distanceMeters": 124,
+              "startLocation": {
+                "latLng": {
+                  "latitude": 3.1109852,
+                  "longitude": 101.6665146
+                }
+              },
+              "navigationInstruction": {
+                "maneuver": "ROUNDABOUT_LEFT",
+                "instructions": "At the roundabout, take the 3rd exit"
+              }
+            },
+            {
+              "distanceMeters": 268,
+              "startLocation": {
+                "latLng": {
+                  "latitude": 3.1100977,
+                  "longitude": 101.66668489999999
+                }
+              },
+              "navigationInstruction": {
+                "maneuver": "TURN_LEFT",
+                "instructions": "Turn left onto Jalan Kerinchi"
+              }
+            },
+            {
+              "distanceMeters": 840,
+              "startLocation": {
+                "latLng": {
+                  "latitude": 3.1087952999999997,
+                  "longitude": 101.6682397
+                }
+              },
+              "navigationInstruction": {
+                "maneuver": "TURN_LEFT",
+                "instructions": "Turn left onto Jalan Pantai Permai"
+              }
+            },
+            {
+              "distanceMeters": 1438,
+              "startLocation": {
+                "latLng": {
+                  "latitude": 3.1049441,
+                  "longitude": 101.6723411
+                }
+              },
+              "navigationInstruction": {
+                "maneuver": "MERGE",
+                "instructions": "Merge onto Lebuhraya Baru Pantai/E10\nToll road"
+              }
+            },
+            {
+              "distanceMeters": 760,
+              "startLocation": {
+                "latLng": {
+                  "latitude": 3.0930495,
+                  "longitude": 101.671056
+                }
+              },
+              "navigationInstruction": {
+                "maneuver": "RAMP_RIGHT",
+                "instructions": "Take the exit on the right toward Seremban/Sungai Besi/Kuchai Lama\nToll road"
+              }
+            },
+            {
+              "distanceMeters": 1660,
+              "startLocation": {
+                "latLng": {
+                  "latitude": 3.0942021,
+                  "longitude": 101.6723085
+                }
+              },
+              "navigationInstruction": {
+                "maneuver": "MERGE",
+                "instructions": "Merge onto Lebuhraya Baru Pantai/E10\nToll road"
+              }
+            },
+            {
+              "distanceMeters": 633,
+              "startLocation": {
+                "latLng": {
+                  "latitude": 3.094393,
+                  "longitude": 101.6871994
+                }
+              },
+              "navigationInstruction": {
+                "maneuver": "STRAIGHT",
+                "instructions": "Take the ramp to E2/Seremban/Johor Bahru"
+              }
+            },
+            {
+              "distanceMeters": 599,
+              "startLocation": {
+                "latLng": {
+                  "latitude": 3.0946903,
+                  "longitude": 101.6928771
+                }
+              },
+              "navigationInstruction": {
+                "maneuver": "RAMP_LEFT",
+                "instructions": "Slight left onto the ramp to Petaling Jaya"
+              }
+            },
+            {
+              "distanceMeters": 322,
+              "startLocation": {
+                "latLng": {
+                  "latitude": 3.0984148,
+                  "longitude": 101.6955041
+                }
+              },
+              "navigationInstruction": {
+                "maneuver": "STRAIGHT",
+                "instructions": "Take the ramp to Lebuhraya Kuala Lumpur - Seremban/E37"
+              }
+            },
+            {
+              "distanceMeters": 112,
+              "startLocation": {
+                "latLng": {
+                  "latitude": 3.1010526,
+                  "longitude": 101.6966071
+                }
+              },
+              "navigationInstruction": {
+                "maneuver": "STRAIGHT",
+                "instructions": "Take the ramp to Cheras/Pusat Bandaraya/Jln. Tun Razak/E1/Ipoh"
+              }
+            },
+            {
+              "distanceMeters": 439,
+              "startLocation": {
+                "latLng": {
+                  "latitude": 3.1018969999999997,
+                  "longitude": 101.6971502
+                }
+              },
+              "navigationInstruction": {
+                "maneuver": "STRAIGHT",
+                "instructions": "Take the ramp onto Lebuhraya Kuala Lumpur - Seremban/E37"
+              }
+            },
+            {
+              "distanceMeters": 4558,
+              "startLocation": {
+                "latLng": {
+                  "latitude": 3.1050993000000005,
+                  "longitude": 101.6994426
+                }
+              },
+              "navigationInstruction": {
+                "maneuver": "TURN_RIGHT",
+                "instructions": "Keep right to continue on SMART Hwy/E38, follow signs for Jln. Tun Razak/Jln. Sultan Ismail\nToll road"
+              }
+            },
+            {
+              "distanceMeters": 747,
+              "startLocation": {
+                "latLng": {
+                  "latitude": 3.1376891,
+                  "longitude": 101.72081179999999
+                }
+              },
+              "navigationInstruction": {
+                "maneuver": "TURN_RIGHT",
+                "instructions": "Keep right to continue on Lebuhraya SMART/Terowong SMART/E38\nToll road"
+              }
+            },
+            {
+              "distanceMeters": 1362,
+              "startLocation": {
+                "latLng": {
+                  "latitude": 3.1441917,
+                  "longitude": 101.7216152
+                }
+              },
+              "navigationInstruction": {
+                "maneuver": "NAME_CHANGE",
+                "instructions": "Continue onto Jln Tun Razak"
+              }
+            },
+            {
+              "distanceMeters": 260,
+              "startLocation": {
+                "latLng": {
+                  "latitude": 3.1559568,
+                  "longitude": 101.7214424
+                }
+              },
+              "navigationInstruction": {
+                "maneuver": "TURN_LEFT",
+                "instructions": "Turn left onto Lorong Kuda (signs for KLCC)"
+              }
+            },
+            {
+              "distanceMeters": 113,
+              "startLocation": {
+                "latLng": {
+                  "latitude": 3.1558034999999998,
+                  "longitude": 101.7191465
+                }
+              },
+              "navigationInstruction": {
+                "maneuver": "TURN_SLIGHT_RIGHT",
+                "instructions": "Slight right toward KLCC Tunl"
+              }
+            },
+            {
+              "distanceMeters": 787,
+              "startLocation": {
+                "latLng": {
+                  "latitude": 3.155783,
+                  "longitude": 101.7181317
+                }
+              },
+              "navigationInstruction": {
+                "maneuver": "NAME_CHANGE",
+                "instructions": "Continue onto KLCC Tunl\nToll road\nDestination will be on the right"
+              }
+            }
+          ]
+        }
+      ],
+      "distanceMeters": 15155,
+      "duration": "1767s",
+      "staticDuration": "1256s",
+      "polyline": {
+        "encodedPolyline": "_n~QosokR?aAIWMSu@B_@Dg@AI?CKFEHBf@Cd@Gz@Ab@E@gCFg@L_@`@k@b@[n@OrAM`@A\\U^i@HOPsAxA{G~B{Id@iB`@yA^GpCzAr@XrA^`ANJL`EXtDp@bJfB~L`CpD`AtBt@pF|Bt@Tz@Jr@An@IZKdAm@~@k@fCkBrCoBLAz@e@b@Mj@Gj@@|@L`@LLHX^Nd@Bd@Cf@Wb@YVIFe@Ju@Fo@@y@ISGu@]yAoA_AoAa@_A[oAYiBEGIuABsAp@oFFqA@{@AiBu@gRCeCT}V?qC?UGuCm@eNAG[cDMmEMeHGuDDcBBICkDAEMi@Y_FIm@Ui@MQi@c@q@W_CE_CQyC[yCa@iAMeB]oF}As@i@]W]Q{C_BMKuA{@S]wKsG}B{Ac@i@cGkEcD}BwBwA}DaCm@[sB{@qCaAgF{BkBoAcE_C_Am@k@g@sB{BmBgBm@e@aImFoCyBi@i@k@s@Yi@WS{A{@yBaA[QaN_KgBiAiA{Ao@cAsCoFmGuJw@cAk@k@sEuD]YwCcBcAa@eAW]CyCNs@NuBr@gD~@q@JgAHoA?aBMsEk@gB[kEeAcCu@_Aa@UOqAsAmBcCi@_AgB}AWGwACu@FmCZiDb@i@Bc@?mBUgB]eEgAmFmAuB_@a@Ey@SGAqDo@_Cg@aAY}D_AyBa@u@Ka@?cAGcD@mEJmAFG?gJHk@H_@HiJfDGBwCfAMj@@TLx@Dt@EHPlBF`CB\\CRFvDC|BChAI|@aAbGq@hDw@~C}@fCgBnEsAbC"
+      },
+      "description": "Lebuhraya SMART/E38",
+      "warnings": [
+        "This route has tolls.",
+        "This route includes a highway."
+      ],
+      "travelAdvisory": {
+        "speedReadingIntervals": [
+          {
+            "startPolylinePointIndex": 0,
+            "endPolylinePointIndex": 89,
+            "speed": "NORMAL"
+          },
+          {
+            "startPolylinePointIndex": 89,
+            "endPolylinePointIndex": 93,
+            "speed": "SLOW"
+          },
+          {
+            "startPolylinePointIndex": 93,
+            "endPolylinePointIndex": 96,
+            "speed": "NORMAL"
+          },
+          {
+            "startPolylinePointIndex": 96,
+            "endPolylinePointIndex": 101,
+            "speed": "SLOW"
+          },
+          {
+            "startPolylinePointIndex": 101,
+            "endPolylinePointIndex": 196,
+            "speed": "NORMAL"
+          },
+          {
+            "startPolylinePointIndex": 196,
+            "endPolylinePointIndex": 208,
+            "speed": "TRAFFIC_JAM"
+          },
+          {
+            "startPolylinePointIndex": 208,
+            "endPolylinePointIndex": 213,
+            "speed": "SLOW"
+          },
+          {
+            "startPolylinePointIndex": 213,
+            "endPolylinePointIndex": 233,
+            "speed": "NORMAL"
+          }
+        ]
+      },
+      "routeLabels": [
+        "DEFAULT_ROUTE"
+      ]
+    },
+    {
+      "legs": [
+        {
+          "steps": [
+            {
+              "distanceMeters": 135,
+              "startLocation": {
+                "latLng": {
+                  "latitude": 3.110236,
+                  "longitude": 101.6660003
+                }
+              },
+              "navigationInstruction": {
+                "maneuver": "DEPART",
+                "instructions": "Head east"
+              }
+            },
+            {
+              "distanceMeters": 124,
+              "startLocation": {
+                "latLng": {
+                  "latitude": 3.1109852,
+                  "longitude": 101.6665146
+                }
+              },
+              "navigationInstruction": {
+                "maneuver": "ROUNDABOUT_LEFT",
+                "instructions": "At the roundabout, take the 3rd exit"
+              }
+            },
+            {
+              "distanceMeters": 675,
+              "startLocation": {
+                "latLng": {
+                  "latitude": 3.1100977,
+                  "longitude": 101.66668489999999
+                }
+              },
+              "navigationInstruction": {
+                "maneuver": "TURN_RIGHT",
+                "instructions": "Turn right onto Jalan Kerinchi"
+              }
+            },
+            {
+              "distanceMeters": 146,
+              "startLocation": {
+                "latLng": {
+                  "latitude": 3.1126239,
+                  "longitude": 101.6622707
+                }
+              },
+              "navigationInstruction": {
+                "maneuver": "TURN_SLIGHT_RIGHT",
+                "instructions": "Slight right onto Lrg Kerinchi Kiri 1"
+              }
+            },
+            {
+              "distanceMeters": 154,
+              "startLocation": {
+                "latLng": {
+                  "latitude": 3.1123635999999997,
+                  "longitude": 101.6633609
+                }
+              },
+              "navigationInstruction": {
+                "maneuver": "TURN_SLIGHT_LEFT",
+                "instructions": "Slight left onto Jalan Kerinchi Kiri"
+              }
+            },
+            {
+              "distanceMeters": 491,
+              "startLocation": {
+                "latLng": {
+                  "latitude": 3.1133593,
+                  "longitude": 101.66412389999999
+                }
+              },
+              "navigationInstruction": {
+                "maneuver": "RAMP_RIGHT",
+                "instructions": "Take the ramp on the right to E39/Cheras/Seremban/Jalan Bukit Bintang/Jalan Tun Razak/AKLEH/Setiawangsa/Kuantan"
+              }
+            },
+            {
+              "distanceMeters": 2169,
+              "startLocation": {
+                "latLng": {
+                  "latitude": 3.1145445,
+                  "longitude": 101.66747389999999
+                }
+              },
+              "navigationInstruction": {
+                "maneuver": "NAME_CHANGE",
+                "instructions": "Continue onto Setiawangsa - Pantai Expy/E39\nToll road"
+              }
+            },
+            {
+              "distanceMeters": 1281,
+              "startLocation": {
+                "latLng": {
+                  "latitude": 3.1122121,
+                  "longitude": 101.6861801
+                }
+              },
+              "navigationInstruction": {
+                "maneuver": "RAMP_LEFT",
+                "instructions": "Take the exit onto Lebuhraya Hubungan Timur - Barat/E37"
+              }
+            },
+            {
+              "distanceMeters": 5246,
+              "startLocation": {
+                "latLng": {
+                  "latitude": 3.1046203,
+                  "longitude": 101.69432220000002
+                }
+              },
+              "navigationInstruction": {
+                "maneuver": "RAMP_LEFT",
+                "instructions": "Take the exit onto SMART Hwy/E38 toward Jln. Tun Razak/Jln. Sultan Ismail\nToll road"
+              }
+            },
+            {
+              "distanceMeters": 747,
+              "startLocation": {
+                "latLng": {
+                  "latitude": 3.1376891,
+                  "longitude": 101.72081179999999
+                }
+              },
+              "navigationInstruction": {
+                "maneuver": "TURN_RIGHT",
+                "instructions": "Keep right to continue on Lebuhraya SMART/Terowong SMART/E38\nToll road"
+              }
+            },
+            {
+              "distanceMeters": 1362,
+              "startLocation": {
+                "latLng": {
+                  "latitude": 3.1441917,
+                  "longitude": 101.7216152
+                }
+              },
+              "navigationInstruction": {
+                "maneuver": "NAME_CHANGE",
+                "instructions": "Continue onto Jln Tun Razak"
+              }
+            },
+            {
+              "distanceMeters": 260,
+              "startLocation": {
+                "latLng": {
+                  "latitude": 3.1559568,
+                  "longitude": 101.7214424
+                }
+              },
+              "navigationInstruction": {
+                "maneuver": "TURN_LEFT",
+                "instructions": "Turn left onto Lorong Kuda (signs for KLCC)"
+              }
+            },
+            {
+              "distanceMeters": 113,
+              "startLocation": {
+                "latLng": {
+                  "latitude": 3.1558034999999998,
+                  "longitude": 101.7191465
+                }
+              },
+              "navigationInstruction": {
+                "maneuver": "TURN_SLIGHT_RIGHT",
+                "instructions": "Slight right toward KLCC Tunl"
+              }
+            },
+            {
+              "distanceMeters": 787,
+              "startLocation": {
+                "latLng": {
+                  "latitude": 3.155783,
+                  "longitude": 101.7181317
+                }
+              },
+              "navigationInstruction": {
+                "maneuver": "NAME_CHANGE",
+                "instructions": "Continue onto KLCC Tunl\nToll road\nDestination will be on the right"
+              }
+            }
+          ]
+        }
+      ],
+      "distanceMeters": 13691,
+      "duration": "1898s",
+      "staticDuration": "1159s",
+      "polyline": {
+        "encodedPolyline": "_n~QosokR?aAIWMSu@B_@Dg@AI?CKFEHBf@Cd@Gz@Ab@ETI@tDEzDCv@E^Oz@]z@q@fAsBhCm@l@UPq@XW?{@NaBAe@YCIHg@Ta@t@cBFGF]EO}CyAg@OC?[IwDISKMe@IyKD_C@k@JQBoDNkEJ}BI_CDkCJ_C^cE?m@MmAUaBK_Ci@eBc@gAOk@c@}ESwACY@q@Jq@FYzAsDdB}E`@w@DIfAeBdAqBdAuCt@wCVgBPcCVeIFaACONgBXkBd@{AZo@v@sA`BgBFADIvGaJnByBl@k@ZYlCmBpAu@rAs@|F}Cz@c@|CgB@Kp@k@j@q@Pa@DURc@VaAZgBGWFg@\\_CXqA?k@Ie@i@cAg@c@gGmDgIuFwAs@uCeBeIqEqKoGCGkBoAcE_C_Am@k@g@sB{BmBgBm@e@aImFoCyBi@i@k@s@Yi@WS{A{@yBaA[QaN_KgBiAiA{Ao@cAsCoFmGuJw@cAk@k@sEuD]YwCcBcAa@eAW]CyCNs@NuBr@gD~@q@JgAHoA?aBMsEk@gB[kEeAcCu@_Aa@UOqAsAmBcCi@_AgB}AWGwACu@FmCZiDb@i@Bc@?mBUgB]eEgAmFmAuB_@a@Ey@SKAmDo@_Cg@aAY}D_AyBa@u@Ka@?cAGcD@mEJmAFK?cJHk@H_@HiJfDKDsCdAMj@@TLx@Dt@EHPlBF`CB\\CRFvDC|BChAI|@aAbGq@hDw@~C}@fCgBnEsAbC"
+      },
+      "description": "Lebuhraya SMART/Terowong SMART/E38",
+      "warnings": [
+        "This route has tolls.",
+        "This route includes a highway."
+      ],
+      "travelAdvisory": {
+        "speedReadingIntervals": [
+          {
+            "startPolylinePointIndex": 0,
+            "endPolylinePointIndex": 72,
+            "speed": "NORMAL"
+          },
+          {
+            "startPolylinePointIndex": 72,
+            "endPolylinePointIndex": 89,
+            "speed": "TRAFFIC_JAM"
+          },
+          {
+            "startPolylinePointIndex": 89,
+            "endPolylinePointIndex": 92,
+            "speed": "SLOW"
+          },
+          {
+            "startPolylinePointIndex": 92,
+            "endPolylinePointIndex": 185,
+            "speed": "NORMAL"
+          },
+          {
+            "startPolylinePointIndex": 185,
+            "endPolylinePointIndex": 197,
+            "speed": "TRAFFIC_JAM"
+          },
+          {
+            "startPolylinePointIndex": 197,
+            "endPolylinePointIndex": 202,
+            "speed": "SLOW"
+          },
+          {
+            "startPolylinePointIndex": 202,
+            "endPolylinePointIndex": 222,
+            "speed": "NORMAL"
+          }
+        ]
+      },
+      "routeLabels": [
+        "DEFAULT_ROUTE_ALTERNATE"
+      ]
+    },
+    {
+      "legs": [
+        {
+          "steps": [
+            {
+              "distanceMeters": 135,
+              "startLocation": {
+                "latLng": {
+                  "latitude": 3.110236,
+                  "longitude": 101.6660003
+                }
+              },
+              "navigationInstruction": {
+                "maneuver": "DEPART",
+                "instructions": "Head east"
+              }
+            },
+            {
+              "distanceMeters": 124,
+              "startLocation": {
+                "latLng": {
+                  "latitude": 3.1109852,
+                  "longitude": 101.6665146
+                }
+              },
+              "navigationInstruction": {
+                "maneuver": "ROUNDABOUT_LEFT",
+                "instructions": "At the roundabout, take the 3rd exit"
+              }
+            },
+            {
+              "distanceMeters": 268,
+              "startLocation": {
+                "latLng": {
+                  "latitude": 3.1100977,
+                  "longitude": 101.66668489999999
+                }
+              },
+              "navigationInstruction": {
+                "maneuver": "TURN_LEFT",
+                "instructions": "Turn left onto Jalan Kerinchi"
+              }
+            },
+            {
+              "distanceMeters": 520,
+              "startLocation": {
+                "latLng": {
+                  "latitude": 3.1087952999999997,
+                  "longitude": 101.6682397
+                }
+              },
+              "navigationInstruction": {
+                "maneuver": "TURN_LEFT",
+                "instructions": "Turn left onto Jalan Pantai Permai"
+              }
+            },
+            {
+              "distanceMeters": 327,
+              "startLocation": {
+                "latLng": {
+                  "latitude": 3.1071407,
+                  "longitude": 101.6725651
+                }
+              },
+              "navigationInstruction": {
+                "maneuver": "TURN_LEFT",
+                "instructions": "Turn left"
+              }
+            },
+            {
+              "distanceMeters": 1208,
+              "startLocation": {
+                "latLng": {
+                  "latitude": 3.1093764999999998,
+                  "longitude": 101.67415489999999
+                }
+              },
+              "navigationInstruction": {
+                "maneuver": "MERGE",
+                "instructions": "Merge onto Lebuhraya Baru Pantai/E10"
+              }
+            },
+            {
+              "distanceMeters": 1627,
+              "startLocation": {
+                "latLng": {
+                  "latitude": 3.1196417,
+                  "longitude": 101.6730044
+                }
+              },
+              "navigationInstruction": {
+                "maneuver": "MERGE",
+                "instructions": "Merge onto Jalan Bangsar\nPass by Castrol Bike Point - Moses Motor Enterprise (on the left in 1.2 km)"
+              }
+            },
+            {
+              "distanceMeters": 126,
+              "startLocation": {
+                "latLng": {
+                  "latitude": 3.1312092,
+                  "longitude": 101.6818074
+                }
+              },
+              "navigationInstruction": {
+                "maneuver": "TURN_SLIGHT_LEFT",
+                "instructions": "Slight left to stay on Jalan Bangsar"
+              }
+            },
+            {
+              "distanceMeters": 342,
+              "startLocation": {
+                "latLng": {
+                  "latitude": 3.1321283,
+                  "longitude": 101.6824547
+                }
+              },
+              "navigationInstruction": {
+                "maneuver": "NAME_CHANGE",
+                "instructions": "Continue onto Jalan Travers"
+              }
+            },
+            {
+              "distanceMeters": 794,
+              "startLocation": {
+                "latLng": {
+                  "latitude": 3.1344985999999997,
+                  "longitude": 101.6844167
+                }
+              },
+              "navigationInstruction": {
+                "maneuver": "TURN_SLIGHT_RIGHT",
+                "instructions": "Slight right to stay on Jalan Travers"
+              }
+            },
+            {
+              "distanceMeters": 327,
+              "startLocation": {
+                "latLng": {
+                  "latitude": 3.1377614,
+                  "longitude": 101.6902126
+                }
+              },
+              "navigationInstruction": {
+                "maneuver": "RAMP_LEFT",
+                "instructions": "Slight left onto the ramp to Seremban/Melaka/J. Bahru"
+              }
+            },
+            {
+              "distanceMeters": 915,
+              "startLocation": {
+                "latLng": {
+                  "latitude": 3.1377307,
+                  "longitude": 101.69037139999999
+                }
+              },
+              "navigationInstruction": {
+                "maneuver": "MERGE",
+                "instructions": "Merge onto Jln Damansara"
+              }
+            },
+            {
+              "distanceMeters": 1602,
+              "startLocation": {
+                "latLng": {
+                  "latitude": 3.1340649999999997,
+                  "longitude": 101.697379
+                }
+              },
+              "navigationInstruction": {
+                "maneuver": "NAME_CHANGE",
+                "instructions": "Continue onto Jln Istana"
+              }
+            },
+            {
+              "distanceMeters": 348,
+              "startLocation": {
+                "latLng": {
+                  "latitude": 3.1230143,
+                  "longitude": 101.7048004
+                }
+              },
+              "navigationInstruction": {
+                "maneuver": "RAMP_LEFT",
+                "instructions": "Take the exit toward Jalan Sungai Besi/Jalan Loke Yew/Jalan Pudu/Jalan Tun Razak/Jalan Syed Putra/Petaling Jaya"
+              }
+            },
+            {
+              "distanceMeters": 165,
+              "startLocation": {
+                "latLng": {
+                  "latitude": 3.1223631999999997,
+                  "longitude": 101.7078567
+                }
+              },
+              "navigationInstruction": {
+                "maneuver": "TURN_SLIGHT_LEFT",
+                "instructions": "Slight left toward Jln Sungai Besi"
+              }
+            },
+            {
+              "distanceMeters": 993,
+              "startLocation": {
+                "latLng": {
+                  "latitude": 3.1233344,
+                  "longitude": 101.7088562
+                }
+              },
+              "navigationInstruction": {
+                "maneuver": "MERGE",
+                "instructions": "Merge onto Jln Sungai Besi\nPass by Chee Cheong Hardware Merchant Sdn Bhd (on the left in 300m)"
+              }
+            },
+            {
+              "distanceMeters": 107,
+              "startLocation": {
+                "latLng": {
+                  "latitude": 3.1306453,
+                  "longitude": 101.7139646
+                }
+              },
+              "navigationInstruction": {
+                "maneuver": "NAME_CHANGE",
+                "instructions": "Continue onto Jln Yew"
+              }
+            },
+            {
+              "distanceMeters": 1150,
+              "startLocation": {
+                "latLng": {
+                  "latitude": 3.1312846999999997,
+                  "longitude": 101.7146842
+                }
+              },
+              "navigationInstruction": {
+                "maneuver": "TURN_SLIGHT_RIGHT",
+                "instructions": "Slight right to stay on Jln Yew"
+              }
+            },
+            {
+              "distanceMeters": 481,
+              "startLocation": {
+                "latLng": {
+                  "latitude": 3.1398861,
+                  "longitude": 101.7201309
+                }
+              },
+              "navigationInstruction": {
+                "maneuver": "NAME_CHANGE",
+                "instructions": "Continue onto Jln Tun Razak"
+              }
+            },
+            {
+              "distanceMeters": 1393,
+              "startLocation": {
+                "latLng": {
+                  "latitude": 3.1439918,
+                  "longitude": 101.7214504
+                }
+              },
+              "navigationInstruction": {
+                "maneuver": "STRAIGHT",
+                "instructions": "Take the Bulatan Kg. Pandan ramp"
+              }
+            },
+            {
+              "distanceMeters": 260,
+              "startLocation": {
+                "latLng": {
+                  "latitude": 3.1559568,
+                  "longitude": 101.7214424
+                }
+              },
+              "navigationInstruction": {
+                "maneuver": "TURN_LEFT",
+                "instructions": "Turn left onto Lorong Kuda (signs for KLCC)"
+              }
+            },
+            {
+              "distanceMeters": 113,
+              "startLocation": {
+                "latLng": {
+                  "latitude": 3.1558034999999998,
+                  "longitude": 101.7191465
+                }
+              },
+              "navigationInstruction": {
+                "maneuver": "TURN_SLIGHT_RIGHT",
+                "instructions": "Slight right toward KLCC Tunl"
+              }
+            },
+            {
+              "distanceMeters": 787,
+              "startLocation": {
+                "latLng": {
+                  "latitude": 3.155783,
+                  "longitude": 101.7181317
+                }
+              },
+              "navigationInstruction": {
+                "maneuver": "NAME_CHANGE",
+                "instructions": "Continue onto KLCC Tunl\nToll road\nDestination will be on the right"
+              }
+            }
+          ]
+        }
+      ],
+      "distanceMeters": 14112,
+      "duration": "1816s",
+      "staticDuration": "1363s",
+      "polyline": {
+        "encodedPolyline": "_n~QosokR?aAIWMSu@B_@Dg@AI?CKFEHBf@Cd@Gz@Ab@E@gCFg@L_@`@k@b@[n@OrAM`@A\\U^i@HOPsAxA{G~B{IVeA?q@K_@KWqEwBwAo@s@S_AKIIuBFyAT{EhAsFnA}Bt@w@ZmCv@kBb@cAb@q@To@Nu@D_ACqH}@oDe@aAWo@YcAu@UW_BkAcGiFcD}CoCqC_A_Au@q@cBmAmBeAmCoAKCsCu@cBm@y@_@aEmCyEsDyCyB{E{Cu@m@WE[QcCgBkAkAwAkAeFyDoAw@a@c@wA{@eG}CaAm@Yg@[_AYkC_@cEyAaLe@yAUUUK[IOA[DQJQ^EZBXFVRPh@PV@b@Mb@_@^OfHuHl@}@h@oAZqALw@ToCH{@\\gFRcB@CXaAd@{@l@y@b@]NM|@k@`By@~@_@x@c@v@m@f@m@j@oAZsAh@}CFOT{@FM^w@Ve@`@k@|@{@fAs@`Ac@dA[bASbAKlBElB?|D?~AK`AKNEpAUrBm@hBw@fAm@fAw@lAiAb@i@\\a@`A_B?i@p@mCZgBr@cIIo@Qc@c@a@}BeACKu@WkB}@w@c@uCyA{KiHkEwCkHwEkCkBg@a@}BoCEO{@aAaAy@aDyB_HmEmDeCwBwAoDgC{BwAcBw@}Ae@iCc@uEm@oDk@cEkA_AYKA}G_BuAS[IIKAKa@Ey@SOCiDm@_Cg@aAY}D_AyBa@u@Ka@?cAGcD@mEJmAFO?_JHk@H_@HiJfDMFqCbAMj@@TLx@Dt@EHPlBF`CB\\CRFvDC|BChAI|@aAbGq@hDw@~C}@fCgBnEsAbC"
+      },
+      "description": "Jln Tun Razak",
+      "warnings": [
+        "This route has tolls.",
+        "This route includes a highway."
+      ],
+      "travelAdvisory": {
+        "speedReadingIntervals": [
+          {
+            "startPolylinePointIndex": 0,
+            "endPolylinePointIndex": 60,
+            "speed": "NORMAL"
+          },
+          {
+            "startPolylinePointIndex": 60,
+            "endPolylinePointIndex": 66,
+            "speed": "SLOW"
+          },
+          {
+            "startPolylinePointIndex": 66,
+            "endPolylinePointIndex": 113,
+            "speed": "NORMAL"
+          },
+          {
+            "startPolylinePointIndex": 113,
+            "endPolylinePointIndex": 117,
+            "speed": "SLOW"
+          },
+          {
+            "startPolylinePointIndex": 117,
+            "endPolylinePointIndex": 121,
+            "speed": "NORMAL"
+          },
+          {
+            "startPolylinePointIndex": 121,
+            "endPolylinePointIndex": 132,
+            "speed": "SLOW"
+          },
+          {
+            "startPolylinePointIndex": 132,
+            "endPolylinePointIndex": 134,
+            "speed": "NORMAL"
+          },
+          {
+            "startPolylinePointIndex": 134,
+            "endPolylinePointIndex": 145,
+            "speed": "SLOW"
+          },
+          {
+            "startPolylinePointIndex": 145,
+            "endPolylinePointIndex": 149,
+            "speed": "TRAFFIC_JAM"
+          },
+          {
+            "startPolylinePointIndex": 149,
+            "endPolylinePointIndex": 156,
+            "speed": "SLOW"
+          },
+          {
+            "startPolylinePointIndex": 156,
+            "endPolylinePointIndex": 202,
+            "speed": "NORMAL"
+          },
+          {
+            "startPolylinePointIndex": 202,
+            "endPolylinePointIndex": 214,
+            "speed": "TRAFFIC_JAM"
+          },
+          {
+            "startPolylinePointIndex": 214,
+            "endPolylinePointIndex": 219,
+            "speed": "SLOW"
+          },
+          {
+            "startPolylinePointIndex": 219,
+            "endPolylinePointIndex": 239,
+            "speed": "NORMAL"
+          }
+        ]
+      },
+      "routeLabels": [
+        "DEFAULT_ROUTE_ALTERNATE"
+      ]
+    }
+  ]
+}

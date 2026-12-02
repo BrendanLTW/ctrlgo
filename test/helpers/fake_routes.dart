@@ -12,7 +12,8 @@ import 'package:google_maps_flutter/google_maps_flutter.dart';
 
 import 'fixtures.dart';
 
-/// Answers with the recorded car or walk fixture. Set [hold] to keep the
+/// Answers with the car, motorcycle or walk fixture (car with Avoid tolls
+/// gets the recorded avoid-tolls one). Set [hold] to keep the
 /// next answers pending (RoutesLoading), [failWith] to fail (NoRoute), or
 /// [empty] for no route at all.
 class FixtureRoutesRepository implements RoutesRepository {
@@ -26,22 +27,30 @@ class FixtureRoutesRepository implements RoutesRepository {
     required Waypoint from,
     required Waypoint to,
     required TravelMode mode,
+    RoutePrefs prefs = const RoutePrefs(),
   }) async {
-    calls.add((from: from, to: to, mode: mode));
+    calls.add((from: from, to: to, mode: mode, prefs: prefs));
     if (hold case final h?) await h.future;
     if (failWith case final e?) throw e;
     if (empty) return const [];
     return parseRoutes(
-      fixtureJson(
-        mode == TravelMode.car
-            ? 'routes/car_bangsar_south_klcc.json'
-            : 'routes/walk_bangsar_south_klcc.json',
-      ),
+      fixtureJson(switch (mode) {
+        TravelMode.car when prefs.avoidTolls =>
+          'routes/car_avoid_tolls_bangsar_south_klcc.json',
+        TravelMode.car => 'routes/car_bangsar_south_klcc.json',
+        TravelMode.motorcycle => 'routes/motorcycle_bangsar_south_klcc.json',
+        TravelMode.walk => 'routes/walk_bangsar_south_klcc.json',
+      }),
     );
   }
 }
 
-typedef RouteQueryCall = ({Waypoint from, Waypoint to, TravelMode mode});
+typedef RouteQueryCall = ({
+  Waypoint from,
+  Waypoint to,
+  TravelMode mode,
+  RoutePrefs prefs,
+});
 
 /// Plain markers: painting real bubbles needs real async.
 class FakeRouteMarkerPainter extends RouteMarkerPainter {

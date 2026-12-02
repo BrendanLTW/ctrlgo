@@ -100,6 +100,7 @@ class _Routes implements RoutesRepository {
     required Waypoint from,
     required Waypoint to,
     required TravelMode mode,
+    RoutePrefs prefs = const RoutePrefs(),
   }) async => parseRoutes(
     jsonDecode(mode == TravelMode.car ? carRoutes : walkRoutes)
         as Map<String, dynamic>,

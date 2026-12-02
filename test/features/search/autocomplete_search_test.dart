@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:ctrlgo/core/location/geo_position.dart';
 import 'package:ctrlgo/features/search/domain/autocomplete_search.dart';
 import 'package:ctrlgo/features/search/domain/place_search_repository.dart';
@@ -190,15 +192,18 @@ void main() {
     });
   });
 
-  test('states stream emits each change', () async {
-    setUpSearch();
-    final seen = <Type>[];
-    final sub = search.states.listen((s) => seen.add(s.runtimeType));
-    search.type('klcc');
-    await Future<void>.delayed(const Duration(milliseconds: 300));
-    await sub.cancel();
+  test('states stream emits each change', () {
+    // Simulated time: real waits raced the 250 ms debounce under load.
+    fakeAsync((async) {
+      setUpSearch();
+      final seen = <Type>[];
+      final sub = search.states.listen((s) => seen.add(s.runtimeType));
+      search.type('klcc');
+      async.elapse(const Duration(milliseconds: 300));
+      unawaited(sub.cancel());
 
-    expect(seen, [AutocompleteLoading, AutocompleteResults]);
-    search.dispose();
+      expect(seen, [AutocompleteLoading, AutocompleteResults]);
+      search.dispose();
+    });
   });
 }

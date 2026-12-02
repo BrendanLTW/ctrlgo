@@ -142,8 +142,9 @@ test/ · integration_test/ · test_fixtures/ (recorded API responses)
 
 ## Phase 4 — Transit, modes, places (weeks 8–9)
 
-- [ ] **4.1 Motorcycle mode and preferences** (FR-12, `RoutePrefs`): two-wheeler routes (or the fallback decided in the PRD open questions), avoid tolls, highways and ferries, toll estimate.
+- [x] **4.1 Motorcycle mode and preferences** (FR-12, `RoutePrefs`): two-wheeler routes (or the fallback decided in the PRD open questions), avoid tolls, highways and ferries, toll estimate.
   Done when: fixtures show avoidTolls changing the toll total to RM 0.00.
+  Note: the Done-when can't hold in Malaysia: Google gives no toll prices and flags every car route as tolled, even with avoidTolls (owner's call, 2026-12-02: best-effort avoid, honest note). Done instead when recorded fixtures show the avoid flags reaching the request and changing the routes, with the toll tag taken from Google's warning. Motorcycle uses `TWO_WHEELER`. Preferences and the default vehicle are kept on the device and also apply when rerouting. Three fixtures were recorded live for this.
 - [ ] **4.2 Transit routes** (FR-13, `RoutesTransit`): options with legs, fare and departure–arrival times.
   Done when: fixtures for LRT-only, bus + LRT and KTM + LRT parse into leg chips.
 - [ ] **4.3 Transit steps** (`TransitDetail`): timeline with platforms, interchange walking time, step-free note, exits, live next departures.

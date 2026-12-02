@@ -1623,6 +1623,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{name}, last seen, {status}'**
   String friendStaleLabel(String name, String status);
+
+  /// No description provided for @mapNeedsKey.
+  ///
+  /// In en, this message translates to:
+  /// **'The map needs a Google Maps key. Add one to env.json and run with --dart-define-from-file=env.json (README › Setup).'**
+  String get mapNeedsKey;
 }
 
 class _AppLocalizationsDelegate

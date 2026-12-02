@@ -675,5 +675,6 @@
         "type": "String"
       }
     }
-  }
+  },
+  "mapNeedsKey": "The map needs a Google Maps key. Add one to env.json and run with --dart-define-from-file=env.json (README › Setup)."
 }

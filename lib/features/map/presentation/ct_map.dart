@@ -1,4 +1,7 @@
+import 'package:ctrlgo/app/env.dart';
 import 'package:ctrlgo/core/theme/ct_colors.dart';
+import 'package:ctrlgo/core/theme/ct_text.dart';
+import 'package:ctrlgo/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -16,6 +19,12 @@ Future<Map<Brightness, String>> mapStyles(Ref ref) async => {
     // future tied to an earlier test's zone.
     b: await rootBundle.loadString('assets/map/${b.name}.json', cache: false),
 };
+
+/// Whether this build has a Maps key. Without one (no `env.json`), the
+/// Google Maps SDK aborts the app on iOS as soon as a map is created, so
+/// maps show a notice instead. Tests override this with their fake map.
+@Riverpod(keepAlive: true)
+bool mapsAvailable(Ref ref) => Env.mapsApiKey.isNotEmpty;
 
 /// Bangsar South, the start of the demo drive.
 const defaultCamera = CameraPosition(
@@ -53,6 +62,7 @@ class CtMap extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    if (!ref.watch(mapsAvailableProvider)) return const _NoMapsKey();
     final styles = ref.watch(mapStylesProvider).value;
     if (styles == null) return ColoredBox(color: context.ctColors.ground);
 
@@ -73,6 +83,29 @@ class CtMap extends ConsumerWidget {
       zoomControlsEnabled: false,
       mapToolbarEnabled: false,
       compassEnabled: false,
+    );
+  }
+}
+
+/// Where the map would be, saying why it isn't.
+class _NoMapsKey extends StatelessWidget {
+  const new();
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.ctColors;
+    return ColoredBox(
+      color: c.fill,
+      child: Center(
+        child: Padding(
+          padding: const EdgeInsets.all(32),
+          child: Text(
+            context.l10n.mapNeedsKey,
+            textAlign: TextAlign.center,
+            style: CtText.meta.copyWith(color: c.muted),
+          ),
+        ),
+      ),
     );
   }
 }

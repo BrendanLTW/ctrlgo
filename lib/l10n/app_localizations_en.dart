@@ -923,4 +923,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String friendStaleLabel(String name, String status) {
     return '$name, last seen, $status';
   }
+
+  @override
+  String get mapNeedsKey =>
+      'The map needs a Google Maps key. Add one to env.json and run with --dart-define-from-file=env.json (README › Setup).';
 }

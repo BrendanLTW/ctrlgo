@@ -4,6 +4,7 @@ import 'package:ctrlgo/core/location/location_access.dart';
 import 'package:ctrlgo/core/location/position_source.dart';
 import 'package:ctrlgo/core/location/simulated_position_source.dart';
 import 'package:ctrlgo/core/time/clock.dart';
+import 'package:ctrlgo/features/map/presentation/ct_map.dart';
 import 'package:ctrlgo/features/map/presentation/location_puck.dart';
 import 'package:ctrlgo/features/navigation/domain/voice_prompter.dart';
 import 'package:ctrlgo/features/navigation/presentation/voice_guidance.dart';
@@ -85,6 +86,8 @@ Future<FakeLocationPermissionRepository> pumpApp(
           routes ?? FixtureRoutesRepository(),
         ),
         textToSpeechProvider.overrideWithValue(_SilentTts()),
+        // The fake map stands in for a real key.
+        mapsAvailableProvider.overrideWithValue(true),
         authRepositoryProvider.overrideWithValue(auth ?? FakeAuth()),
         profileRepositoryProvider.overrideWithValue(profiles ?? FakeProfiles()),
         friendsRepositoryProvider.overrideWithValue(

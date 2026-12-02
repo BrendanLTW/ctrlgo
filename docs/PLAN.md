@@ -137,7 +137,8 @@ test/ · integration_test/ · test_fixtures/ (recorded API responses)
 - [x] **3.9 Share ETA from navigation** (FR-17): auto-stop on arrival; the arrival screen says so.
   Done when: the drive replay ends the share at arrival.
   Note: Routes' Share ETA opens the ShareSheet for the trip ("Until you arrive", ETA only by default). The share carries the destination and ETA, which is pushed while navigating when it moves by a minute or more; friends see "ETA Suria KLCC 9:52". It stops on arrival without an Undo, and Arrived says so. The server still ends it an hour after the ETA (within 24 h) in case the phone never sees the arrival.
-- [ ] **Gate — Security:** every collection has rules tests for owner, audience, stranger and blocked user. No rule uses `allow read, write: if true`.
+- [x] **Gate — Security:** every collection has rules tests for owner, audience, stranger and blocked user. No rule uses `allow read, write: if true`.
+  Audit (2026-12-02, confirmed by the owner): `functions/test/security_gate.test.ts` checks reads on all seven collections (users, usernames, friendRequests, friendships, blocks, shares, positions) for the owner, the audience, a stranger, someone signed out and a blocked user; the other test files cover writes. No rule uses `if true`. The audit found that a blocked user still in the blocker's share audience could list that share (rules can't check blocks inside a query); the `onBlock` function now removes them, ends their friendship and clears requests on the server. The rules tests run against the Firestore emulator only, so that trigger can't change data mid-test; its logic is tested directly.
 
 ## Phase 4 — Transit, modes, places (weeks 8–9)
 

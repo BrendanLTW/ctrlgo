@@ -9,7 +9,7 @@
   "scripts": {
     "build": "tsc",
     "test": "vitest run",
-    "emulators:test": "firebase emulators:exec --only firestore,functions --project demo-ctrlgo \"npm test\""
+    "emulators:test": "firebase emulators:exec --only firestore --project demo-ctrlgo \"npm test\""
   },
   "dependencies": {
     "firebase-admin": "^14.5.1",

@@ -676,5 +676,74 @@
       }
     }
   },
+  "friendsOnMap": "Friends on the map",
+  "friendsSharingLive": "{count, plural, =0{Nobody is sharing live} =1{1 friend sharing live} other{{count} friends sharing live}}",
+  "@friendsSharingLive": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "backToFriends": "Back to friends",
+  "showEveryone": "Show everyone",
+  "fromYou": "from you",
+  "movingAt": "Moving · {speed} km/h",
+  "@movingAt": {
+    "placeholders": {
+      "speed": {
+        "type": "int"
+      }
+    }
+  },
+  "still": "Still",
+  "driveTime": "{time} drive",
+  "@driveTime": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "batteryPercent": "{percent}%",
+  "@batteryPercent": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "batteryLabel": "Battery {percent}%",
+  "@batteryLabel": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "directions": "Directions",
+  "notifyMe": "Notify me",
+  "notifying": "Notifying",
+  "youreSharingLeft": "You’re sharing · {time} left",
+  "@youreSharingLeft": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "manage": "Manage",
+  "friendPinLabel": "{name}, {status}",
+  "@friendPinLabel": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "nobodySharingLive": "When friends share their live location with you, they’ll show here.",
   "mapNeedsKey": "The map needs a Google Maps key. Add one to env.json and run with --dart-define-from-file=env.json (README › Setup)."
 }

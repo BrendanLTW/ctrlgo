@@ -181,6 +181,47 @@ final class ConnectivityProvider
 
 String _$connectivityHash() => r'ca5d398526794e812950290a753edca1fe48fe72';
 
+@ProviderFor(batteryLevel)
+final batteryLevelProvider = BatteryLevelProvider._();
+
+final class BatteryLevelProvider
+    extends $FunctionalProvider<BatteryLevel, BatteryLevel, BatteryLevel>
+    with $Provider<BatteryLevel> {
+  BatteryLevelProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'batteryLevelProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$batteryLevelHash();
+
+  @$internal
+  @override
+  $ProviderElement<BatteryLevel> $createElement($ProviderPointer pointer) =>
+      $ProviderElement(pointer);
+
+  @override
+  BatteryLevel create(Ref ref) {
+    return batteryLevel(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(BatteryLevel value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<BatteryLevel>(value),
+    );
+  }
+}
+
+String _$batteryLevelHash() => r'61fa1e97b64c3ff110f6613f47afc89fbcec18b9';
+
 /// Loaded once in `main` before the app starts, so reads are synchronous.
 
 @ProviderFor(sharedPreferences)

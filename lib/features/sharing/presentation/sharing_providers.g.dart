@@ -145,7 +145,7 @@ final class LocationPublisherProvider
   }
 }
 
-String _$locationPublisherHash() => r'ef05dcbcd01916aec45e8a0d7fe71540e9b2daaf';
+String _$locationPublisherHash() => r'0df0a5c11eaec289cc9739bbcbcc319c25f495f5';
 
 /// The time, once a minute, so ages ("Updated 12 min ago") and staleness
 /// move on their own.

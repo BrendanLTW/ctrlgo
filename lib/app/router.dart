@@ -15,6 +15,7 @@ import 'package:ctrlgo/features/saved/domain/saved_place.dart';
 import 'package:ctrlgo/features/saved/presentation/place_edit_screen.dart';
 import 'package:ctrlgo/features/saved/presentation/saved_screen.dart';
 import 'package:ctrlgo/features/search/presentation/search_screen.dart';
+import 'package:ctrlgo/features/sharing/presentation/live_map_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
@@ -55,6 +56,11 @@ GoRouter buildRouter({Widget Function(AppTab tab) tabRoot = _tabRoot}) {
             AddFriendScreen(username: state.uri.queryParameters['u']),
       ),
       GoRoute(path: scanPath, builder: (_, _) => const ScanScreen()),
+      GoRoute(
+        path: liveMapPath,
+        builder: (_, state) =>
+            LiveMapScreen(friend: state.uri.queryParameters['friend']),
+      ),
       GoRoute(
         path: friendManagePath,
         builder: (_, state) =>

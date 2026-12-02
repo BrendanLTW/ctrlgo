@@ -21,6 +21,7 @@ import 'package:ctrlgo/features/friends/presentation/friend_widgets.dart';
 import 'package:ctrlgo/features/friends/presentation/friends_providers.dart';
 import 'package:ctrlgo/features/map/presentation/current_position.dart';
 import 'package:ctrlgo/features/sharing/domain/share.dart';
+import 'package:ctrlgo/features/sharing/presentation/live_map_screen.dart';
 import 'package:ctrlgo/features/sharing/presentation/sharing_providers.dart';
 import 'package:ctrlgo/l10n/l10n.dart';
 import 'package:flutter/material.dart';
@@ -60,7 +61,10 @@ class FriendsScreen extends ConsumerWidget {
           // Clear of the floating nav and FAB.
           padding: const EdgeInsets.only(bottom: 180),
           children: [
-            _Top(canAdd: me != null && !empty),
+            _Top(
+              canAdd: me != null && !empty,
+              showMap: shares.values.any((s) => s.mode == ShareMode.live),
+            ),
             if (me == null)
               _Empty(
                 action: signedIn ? l10n.finishAccount : l10n.signIn,
@@ -130,9 +134,12 @@ class FriendsScreen extends ConsumerWidget {
 
 /// Canvas `.top`: the title, and Add friend once you have people.
 class _Top extends StatelessWidget {
-  const new({required this.canAdd});
+  const new({required this.canAdd, required this.showMap});
 
   final bool canAdd;
+
+  /// Someone shares live: the map has something to show.
+  final bool showMap;
 
   @override
   Widget build(BuildContext context) {
@@ -145,6 +152,19 @@ class _Top extends StatelessWidget {
         child: Row(
           children: [
             Expanded(child: Text(l10n.tabFriends, style: CtText.pageTitle)),
+            if (showMap)
+              Padding(
+                padding: const EdgeInsets.only(right: 8),
+                child: IconButton.filled(
+                  tooltip: l10n.friendsOnMap,
+                  onPressed: () => context.push(liveMapRoute()),
+                  style: IconButton.styleFrom(
+                    backgroundColor: c.fill,
+                    fixedSize: const Size.square(CtSize.mapButton),
+                  ),
+                  icon: CtIconView(CtIcon.map, size: 24, color: c.ink),
+                ),
+              ),
             if (canAdd)
               IconButton.filled(
                 tooltip: l10n.addFriend,
@@ -452,7 +472,9 @@ class _SharingRow extends ConsumerWidget {
         profile: p,
         subtitle: status,
         live: position == null ? null : !stale,
-        onTap: () => context.push(friendManageRoute(p.uid)),
+        // Live: see them on the map; ETA only: their settings.
+        onTap: () =>
+            context.push(live ? liveMapRoute(p.uid) : friendManageRoute(p.uid)),
         trailing: [
           if (distance != null)
             Text(

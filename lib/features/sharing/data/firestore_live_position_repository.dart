@@ -18,6 +18,7 @@ class FirestoreLivePositionRepository implements LivePositionRepository {
         'accuracyM': p.accuracyM,
         'headingDeg': ?p.headingDeg,
         'speedKmh': ?p.speedKmh,
+        'battery': ?p.battery,
         // The server's time, so a phone clock can't make it look fresher.
         'updatedAt': FieldValue.serverTimestamp(),
       });
@@ -48,6 +49,7 @@ class FirestoreLivePositionRepository implements LivePositionRepository {
           accuracyM: (d['accuracyM'] as num).toDouble(),
           headingDeg: (d['headingDeg'] as num?)?.toDouble(),
           speedKmh: (d['speedKmh'] as num?)?.toDouble(),
+          battery: (d['battery'] as num?)?.toInt(),
           updatedAt: updated.toDate(),
         );
       })

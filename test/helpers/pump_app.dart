@@ -1,14 +1,17 @@
 import 'package:ctrlgo/app/app.dart';
 import 'package:ctrlgo/app/dependencies.dart';
+import 'package:ctrlgo/core/device/battery.dart';
 import 'package:ctrlgo/core/location/location_access.dart';
 import 'package:ctrlgo/core/location/position_source.dart';
 import 'package:ctrlgo/core/location/simulated_position_source.dart';
+import 'package:ctrlgo/core/theme/ct_tones.dart';
 import 'package:ctrlgo/core/time/clock.dart';
 import 'package:ctrlgo/features/map/presentation/ct_map.dart';
 import 'package:ctrlgo/features/map/presentation/location_puck.dart';
 import 'package:ctrlgo/features/navigation/domain/voice_prompter.dart';
 import 'package:ctrlgo/features/navigation/presentation/voice_guidance.dart';
 import 'package:ctrlgo/features/routes/presentation/route_markers.dart';
+import 'package:ctrlgo/features/sharing/presentation/friend_pins.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -88,6 +91,7 @@ Future<FakeLocationPermissionRepository> pumpApp(
         textToSpeechProvider.overrideWithValue(_SilentTts()),
         // The fake map stands in for a real key.
         mapsAvailableProvider.overrideWithValue(true),
+        batteryLevelProvider.overrideWithValue(const _Battery()),
         authRepositoryProvider.overrideWithValue(auth ?? FakeAuth()),
         profileRepositoryProvider.overrideWithValue(profiles ?? FakeProfiles()),
         friendsRepositoryProvider.overrideWithValue(
@@ -102,6 +106,7 @@ Future<FakeLocationPermissionRepository> pumpApp(
         routeMarkerPainterProvider.overrideWithValue(
           const FakeRouteMarkerPainter(),
         ),
+        friendPinPainterProvider.overrideWithValue(const _PlainPins()),
         travelTimeRepositoryProvider.overrideWithValue(
           travel ?? FakeTravelTimes(),
         ),
@@ -127,4 +132,27 @@ class _SilentTts implements TextToSpeech {
 
   @override
   Future<void> stop() async {}
+}
+
+/// A phone at 64%.
+class _Battery implements BatteryLevel {
+  const new();
+
+  @override
+  Future<int?> percent() async => 64;
+}
+
+/// Plain markers: painting real pins needs real async.
+class _PlainPins extends FriendPinPainter {
+  const new();
+
+  @override
+  Future<PaintedPin> pin({
+    required String initial,
+    required ToneSet tone,
+    required bool stale,
+    required Brightness brightness,
+    String? label,
+  }) async =>
+      (icon: BitmapDescriptor.defaultMarker, anchor: const Offset(0.5, 1));
 }

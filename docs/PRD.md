@@ -119,7 +119,7 @@ Each criterion is testable as written and doubles as a test case. Story IDs map 
 - ETA sharing ends automatically on arrival, and the arrival screen says so.
 
 **US-11 See friends.** As a user, I want to see where my friends are and how far away.
-- Friends who share appear on the map with their initial and colour; selecting one shows place, distance, ETA, battery and last update.
+- Friends who share appear on the map with their initial and colour; selecting one shows whether they're moving, distance, ETA, battery and last update. (No place name: reverse geocoding is a paid call per selection; decided 2026-12-01.)
 - A location older than 10 minutes appears faded with its age ("12 min ago").
 - "Notify me" alerts the user when that friend arrives somewhere they share.
 

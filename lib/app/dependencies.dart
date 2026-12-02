@@ -1,6 +1,7 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:ctrlgo/app/env.dart';
 import 'package:ctrlgo/core/db/app_database.dart';
+import 'package:ctrlgo/core/device/battery.dart';
 import 'package:ctrlgo/core/location/geolocator_permission_repository.dart';
 import 'package:ctrlgo/core/location/geolocator_position_source.dart';
 import 'package:ctrlgo/core/location/location_access.dart';
@@ -66,6 +67,9 @@ PositionSource sharingPositionSource(Ref ref) {
 
 @Riverpod(keepAlive: true)
 Connectivity connectivity(Ref ref) => const AlwaysOnline();
+
+@Riverpod(keepAlive: true)
+BatteryLevel batteryLevel(Ref ref) => DeviceBatteryLevel();
 
 /// Loaded once in `main` before the app starts, so reads are synchronous.
 @Riverpod(keepAlive: true)

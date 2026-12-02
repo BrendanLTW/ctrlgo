@@ -45,7 +45,8 @@ class FakeFriends implements FriendsRepository {
             profile: _people[ids.firstWhere((u) => u != me)]!,
             since: DateTime.utc(2025, 3),
           ),
-    ],
+      // By name, as the real repository returns them.
+    ]..sort((a, b) => a.profile.displayName.compareTo(b.profile.displayName)),
   );
 
   @override

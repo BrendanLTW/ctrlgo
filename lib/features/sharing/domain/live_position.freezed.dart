@@ -15,7 +15,8 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$LivePosition {
 
- String get ownerId; double get lat; double get lng; double get accuracyM; DateTime get updatedAt; double? get headingDeg; double? get speedKmh;
+ String get ownerId; double get lat; double get lng; double get accuracyM; DateTime get updatedAt; double? get headingDeg; double? get speedKmh;/// 0–100, when the phone says.
+ int? get battery;
 /// Create a copy of LivePosition
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -27,20 +28,20 @@ $LivePositionCopyWith<LivePosition> get copyWith => _$LivePositionCopyWithImpl<L
 @override
 bool operator ==(Object other) {
   final _this = this as LivePosition;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is LivePosition&&(identical(other.ownerId, _this.ownerId) || other.ownerId == _this.ownerId)&&(identical(other.lat, _this.lat) || other.lat == _this.lat)&&(identical(other.lng, _this.lng) || other.lng == _this.lng)&&(identical(other.accuracyM, _this.accuracyM) || other.accuracyM == _this.accuracyM)&&(identical(other.updatedAt, _this.updatedAt) || other.updatedAt == _this.updatedAt)&&(identical(other.headingDeg, _this.headingDeg) || other.headingDeg == _this.headingDeg)&&(identical(other.speedKmh, _this.speedKmh) || other.speedKmh == _this.speedKmh));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is LivePosition&&(identical(other.ownerId, _this.ownerId) || other.ownerId == _this.ownerId)&&(identical(other.lat, _this.lat) || other.lat == _this.lat)&&(identical(other.lng, _this.lng) || other.lng == _this.lng)&&(identical(other.accuracyM, _this.accuracyM) || other.accuracyM == _this.accuracyM)&&(identical(other.updatedAt, _this.updatedAt) || other.updatedAt == _this.updatedAt)&&(identical(other.headingDeg, _this.headingDeg) || other.headingDeg == _this.headingDeg)&&(identical(other.speedKmh, _this.speedKmh) || other.speedKmh == _this.speedKmh)&&(identical(other.battery, _this.battery) || other.battery == _this.battery));
 }
 
 
 @override
 int get hashCode {
   final _this = this as LivePosition;
-  return Object.hash(runtimeType,_this.ownerId,_this.lat,_this.lng,_this.accuracyM,_this.updatedAt,_this.headingDeg,_this.speedKmh);
+  return Object.hash(runtimeType,_this.ownerId,_this.lat,_this.lng,_this.accuracyM,_this.updatedAt,_this.headingDeg,_this.speedKmh,_this.battery);
 }
 
 @override
 String toString() {
   final _this = this as LivePosition;
-  return 'LivePosition(ownerId: ${_this.ownerId}, lat: ${_this.lat}, lng: ${_this.lng}, accuracyM: ${_this.accuracyM}, updatedAt: ${_this.updatedAt}, headingDeg: ${_this.headingDeg}, speedKmh: ${_this.speedKmh})';
+  return 'LivePosition(ownerId: ${_this.ownerId}, lat: ${_this.lat}, lng: ${_this.lng}, accuracyM: ${_this.accuracyM}, updatedAt: ${_this.updatedAt}, headingDeg: ${_this.headingDeg}, speedKmh: ${_this.speedKmh}, battery: ${_this.battery})';
 }
 
 
@@ -51,7 +52,7 @@ abstract mixin class $LivePositionCopyWith<$Res>  {
   factory $LivePositionCopyWith(LivePosition value, $Res Function(LivePosition) _then) = _$LivePositionCopyWithImpl;
 @useResult
 $Res call({
- String ownerId, double lat, double lng, double accuracyM, DateTime updatedAt, double? headingDeg, double? speedKmh
+ String ownerId, double lat, double lng, double accuracyM, DateTime updatedAt, double? headingDeg, double? speedKmh, int? battery
 });
 
 
@@ -68,7 +69,7 @@ class _$LivePositionCopyWithImpl<$Res>
 
 /// Create a copy of LivePosition
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? ownerId = null,Object? lat = null,Object? lng = null,Object? accuracyM = null,Object? updatedAt = null,Object? headingDeg = freezed,Object? speedKmh = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? ownerId = null,Object? lat = null,Object? lng = null,Object? accuracyM = null,Object? updatedAt = null,Object? headingDeg = freezed,Object? speedKmh = freezed,Object? battery = freezed,}) {
   return _then(LivePosition(
 ownerId: null == ownerId ? _self.ownerId : ownerId // ignore: cast_nullable_to_non_nullable
 as String,lat: null == lat ? _self.lat : lat // ignore: cast_nullable_to_non_nullable
@@ -77,7 +78,8 @@ as double,accuracyM: null == accuracyM ? _self.accuracyM : accuracyM // ignore: 
 as double,updatedAt: null == updatedAt ? _self.updatedAt : updatedAt // ignore: cast_nullable_to_non_nullable
 as DateTime,headingDeg: freezed == headingDeg ? _self.headingDeg : headingDeg // ignore: cast_nullable_to_non_nullable
 as double?,speedKmh: freezed == speedKmh ? _self.speedKmh : speedKmh // ignore: cast_nullable_to_non_nullable
-as double?,
+as double?,battery: freezed == battery ? _self.battery : battery // ignore: cast_nullable_to_non_nullable
+as int?,
   ));
 }
 
@@ -162,10 +164,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String ownerId,  double lat,  double lng,  double accuracyM,  DateTime updatedAt,  double? headingDeg,  double? speedKmh)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String ownerId,  double lat,  double lng,  double accuracyM,  DateTime updatedAt,  double? headingDeg,  double? speedKmh,  int? battery)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _LivePosition() when $default != null:
-return $default(_that.ownerId,_that.lat,_that.lng,_that.accuracyM,_that.updatedAt,_that.headingDeg,_that.speedKmh);case _:
+return $default(_that.ownerId,_that.lat,_that.lng,_that.accuracyM,_that.updatedAt,_that.headingDeg,_that.speedKmh,_that.battery);case _:
   return orElse();
 
 }
@@ -183,10 +185,10 @@ return $default(_that.ownerId,_that.lat,_that.lng,_that.accuracyM,_that.updatedA
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String ownerId,  double lat,  double lng,  double accuracyM,  DateTime updatedAt,  double? headingDeg,  double? speedKmh)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String ownerId,  double lat,  double lng,  double accuracyM,  DateTime updatedAt,  double? headingDeg,  double? speedKmh,  int? battery)  $default,) {final _that = this;
 switch (_that) {
 case _LivePosition():
-return $default(_that.ownerId,_that.lat,_that.lng,_that.accuracyM,_that.updatedAt,_that.headingDeg,_that.speedKmh);case _:
+return $default(_that.ownerId,_that.lat,_that.lng,_that.accuracyM,_that.updatedAt,_that.headingDeg,_that.speedKmh,_that.battery);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -203,10 +205,10 @@ return $default(_that.ownerId,_that.lat,_that.lng,_that.accuracyM,_that.updatedA
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String ownerId,  double lat,  double lng,  double accuracyM,  DateTime updatedAt,  double? headingDeg,  double? speedKmh)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String ownerId,  double lat,  double lng,  double accuracyM,  DateTime updatedAt,  double? headingDeg,  double? speedKmh,  int? battery)?  $default,) {final _that = this;
 switch (_that) {
 case _LivePosition() when $default != null:
-return $default(_that.ownerId,_that.lat,_that.lng,_that.accuracyM,_that.updatedAt,_that.headingDeg,_that.speedKmh);case _:
+return $default(_that.ownerId,_that.lat,_that.lng,_that.accuracyM,_that.updatedAt,_that.headingDeg,_that.speedKmh,_that.battery);case _:
   return null;
 
 }
@@ -218,7 +220,7 @@ return $default(_that.ownerId,_that.lat,_that.lng,_that.accuracyM,_that.updatedA
 
 
 class _LivePosition extends LivePosition {
-  const _LivePosition({required this.ownerId, required this.lat, required this.lng, required this.accuracyM, required this.updatedAt, this.headingDeg, this.speedKmh}): super._();
+  const _LivePosition({required this.ownerId, required this.lat, required this.lng, required this.accuracyM, required this.updatedAt, this.headingDeg, this.speedKmh, this.battery}): super._();
   
 
 @override final  String ownerId;
@@ -228,6 +230,8 @@ class _LivePosition extends LivePosition {
 @override final  DateTime updatedAt;
 @override final  double? headingDeg;
 @override final  double? speedKmh;
+/// 0–100, when the phone says.
+@override final  int? battery;
 
 /// Create a copy of LivePosition
 /// with the given fields replaced by the non-null parameter values.
@@ -239,18 +243,18 @@ _$LivePositionCopyWith<_LivePosition> get copyWith => __$LivePositionCopyWithImp
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _LivePosition&&(identical(other.ownerId, ownerId) || other.ownerId == ownerId)&&(identical(other.lat, lat) || other.lat == lat)&&(identical(other.lng, lng) || other.lng == lng)&&(identical(other.accuracyM, accuracyM) || other.accuracyM == accuracyM)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt)&&(identical(other.headingDeg, headingDeg) || other.headingDeg == headingDeg)&&(identical(other.speedKmh, speedKmh) || other.speedKmh == speedKmh));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _LivePosition&&(identical(other.ownerId, ownerId) || other.ownerId == ownerId)&&(identical(other.lat, lat) || other.lat == lat)&&(identical(other.lng, lng) || other.lng == lng)&&(identical(other.accuracyM, accuracyM) || other.accuracyM == accuracyM)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt)&&(identical(other.headingDeg, headingDeg) || other.headingDeg == headingDeg)&&(identical(other.speedKmh, speedKmh) || other.speedKmh == speedKmh)&&(identical(other.battery, battery) || other.battery == battery));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,ownerId,lat,lng,accuracyM,updatedAt,headingDeg,speedKmh);
+    return Object.hash(runtimeType,ownerId,lat,lng,accuracyM,updatedAt,headingDeg,speedKmh,battery);
 }
 
 @override
 String toString() {
-    return 'LivePosition(ownerId: $ownerId, lat: $lat, lng: $lng, accuracyM: $accuracyM, updatedAt: $updatedAt, headingDeg: $headingDeg, speedKmh: $speedKmh)';
+    return 'LivePosition(ownerId: $ownerId, lat: $lat, lng: $lng, accuracyM: $accuracyM, updatedAt: $updatedAt, headingDeg: $headingDeg, speedKmh: $speedKmh, battery: $battery)';
 }
 
 
@@ -261,7 +265,7 @@ abstract mixin class _$LivePositionCopyWith<$Res> implements $LivePositionCopyWi
   factory _$LivePositionCopyWith(_LivePosition value, $Res Function(_LivePosition) _then) = __$LivePositionCopyWithImpl;
 @override @useResult
 $Res call({
- String ownerId, double lat, double lng, double accuracyM, DateTime updatedAt, double? headingDeg, double? speedKmh
+ String ownerId, double lat, double lng, double accuracyM, DateTime updatedAt, double? headingDeg, double? speedKmh, int? battery
 });
 
 
@@ -278,7 +282,7 @@ class __$LivePositionCopyWithImpl<$Res>
 
 /// Create a copy of LivePosition
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? ownerId = null,Object? lat = null,Object? lng = null,Object? accuracyM = null,Object? updatedAt = null,Object? headingDeg = freezed,Object? speedKmh = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? ownerId = null,Object? lat = null,Object? lng = null,Object? accuracyM = null,Object? updatedAt = null,Object? headingDeg = freezed,Object? speedKmh = freezed,Object? battery = freezed,}) {
   return _then(_LivePosition(
 ownerId: null == ownerId ? _self.ownerId : ownerId // ignore: cast_nullable_to_non_nullable
 as String,lat: null == lat ? _self.lat : lat // ignore: cast_nullable_to_non_nullable
@@ -287,7 +291,8 @@ as double,accuracyM: null == accuracyM ? _self.accuracyM : accuracyM // ignore: 
 as double,updatedAt: null == updatedAt ? _self.updatedAt : updatedAt // ignore: cast_nullable_to_non_nullable
 as DateTime,headingDeg: freezed == headingDeg ? _self.headingDeg : headingDeg // ignore: cast_nullable_to_non_nullable
 as double?,speedKmh: freezed == speedKmh ? _self.speedKmh : speedKmh // ignore: cast_nullable_to_non_nullable
-as double?,
+as double?,battery: freezed == battery ? _self.battery : battery // ignore: cast_nullable_to_non_nullable
+as int?,
   ));
 }
 

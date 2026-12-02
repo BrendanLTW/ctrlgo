@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:ctrlgo/app/dependencies.dart';
+import 'package:ctrlgo/core/location/geo_position.dart';
 import 'package:ctrlgo/features/friends/presentation/friends_providers.dart';
 import 'package:ctrlgo/features/sharing/domain/live_position.dart';
 import 'package:ctrlgo/features/sharing/domain/share.dart';
@@ -37,22 +38,22 @@ bool locationPublisher(Ref ref) {
   final share = ref.watch(activeShareProvider);
   if (share == null || share.mode != ShareMode.live) return false;
   final repo = ref.watch(livePositionRepositoryProvider);
+  final battery = ref.watch(batteryLevelProvider);
   final throttle = PublishThrottle();
+  Future<void> publish(GeoPosition fix) async => await repo.publish(
+    LivePosition(
+      ownerId: share.ownerId,
+      lat: fix.lat,
+      lng: fix.lng,
+      accuracyM: fix.accuracyM,
+      headingDeg: fix.headingDeg,
+      speedKmh: fix.speedKmh,
+      battery: await battery.percent(),
+      updatedAt: fix.timestamp,
+    ),
+  );
   final sub = ref.watch(sharingPositionSourceProvider).positions.listen((fix) {
-    if (!throttle.offer(fix)) return;
-    unawaited(
-      repo.publish(
-        LivePosition(
-          ownerId: share.ownerId,
-          lat: fix.lat,
-          lng: fix.lng,
-          accuracyM: fix.accuracyM,
-          headingDeg: fix.headingDeg,
-          speedKmh: fix.speedKmh,
-          updatedAt: fix.timestamp,
-        ),
-      ),
-    );
+    if (throttle.offer(fix)) unawaited(publish(fix));
   }, onError: (Object _) {});
   ref.onDispose(sub.cancel);
   return true;

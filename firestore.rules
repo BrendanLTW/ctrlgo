@@ -211,7 +211,11 @@ service cloud.firestore {
       allow create, update: if signedIn() && ownerId == request.auth.uid
         && sharingLive(ownerId)
         && request.resource.data.keys().hasOnly(['lat', 'lng', 'accuracyM',
-             'headingDeg', 'speedKmh', 'updatedAt'])
+             'headingDeg', 'speedKmh', 'battery', 'updatedAt'])
+        && (!('battery' in request.resource.data)
+            || (request.resource.data.battery is int
+                && request.resource.data.battery >= 0
+                && request.resource.data.battery <= 100))
         && request.resource.data.lat is number
         && request.resource.data.lat >= -90 && request.resource.data.lat <= 90
         && request.resource.data.lng is number

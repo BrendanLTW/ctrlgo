@@ -105,6 +105,13 @@ describe('live positions (3.5)', () => {
       );
     });
 
+    it('with an optional battery level, 0 to 100', async () => {
+      await shareFor(['weijie']);
+      await assertSucceeds(publish('aisyah', { battery: 64 }));
+      await assertFails(publish('aisyah', { battery: 140 }));
+      await assertFails(publish('aisyah', { battery: 'full' }));
+    });
+
     it('not off the planet, backdated or with extras', async () => {
       await shareFor(['weijie']);
       await assertFails(publish('aisyah', { lat: 91 }));
@@ -113,7 +120,7 @@ describe('live positions (3.5)', () => {
           updatedAt: ClientTimestamp.fromDate(minutes(-30)),
         }),
       );
-      await assertFails(publish('aisyah', { battery: 0.5, history: [] }));
+      await assertFails(publish('aisyah', { history: [] }));
     });
   });
 

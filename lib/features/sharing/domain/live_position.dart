@@ -16,6 +16,9 @@ abstract class LivePosition with _$LivePosition {
     required DateTime updatedAt,
     double? headingDeg,
     double? speedKmh,
+
+    /// 0–100, when the phone says.
+    int? battery,
   }) = _LivePosition;
 
   const new _();

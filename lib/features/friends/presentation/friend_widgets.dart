@@ -8,8 +8,11 @@ import 'package:flutter/material.dart';
 
 /// Each friend keeps one tone (DESIGN §2.3), picked from their uid so it's
 /// the same on every screen and device.
-ToneSet friendTone(BuildContext context, String uid) {
-  final t = context.tones;
+ToneSet friendTone(BuildContext context, String uid) =>
+    friendToneOf(context.tones, uid);
+
+/// [friendTone] from a given palette (painting map pins has no context).
+ToneSet friendToneOf(CtTones t, String uid) {
   final tones = [t.orange, t.yellow, t.green, t.blue, t.purple, t.pink];
   // A stable hash: String.hashCode may differ between runs.
   final h = uid.codeUnits.fold(0, (h, c) => (h * 31 + c) & 0x7fffffff);

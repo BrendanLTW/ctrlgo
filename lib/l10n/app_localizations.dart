@@ -1624,6 +1624,108 @@ abstract class AppLocalizations {
   /// **'{name}, last seen, {status}'**
   String friendStaleLabel(String name, String status);
 
+  /// No description provided for @friendsOnMap.
+  ///
+  /// In en, this message translates to:
+  /// **'Friends on the map'**
+  String get friendsOnMap;
+
+  /// No description provided for @friendsSharingLive.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Nobody is sharing live} =1{1 friend sharing live} other{{count} friends sharing live}}'**
+  String friendsSharingLive(int count);
+
+  /// No description provided for @backToFriends.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to friends'**
+  String get backToFriends;
+
+  /// No description provided for @showEveryone.
+  ///
+  /// In en, this message translates to:
+  /// **'Show everyone'**
+  String get showEveryone;
+
+  /// No description provided for @fromYou.
+  ///
+  /// In en, this message translates to:
+  /// **'from you'**
+  String get fromYou;
+
+  /// No description provided for @movingAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Moving · {speed} km/h'**
+  String movingAt(int speed);
+
+  /// No description provided for @still.
+  ///
+  /// In en, this message translates to:
+  /// **'Still'**
+  String get still;
+
+  /// No description provided for @driveTime.
+  ///
+  /// In en, this message translates to:
+  /// **'{time} drive'**
+  String driveTime(String time);
+
+  /// No description provided for @batteryPercent.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}%'**
+  String batteryPercent(int percent);
+
+  /// No description provided for @batteryLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Battery {percent}%'**
+  String batteryLabel(int percent);
+
+  /// No description provided for @directions.
+  ///
+  /// In en, this message translates to:
+  /// **'Directions'**
+  String get directions;
+
+  /// No description provided for @notifyMe.
+  ///
+  /// In en, this message translates to:
+  /// **'Notify me'**
+  String get notifyMe;
+
+  /// No description provided for @notifying.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifying'**
+  String get notifying;
+
+  /// No description provided for @youreSharingLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'You’re sharing · {time} left'**
+  String youreSharingLeft(String time);
+
+  /// No description provided for @manage.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage'**
+  String get manage;
+
+  /// No description provided for @friendPinLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}, {status}'**
+  String friendPinLabel(String name, String status);
+
+  /// No description provided for @nobodySharingLive.
+  ///
+  /// In en, this message translates to:
+  /// **'When friends share their live location with you, they’ll show here.'**
+  String get nobodySharingLive;
+
   /// No description provided for @mapNeedsKey.
   ///
   /// In en, this message translates to:

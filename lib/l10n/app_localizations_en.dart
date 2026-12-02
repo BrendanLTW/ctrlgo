@@ -925,6 +925,79 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get friendsOnMap => 'Friends on the map';
+
+  @override
+  String friendsSharingLive(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count friends sharing live',
+      one: '1 friend sharing live',
+      zero: 'Nobody is sharing live',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get backToFriends => 'Back to friends';
+
+  @override
+  String get showEveryone => 'Show everyone';
+
+  @override
+  String get fromYou => 'from you';
+
+  @override
+  String movingAt(int speed) {
+    return 'Moving · $speed km/h';
+  }
+
+  @override
+  String get still => 'Still';
+
+  @override
+  String driveTime(String time) {
+    return '$time drive';
+  }
+
+  @override
+  String batteryPercent(int percent) {
+    return '$percent%';
+  }
+
+  @override
+  String batteryLabel(int percent) {
+    return 'Battery $percent%';
+  }
+
+  @override
+  String get directions => 'Directions';
+
+  @override
+  String get notifyMe => 'Notify me';
+
+  @override
+  String get notifying => 'Notifying';
+
+  @override
+  String youreSharingLeft(String time) {
+    return 'You’re sharing · $time left';
+  }
+
+  @override
+  String get manage => 'Manage';
+
+  @override
+  String friendPinLabel(String name, String status) {
+    return '$name, $status';
+  }
+
+  @override
+  String get nobodySharingLive =>
+      'When friends share their live location with you, they’ll show here.';
+
+  @override
   String get mapNeedsKey =>
       'The map needs a Google Maps key. Add one to env.json and run with --dart-define-from-file=env.json (README › Setup).';
 }
